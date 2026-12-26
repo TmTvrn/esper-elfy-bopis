@@ -8,11 +8,11 @@ const {WINE, PLUM, CRIMSON, CLEAR, TIMBER} = looks,
   OLD_BRASS = {smooth: 35, ...looks.OLD_BRASS},
   GREEN = {smooth: 35, ...looks.BOTTLE},
   NIGHT = {smooth: 35, ...looks.NIGHT},
-  DARK = {smooth: 35, ...looks.NIGHT, a: '#12241e', b: '#060c0a', c: '#0e1c18', rough: 0.95, coat: 0, gloss: 0.12}, // the back of the bays
+  DARK = {smooth: 35, ...looks.NIGHT, a: '#0b0c2c', b: '#050510', c: '#080a20', wear: 0, rough: 0.95, coat: 0, gloss: 0.12}, // the back of the bays
   THREAD = {a: '#d9a04a', b: '#7a4a1c', c: '#ffdc94', k: [160], wear: 0.1},
-  BREW = {a: '#0f9276', b: '#053c36', c: '#5cf0c0', k: [0.32], smooth: 70}, // crystal: what glows green in the bottles
+  BREW = {a: '#10b48c', b: '#043c36', c: '#8affdc', k: [0.7, 0.6, 0, 0.7], smooth: 70}, // goo: what glows green in the bottles
   FERN = {a: '#e42c70', b: '#7a1040', c: '#ff8ab0', wear: 0}, // leaf
-  AMETHYST = {a: '#8a3ae0', b: '#2c0a68', c: '#ff9cf4', k: [1.1, 1, 1], wear: 0} // crystal: cut violet stones
+  AMETHYST = {a: '#a04cf4', b: '#4a14a0', c: '#ffb8ff', k: [3.2, 1, 1], wear: 0} // crystal: cut violet stones
 export const COLUMNS = [0.15, -1.97, -4.1, -6.22]
 const BACK = -3.985, // the dark behind the glass
   FACE = -3.86, // the front of the arcade
@@ -63,8 +63,9 @@ function bay(s, z0, z1, n) {
     const u = -half + p * (i + 0.5),
       lean = (i - 1.5) * 0.055,
       q = (w, h) => [[-w - lean, -h], [w - lean, -h], [w + lean, h], [-w + lean, h]]
-    onWall(s, 'brass', slab(q(p / 2 - 0.02, 0.375), 0.045, 0.01, {holes: [q(p / 2 - 0.075, 0.32).reverse()]}), FACE - 0.045, 4.18, mid - u, OLD_BRASS)
-    onWall(s, 'enamel', slab(q(p / 2 - 0.1, 0.29), 0.013, 0.005), FACE - 0.047, 4.18, mid - u, GREEN)
+    onWall(s, 'enamel', slab(q(p / 2 - 0.02, 0.375), 0.045, 0.01, {holes: [q(p / 2 - 0.075, 0.32).reverse()]}), FACE - 0.045, 4.18, mid - u, GREEN)
+    onWall(s, 'brass', slab(q(p / 2 - 0.066, 0.33), 0.014, 0.004, {holes: [q(p / 2 - 0.082, 0.313).reverse()]}), FACE - 0.008, 4.18, mid - u, BRASS)
+    onWall(s, 'enamel', slab(q(p / 2 - 0.1, 0.29), 0.013, 0.005), FACE - 0.047, 4.18, mid - u, DARK)
     for (const [a, b] of [[-1, -1], [1, 1]]) onWall(s, 'brass', stud(0.014, 0.009).rotateX(PI / 2), FACE, 4.18 + b * 0.348, mid - u - (a * (p / 2 - 0.05) + b * lean), BRASS)
   }
   // back
@@ -97,7 +98,7 @@ function bigFlask(s) {
   const at = [-3.79, 1.24, -4.95]
   s.add('brass', warp(turned([[0.43, 0], [0.435, 0.02], [0.4, 0.05], [0.37, 0.06], [0.35, 0.085], [0.26, 0.09]], 20), (a, b, c) => [a * 0.44, b, c]), {at, ...BRASS})
   bottle(s, 'glass', [[0, 0.07], [0.22, 0.075], [0.33, 0.15], [0.385, 0.27], [0.395, 0.36], [0.36, 0.48], [0.25, 0.6], [0.14, 0.68], [0.105, 0.76], [0.1, 0.98], [0.13, 1.0], [0.13, 1.03], [0.1, 1.04]], at, {...CLEAR, k: [0.07]}, {n: 20})
-  bottle(s, 'crystal', [[0, 0.085], [0.21, 0.09], [0.315, 0.16], [0.368, 0.27], [0.374, 0.335], [0, 0.345]], at, BREW, {n: 28, flat: FLAT - 0.014})
+  bottle(s, 'goo', [[0, 0.085], [0.21, 0.09], [0.315, 0.16], [0.368, 0.27], [0.374, 0.335], [0, 0.345]], at, BREW, {n: 28, flat: FLAT - 0.014})
   stopper(s, [at[0], 2.28, at[2]], 1.35)
   // the corkroot: a seedling that winds itself upward. Square stem, seeds along its edge, two first leaves, a bud that glows
   const g = s.part('corkroot', [at[0], at[1], at[2]]),
@@ -108,7 +109,7 @@ function bigFlask(s) {
       return [Math.min(r, 0.085) * Math.cos(a), 0.17 + 0.74 * t, r * Math.sin(a)]
     },
     N = 46
-  s.add('vinyl', tube(Array.from({length: N}, (_, i) => P(i / (N - 1))), t => 0.058 - 0.034 * t ** 0.8, {n: 6, straight: true}), {...o, a: '#e8628c', b: '#9c2450', c: '#ffc4d4', rough: 0.25, coat: 0.8, wear: 0, smooth: 50})
+  s.add('vinyl', tube(Array.from({length: N}, (_, i) => P(i / (N - 1))), t => 0.07 - 0.04 * t ** 0.8, {n: 8, straight: true}), {...o, a: '#e8628c', b: '#9c2450', c: '#ffc4d4', rough: 0.25, coat: 0.8, wear: 0, smooth: 50})
   for (let i = 4; i < 26; i += 1.5) {
     const t = i / 30,
       [x, y, z] = P(t),
@@ -151,7 +152,7 @@ function small(s, z, y, form, fill, k = 1, x = -3.88) {
   s.add('brass', turned([[0.09, 0], [0.095, 0.01], [0.07, 0.02], [0, 0.02]].map(p => p.map(v => v * k)), 12), {at: [x, y, z], ...OLD_BRASS})
   stopper(s, [x, y + 0.012 + top, z], 0.6 * k)
   if (fill === 'gem') for (const [u, h] of [[0, 0.14], [0.05, 0.09], [-0.05, 0.08]]) s.add('crystal', hull([[0, h, 0], [0, 0, 0.02], [0.02, 0, 0], [-0.02, 0, 0], [0, 0, -0.02], [0.03, h * 0.55, 0], [-0.03, h * 0.55, 0], [0, h * 0.55, 0.03], [0, h * 0.55, -0.03]]), {at: [x + 0.02, y + 0.035, z - u * k], size: k, turn: [u * 5, 0, 0], ...AMETHYST})
-  if (fill === 'brew') bottle(s, 'crystal', f.slice(0, 4).map(([r, h]) => [r * 0.9, h * 0.9 + 0.01]).concat([[0, f[3][1] * 0.9 + 0.012]]), [x, y + 0.012, z], BREW, {k, n: 10, flat: 0.088})
+  if (fill === 'brew') bottle(s, 'goo', f.slice(0, 4).map(([r, h]) => [r * 0.9, h * 0.9 + 0.01]).concat([[0, f[3][1] * 0.9 + 0.012]]), [x, y + 0.012, z], BREW, {k, n: 10, flat: 0.088})
 }
 function shelf(s, z0, z1, y) {
   const mid = (z0 + z1) / 2,
@@ -174,13 +175,14 @@ function fern(s, [x, y, z]) {
     s.add('brass', tube([p(a, 0.09, 0.115), p((a + b) / 2, 0.17, 0.134), p(b, 0.09, 0.115)], 0.004, {n: 4, straight: true}), BRASS)
   }
   const all = [[0.15, 0.6, 0.8], [0.95, 0.66, 0.95], [-0.85, 0.7, 0.9], [1.7, 0.6, 1.1], [-1.6, 0.64, 1.05], [0.5, 0.5, 0.62], [-0.4, 0.54, 0.7], [2.3, 0.5, 0.9], [-2.3, 0.52, 0.85]]
-  all.forEach(([a, l, bend], i) => {
+  all.forEach(([a, l0, bend], i) => {
+    const l = l0 * 1.12
     // a strap: folded along its middle, rising, then falling over
     const n = 7,
       at = (t, q) => {
-        const w = 0.056 * Math.sin(PI * Math.min(1, 0.12 + 0.86 * t)) ** 0.7 * (1 + 0.15 * (i % 3)),
+        const w = 0.066 * Math.sin(PI * Math.min(1, 0.12 + 0.86 * t)) ** 0.7 * (1 + 0.15 * (i % 3)),
           out = l * (0.5 * bend + 0.18) * t ** 1.35,
-          up = l * (1.45 * t - bend * 1.1 * t * t)
+          up = l * (1.75 * t - bend * 1.2 * t * t)
         return [q * w, up + Math.abs(q) * w * 0.5, out]
       },
       pos = [],
@@ -228,13 +230,15 @@ export function build() {
   eye(s, {matrix: M}, 0, 1.15)
   // bay two: two shelves of small bottles
   for (const y of [1.76, 2.24]) shelf(s, -2.2, -3.88, y)
-  small(s, -2.5, 1.76, 0, 'gem'), small(s, -3.0, 1.76, 1), small(s, -3.5, 1.76, 2, 'brew', 1.05)
-  small(s, -2.7, 2.24, 2, 'brew'), small(s, -3.6, 2.24, 0, 'gem', 1.15)
+  small(s, -2.5, 1.76, 0, 'gem'), small(s, -3.0, 1.76, 1, 'brew'), small(s, -3.5, 1.76, 2, 'brew', 1.05)
+  small(s, -2.45, 2.24, 2, 'brew'), small(s, -3.05, 2.24, 1, 'gem', 1.1), small(s, -3.6, 2.24, 0, 'gem', 1.15)
   // bay three: a round-topped cabinet, the flask, the globe
   const mid = -5.16
   s.add('brass', arch([[0, 0], [0.05, 0], [0.045, 0.03], [0.02, 0.045], [0, 0.03]], [BACK + 0.01, 2.2, mid], 0.72, 0.62, [0, 0, -1], [1, 0, 0], {n: 18}), BRASS)
   for (const q of [-1, 1]) s.add('brass', mold([[-0.025, 0], [0.025, 0], [0.02, 0.035], [-0.02, 0.035]], [BACK + 0.01, 1.24, mid + q * 0.745], [BACK + 0.01, 2.2, mid + q * 0.745], [0, 0, 1], [1, 0, 0]), BRASS)
   shelf(s, -5.35, -5.9, 2.2)
+  shelf(s, -4.42, -4.78, 2.2)
+  small(s, -4.6, 2.2, 0, 'brew', 0.8)
   small(s, -5.47, 2.2, 2, 'gem', 0.62), small(s, -5.63, 2.2, 1, '', 0.85), small(s, -5.79, 2.2, 0, 'gem', 0.68)
   const root = bigFlask(s)
   globe(s)

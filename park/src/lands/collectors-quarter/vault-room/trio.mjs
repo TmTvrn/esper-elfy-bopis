@@ -11,8 +11,8 @@ const BRASS = {smooth: 40, stuck: true, ...POLISHED},
   pair = fn => [-1, 1].forEach(fn)
 
 // ---------------------------------------------------------------- Chalkfiend
-const SLATE = '#242334',
-  SLATE2 = '#343449',
+const SLATE = '#14141f',
+  SLATE2 = '#25263a',
   CHALK = CAST.chalk
 const W = y => 0.54 - (y - 0.2) * 0.4,
   D = y => 0.25 - (y - 0.2) * 0.13,
@@ -91,7 +91,7 @@ export function chalkfiend(put, q = 1) {
 }
 
 // ---------------------------------------------------------------- Honeyknuckle
-const AMBER = '#e87a12',
+const AMBER = '#ff9218',
   RUBBER = '#1c1822',
   BONE = CAST.bone
 const belly = orb([0, 0.44, 0], [0.37, 0.32, 0.31])
@@ -111,12 +111,12 @@ export function honeyknuckle(put, q = 1, {key = true} = {}) {
   up('matte', turned(Array.from({length: 8}, (_, i) => [0.325 * Math.sin((i / 7) * PI), 0.98 - 0.29 * Math.cos((i / 7) * PI)]).map(([x, y]) => [Math.max(0, x), y]), sides(18, q)), RUBBER, {size: [1, 1, 0.86]})
   const shell = carve(0.03, orb([0, 0.98, -0.02], [0.375, 0.345, 0.34]), orb([0, 0.96, 0.4], [0.31, 0.265, 0.4]))
   up('gloss', sculpt(shell, {lo: [-0.45, 0.55, -0.42], hi: [0.45, 1.4, 0.4], cell: c}), AMBER)
-  up('gloss', loop(Array.from({length: fine ? 26 : 12}, (_, i) => { const a = (i / (fine ? 26 : 12)) * TAU, h = hit(orb([0, 0.98, -0.02], [0.375, 0.345, 0.34]), [0.315 * Math.sin(a), 0.965 + 0.27 * Math.cos(a), 1], [0, 0, -1]).at; return h }), 0.03, sides(7, q)), '#f0901c')
+  up('gloss', loop(Array.from({length: fine ? 26 : 12}, (_, i) => { const a = (i / (fine ? 26 : 12)) * TAU, h = hit(orb([0, 0.98, -0.02], [0.375, 0.345, 0.34]), [0.315 * Math.sin(a), 0.965 + 0.27 * Math.cos(a), 1], [0, 0, -1]).at; return h }), 0.03, sides(7, q)), '#ffa428')
   const jaw = orb([0, 0.77, 0.08], [0.27, 0.13, 0.25])
   up('gloss', turned(Array.from({length: 7}, (_, i) => [0.27 * Math.sin((i / 6) * PI), -0.13 * Math.cos((i / 6) * PI)]).map(([x, y]) => [Math.max(0, x), y]), sides(20, q)), AMBER, {at: [0, 0.77, 0.08], size: [1, 1, 0.93]})
   if (fine) { const l = stroke([[-0.06, 0.79], [-0.02, 0.775], [0.03, 0.776], [0.075, 0.8]], 0.007); up('matte', print(jaw, l.outline, {up: 0.003, cell: 0.05}), '#4a1c06') }
   // crest: a cast handle with three slots
-  up('gloss', block(0.16, 0.05, 0.3, 0.02), '#f0901c', {at: [0, 1.325, 0.02], turn: [0.16, 0, 0]})
+  up('gloss', block(0.16, 0.05, 0.3, 0.02), '#ffa428', {at: [0, 1.325, 0.02], turn: [0.16, 0, 0]})
   if (fine) for (const i of [-1, 0, 1]) up('matte', block(0.018, 0.012, 0.07, 0.004), RUBBER, {at: [i * 0.036, 1.338, 0.13], turn: [0.16, 0, 0]})
   // goggles he never takes off
   pair(e => {

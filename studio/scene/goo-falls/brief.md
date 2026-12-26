@@ -2,7 +2,7 @@
 
 Picture: [target.webp](target.webp). Land: `park/src/lands/pipe-row/falls-room/`. All places are `[x, y, z]` in meters in the room's own frame: x right, y up, −z ahead. The camera stands at (0, 1.6, 0) and is the park's own Sluice view, so an outline that lands on the picture is right in the park too. Pixels are those of the 1672 × 941 picture.
 
-All twelve pieces are finished. `node studio/scene/peek.mjs goo-falls <folder> 0,.33,.36,.8 "-1.9,1.6,-2.8>-4.2,1.3,-4.9>60"` draws an enlarged part of the view, or any camera, in 20 seconds.
+All fourteen pieces are finished. `node studio/scene/peek.mjs goo-falls <folder> 0,.33,.36,.8 "-1.9,1.6,-2.8>-4.2,1.3,-4.9>60"` draws an enlarged part of the view, or any camera, in 20 seconds.
 
 ## Rules for this room
 
@@ -33,9 +33,11 @@ The monster is **Gloxnor** and stays the park's character: violet planes, pointe
 
 Dark, wet and warm. Three light colors tell the places apart: acid green left, amber above and on the floor, violet with orange right. The rock stays nearly black so that the violet of the monster stands out. Highlights come from wet edges, not from bright paint. Sixteen lamps are in use, none is free. A small bulb that is not in the list only shines by itself (`lamp`), it lights nothing.
 
+The recipes `goo` and `silk` belong to this room alone. `goo` keeps a dark heart and gathers its light at the lower far side and in the ends of drops, so give it round bodies. `silk` is blue on the back of the wave, violet on its side and orange in the hollow. Lamp 12 stands inside the cabinet, lamp 13 under the claws. The hall leans toward gray as soon as `front` is pink or `fill` weak.
+
 ## Pieces
 
-Plan for the room: 260,000 triangles, 170 meshes. It has 332,000 and, since equal materials of all pieces become one mesh (`joined.mjs`), about 165. Largest: tank 51,000, cabinet 45,000, stories 33,000, nightsilk, lamps, pipes and cups just under 30,000 each. If the park gets slow, thin the tank and the backs of the cups first. Give all metal and enamel `smooth: 40`, then it joins into few meshes.
+Plan for the room: 260,000 triangles, 170 meshes. It has 369,000 and 196 meshes on the workbench, a little fewer in the park, where equal materials of all pieces become one mesh (`joined.mjs`). Largest: tank 51,000, cabinet 45,000, stories 33,000, nightsilk, lamps, pipes and cups just under 30,000 each. If the park gets slow, thin the tank and the backs of the cups first. Give all metal and enamel `smooth: 40`, then it joins into few meshes.
 
 **Shapes that flow or are cut:** [sculpt.mjs](../../../park/src/lands/pipe-row/falls-room/sculpt.mjs) has `board` (spots read off an enlarged cut of the picture become places on a slanted plane), `gem` (a body cut from corners, all edges planed off) and `melt` (strands of goo that flow into one skin with webs). Use `melt` for any goo larger than a hand.
 
@@ -132,7 +134,19 @@ Plan for the room: 260,000 triangles, 170 meshes. It has 332,000 and, since equa
 - **Chest** in violet with brass bands on top of the shelf run only if nothing of `fit0` is there, about (3.2, 2.0, −7.5).
 - Colors: YELLOW and PLUM as `rubber`, TIMBER, GOLD, `steel` with DARK_IRON, CARD for the mop's cords, GOO. Moves: the flag waves, the board swings by 1 degree. Free: walkway, crossing plates, name plates.
 
+### gloop · done, 23,000 triangles, 26 meshes
+
+- **Big Gloop** in his goo press on an eight-sided stand of iron and copper at (−2.4, −0.6), same place, pose, size and colors as the park's figure `fig_big_gloop_pipe`. The name plate of the old stand stays at x −1.18.
+- Also the stands under Wrack (z −7.6) and Plasmo (z −11.8), x −3.14, as large as the old ones, with their old name plates in front.
+
+### aisle · done, 12,000 triangles, 14 meshes
+
+- Iron panels, pipes and a claret post on the east wall, z −6…−13, and a frame with dark violet boards round the shelf run at x 3.24…4.16, z −6.9…−9.9. Boards keep their height and depth: the skins are 2 mm.
+
 ## For the move into the park
+
+- Hide the picture of `fig_big_gloop_pipe`, `podium_pipe` and of the plinths at z −7.6 and −11.8 up to x −2.66, but keep name plates, touch areas and falls.
+- The park's ribbons for the smell of wet stone (`moves0`, `smell`) are hidden on the workbench. One soft ribbon beside the monster's ear (`wisp`) takes their place in the picture.
 
 - `index.mjs` has `CLEAR`, `STAYS` and `INSIDE`. The `water` sheets of `settling-run.mjs` are not in the frozen room, but must go too.
 - `goo jaw` and `Goo Sluice · lump` move by the hour: link the act to the part `jaw`. The old Geyser is an instance of `fig_geyser_pipe`: hide its picture, keep its touch area and its fall.

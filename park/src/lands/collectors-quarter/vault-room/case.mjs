@@ -1,15 +1,18 @@
 // The long cabinet: two rows of fifteen windows. The boxes in them are the piece `editions`. Its back is a stocked shelf and stays.
 // On top of it stand the vault wheel, a forgotten glove, and what the tiny collectors need: a rope and a ladder.
-import {Set3, block, turned, tube, rope, ring, slab, ball, PI, TAU} from '../../../style/pbr/kit.mjs'
+import {Set3, block, turned, tube, rope, ring, slab, ball, T, PI, TAU} from '../../../style/pbr/kit.mjs'
 import * as looks from './looks.mjs'
-import {sweep, mold, stud, keyhole, spark} from './parts.mjs'
+import {sweep, mold, stud, keyhole, spark, almond} from './parts.mjs'
 export const ready = true
+const AMBER = {a: '#8a5424', b: '#3a1e0c', c: '#a0662e', wear: 0.1, rough: 0.4, gloss: 0.5} // enamel: warm sides of the windows, which throw the light back
 const {NIGHT, RED, CRIMSON, STEEL, TIMBER, BULB} = looks,
   BRASS = {smooth: 35, ...looks.BRASS},
   OLD_BRASS = {smooth: 35, ...looks.OLD_BRASS}
 /** Bottom middle of the front of window (column 0..14, row 0 below, 1 above). A window is 0.36 wide, 0.5 high, 0.24 deep. */
 export const cell = (column, row) => [-1.3 + 0.4 * column, row ? 1.03 : 0.43, -3.2]
 
+const dim = (c, k) => new T.Color(c).multiplyScalar(k).getStyle()
+const PIN = {a: '#ffffff', b: '#8a8088', c: '#ffffff', wear: 0, coat: 0.8, rough: 0.25, tinted: true} // vinyl: enamel pins of all colors in one mesh
 const [L, R] = [-1.5, 4.5] // between the two ends
 
 function body(s) {
@@ -26,7 +29,8 @@ function body(s) {
   }
   // rails: a dark brass body with a bright lip above and below
   for (const [y, h] of [[0.925, 0.1], [1.53, 0.085]]) {
-    s.add('brass', mold([[-3.43, y], [-3.19, y], [-3.176, y + 0.012], [-3.176, y + h - 0.012], [-3.19, y + h], [-3.43, y + h]], a, b), OLD_BRASS)
+    s.add('brass', mold([[-3.43, y], [-3.19, y], [-3.176, y + 0.012], [-3.176, y + h - 0.012], [-3.19, y + h], [-3.43, y + h]], a, b), {smooth: 35, ...NIGHT})
+    s.add('brass', mold([[-3.18, y + h / 2 - 0.004], [-3.172, y + h / 2 - 0.003], [-3.172, y + h / 2 + 0.003], [-3.18, y + h / 2 + 0.004]], a, b), OLD_BRASS)
     for (const q of [y + 0.012, y + h - 0.012]) s.add('brass', mold([[-3.18, q - 0.008], [-3.17, q - 0.007], [-3.165, q], [-3.17, q + 0.007], [-3.18, q + 0.008]], a, b), BRASS)
   }
   // the top: a black board with a round nose, brass under it and a brass line let into it
@@ -35,12 +39,12 @@ function body(s) {
   for (const z of [-3.24, -4.02]) s.add('brass', mold([[-0.006, -0.01], [0.006, -0.01], [0.006, 0.0012], [-0.006, 0.0012]], [L + 0.1, 1.7, z], [R - 0.1, 1.7, z]), BRASS)
   // windows: lining, posts, floor, a brass frame with cut corners, a strip of light
   s.add('enamel', block(6, 1.2, 0.01, 0.002), {at: [1.5, 1.0, -3.434], ...NIGHT, rough: 0.62, coat: 0.2})
-  s.add('enamel', block(6, 0.02, 0.24, 0.003), {at: [1.5, 0.42, -3.31], ...NIGHT})
+  s.add('enamel', block(6, 0.02, 0.24, 0.003), {at: [1.5, 0.42, -3.31], ...AMBER})
   for (let c = 0; c <= 15; c++) for (const y of [0.675, 1.28]) s.add('enamel', block(0.036, 0.51, 0.235, 0.006), {at: [-1.5 + 0.4 * c + (c ? (c > 14 ? -0.018 : 0) : 0.018), y, -3.312], ...NIGHT})
   for (let c = 0; c < 15; c++) for (const r of [0, 1]) {
     const [x, y, z] = cell(c, r),
       [w, h, k] = [0.183, 0.497, 0.035]
-    s.add('brass', slab([[-w, 0], [w, 0], [w, h], [-w, h]], 0.012, 0.003, {holes: [[[-w + 0.009, 0.008], [-w + 0.009, h - 0.009 - k], [-w + 0.009 + k, h - 0.009], [w - 0.009 - k, h - 0.009], [w - 0.009, h - 0.009 - k], [w - 0.009, 0.008]]]}), {at: [x, y, z + 0.008], ...OLD_BRASS})
+    s.add('brass', slab([[-w, 0], [w, 0], [w, h], [-w, h]], 0.012, 0.003, {holes: [[[-w + 0.009, 0.008], [-w + 0.009, h - 0.009 - k], [-w + 0.009 + k, h - 0.009], [w - 0.009 - k, h - 0.009], [w - 0.009, h - 0.009 - k], [w - 0.009, 0.008]]]}), {at: [x, y, z + 0.008], ...BRASS})
     s.add('brass', block(0.17, 0.012, 0.05, 0.004), {at: [x, y + h - 0.008, z - 0.03], ...OLD_BRASS})
     s.add('lamp', block(0.14, 0.012, 0.028, 0.004), {at: [x, y + h - 0.016, z - 0.03], ...BULB, k: [0.7]})
   }
@@ -59,6 +63,9 @@ function end(s, q) {
     s.add('brass', sweep([[x(-0.03), 1.44], [x(lean(1.44) + 0.012), 1.42], [x(lean(1.6) + 0.018), 1.61], ...arc(0.018, 1.618).slice(1), [x(-0.03), 1.718]], frames(z0, z1)), BRASS)
     s.add('brass', sweep([[x(-0.036), 1.425], [x(lean(1.4) + 0.02), 1.4], [x(lean(1.4) + 0.026), 1.412], [x(lean(1.44) + 0.022), 1.44], [x(-0.036), 1.452]], frames(z0 + 0.006, z1 - 0.006)), OLD_BRASS)
   }
+  // a raised field with a spark on the front of the shoulder
+  s.add('brass', slab([[-0.052, 0], [0.052, 0], [0.052, 0.15], [0.02, 0.19], [-0.052, 0.19]].map(([u, v]) => [q * u, v]), 0.012, 0.005, {holes: [[[-0.04, 0.012], [0.04, 0.012], [0.04, 0.145], [0.014, 0.177], [-0.04, 0.177]].map(([u, v]) => [q * u, v])]}), {at: [x(0.062), 1.475, -3.13], ...OLD_BRASS})
+  s.add('brass', spark(0.045, 0.012), {at: [x(0.058), 1.565, -3.128], ...OLD_BRASS})
   s.add('brass', sweep([[x(-0.02), 0.088], [x(0.188), 0.088], [x(0.188), 0.13], [x(0.18), 0.36], [x(0.172), 0.385], [x(-0.02), 0.385]], frames(-3.132, -4.12)), OLD_BRASS)
   s.add('brass', sweep([[x(-0.024), 0.375], [x(0.186), 0.375], [x(0.192), 0.39], [x(0.18), 0.408], [x(-0.024), 0.41]], frames(-3.126, -4.122)), BRASS)
   // a groove and rivets on the front of the cheek
@@ -172,6 +179,36 @@ function littleRope(s) {
     if (i) s.add('velvet', rope([xs[i - 1] + 0.012, 1.798, z], [x - 0.012, 1.798, z], 0.055, 0.0075, {n: 6, steps: 12}), {...CRIMSON, smooth: 50})
   })
 }
+/** The pins of the collection, small enamel plates on a low rail along the back of the board. From the front they stand right below the gallery. */
+function pins(s) {
+  const z = -4.035,
+    y = 1.7,
+    colors = ['#c82838', '#1c9c8c', '#7a3cc8', '#e0962c', '#2c50c0', '#7ca41c', '#c84a9c'],
+    signs = [
+      Array.from({length: 8}, (_, i) => [(i % 2 ? 0.012 : 0.03) * Math.sin((i / 8) * TAU), (i % 2 ? 0.012 : 0.03) * Math.cos((i / 8) * TAU)]),
+      almond(0.056, 0.036, 5),
+      keyhole(0.05, 8),
+      [[-0.024, -0.02], [0.024, -0.02], [0, 0.026]],
+    ]
+  s.add('brass', mold([[-0.03, 0], [0.03, 0], [0.034, 0.006], [0.028, 0.018], [-0.03, 0.02]], [L - 0.1, y, z], [R + 0.1, y, z]), OLD_BRASS)
+  s.add('enamel', block(R - L + 0.2, 0.14, 0.012, 0.003), {at: [1.5, y + 0.085, z - 0.012], ...NIGHT})
+  s.add('brass', mold([[-0.024, 0], [0.012, 0], [0.018, 0.007], [0.012, 0.014], [-0.024, 0.014]], [L - 0.1, y + 0.15, z], [R + 0.1, y + 0.15, z]), BRASS)
+  let i = 0
+  for (let x = L - 0.03; x < R + 0.06; x += 0.1165, i++) {
+    if (i % 8 === 7) {
+      s.add('brass', block(0.03, 0.15, 0.03, 0.005), {at: [x, y + 0.085, z], ...BRASS})
+      continue
+    }
+    if (i === 20 || i % 8 === 3 + ((i >> 3) % 3)) continue // one is on loan
+    const lean = i === 11 ? 0.2 : 0,
+      o = {turn: [0, 0, lean]},
+      c = (i * 5 + (i >> 2)) % 7,
+      frame = [[-0.048, -0.048], [0.048, -0.048], [0.048, 0.048], [-0.048, 0.048]]
+    s.add('brass', slab(frame, 0.01, 0.003), {at: [x, y + 0.083, z - 0.004], ...o, ...BRASS})
+    s.add('vinyl', slab(frame.map(p => p.map(v => v * 0.84)), 0.003, 0.0008), {at: [x, y + 0.083, z + 0.0055], ...o, ...PIN, tint: dim(colors[c], 0.26)})
+    s.add('vinyl', slab(signs[(i * 3 + (i >> 1)) % 4], 0.003, 0.0008), {at: [x, y + 0.083, z + 0.0082], ...o, ...PIN, tint: dim('#e8b45c', 0.45)})
+  }
+}
 function sticker(s, [x, y, z]) {
   const star = (r, thin = 0.5) => Array.from({length: 10}, (_, i) => [(i % 2 ? r * thin : r) * Math.sin((i / 10) * TAU), (i % 2 ? r * thin : r) * Math.cos((i / 10) * TAU)]),
     tail = (y0, y1, l) => [[0.03, y0], [0.09, y0 + 0.02], [l, y0 + 0.03], [l - 0.012, (y0 + y1) / 2 + 0.031], [l + 0.004, y1 + 0.03], [0.09, y1 + 0.02], [0.03, y1]],
@@ -190,8 +227,9 @@ export function build() {
   for (let n = -3; n < 3; n++) medal(s, 1.5 + 0.823 * (n + 0.5), 0.975, n + 10)
   const turning = wheel(s)
   glove(s, 2.9)
-  ladder(s, [4.12, 1.7, -3.62], 0.48)
+  ladder(s, [3.9, 1.7, -3.62], 0.48)
   littleRope(s)
+  pins(s)
   sticker(s, [2.94, 0.265, -3.1715])
   return {
     group: s.finish(),

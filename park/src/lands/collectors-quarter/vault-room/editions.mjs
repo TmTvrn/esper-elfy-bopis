@@ -19,7 +19,7 @@ const {CAST} = looks,
 const TRUE = [chalkfiend, honeyknuckle, spiralReef, zippermaw, thumbsquish, coralhammer, keybot],
   HIGH = [0.205, 0.205, 0.19, 0.147, 0.2, 0.2, 0.225], // so that each is about 0.27 m
   CARD = ['#e8403c', '#2cb4a8', '#9058e8', '#f08a24', '#a04ae0', '#ffc040', '#38b49c'] // the disc on the card behind each
-const Q = 2.7
+const Q = 3.2
 
 // ---------------------------------------------------------------- the round editions: an egg with a face, tiny hands and feet
 const EGG = orb([0, 0.53, 0], [0.46, 0.43, 0.42]),
@@ -37,7 +37,7 @@ const EGG = orb([0, 0.53, 0], [0.46, 0.43, 0.42]),
   oval = (x, y, rx, ry, n = 10) => Array.from({length: n}, (_, i) => [x - rx * Math.sin((i / n) * TAU), y + ry * Math.cos((i / n) * TAU)])
 export const EGGS = [
   put => { // Chalkfiend
-    egg(put, '#262536', '#1a1722', '#343449')
+    egg(put, '#171722', '#100e18', '#262638')
     for (const [x, r] of [[-0.16, 0.12], [0.15, 0.095]]) {
       const p = at(x, 0.68)
       put('gloss', ring(r, 0.022, {n: 14, m: 5}), CAST.chalk, {at: p, turn: [-0.35, x * 1.1, 0]})
@@ -132,8 +132,10 @@ export function box(s, x, y, z, who, bare) {
   for (const e of [-1, 1]) s.add('brass', turned([[0.006, 0], [0, 0.004]], 5), {at: [x + e * 0.112, y + 0.043, z - 0.0085], turn: [PI / 2, 0, 0], ...BRASS})
   for (const [a, w] of [[-0.03, 0.05], [0.04, 0.03]]) s.add('vinyl', new T.PlaneGeometry(w, 0.005).translate(0, 0, 0.0005), {at: [x + a, y + 0.044, z - 0.0085], ...MATTE, tint: '#7a4a1c'})
   // the card behind, with a sun in the color of the figure
-  s.add('vinyl', slab(hood.map(([a, b]) => [a * 0.97, b - 0.004]).reverse(), 0.004, 0.001), {at: [x, y, back - 0.016], ...MATTE, tint: (a, b) => lit(b > 0.3 ? '#ffc070' : '#c87838', b > 0.3 ? 3 : 1.5)})
-  if (!bare) s.add('vinyl', turned([[0.118, 0.003], [0, 0.003]], 18).rotateX(PI / 2), {at: [x, y + 0.27, back - 0.0125], ...MATTE, tint: () => lit(CARD[who], 2.4)})
+  s.add('vinyl', slab(hood.map(([a, b]) => [a * 0.97, b - 0.004]).reverse(), 0.004, 0.001), {at: [x, y, back - 0.016], ...MATTE, tint: (a, b) => lit(b > 0.3 ? '#ffc478' : '#c87c3c', b > 0.3 ? 10 : 4)})
+  // its sides, bright under the strip and brown at the foot
+  for (const e of [-1, 1]) s.add('vinyl', new T.PlaneGeometry(0.17, TOP - CUT - 0.08).rotateY((-e * PI) / 2), {at: [x + e * (HALF - 0.004), y + 0.08 + (TOP - CUT - 0.08) / 2, z - 0.115], ...MATTE, tint: (a, b) => lit(b > 0 ? '#ffc070' : '#a85c24', b > 0 ? 5 : 1.6)})
+  if (!bare) s.add('vinyl', turned([[0.118, 0.003], [0, 0.003]], 18).rotateX(PI / 2), {at: [x, y + 0.27, back - 0.0125], ...MATTE, tint: () => lit(new T.Color(CARD[who]).lerp(new T.Color('#ffbe70'), 0.72), 5)})
   // the clear hood with cut corners, its edges bound in foil
   const F = hood.map(q => p(q, front)),
     G = hood.map(([a, b]) => p([a * 0.86, b === 0.075 ? b : b - 0.014], z - 0.002)),
@@ -154,7 +156,7 @@ export function build() {
         none = column === 7
       box(s, x, y, z, who, none)
       const turn = turns[(column + row * 4) % 15],
-        place = (dx, dz, k, a = turn, size = HIGH[who]) => stage(s, {at: [x + dx, up, mid + dz], turn: [0, a, 0], size: [size * k, size * k, size * k * 0.86], crush: k === 1 ? 0.08 : 0.12, least: k === 1 ? 0.06 : 0.1})
+        place = (dx, dz, k, a = turn, size = HIGH[who]) => stage(s, {at: [x + dx, up, mid + dz], turn: [0, a, 0], size: [size * k * 1.08, size * k * 1.08, size * k * 0.86], crush: k === 1 ? 0.12 : 0.18, least: k === 1 ? 0.09 : 0.14})
       if (none) {
         s.add('brass', turned([[0.125, 0], [0.13, 0.006], [0.13, 0.022], [0.12, 0.03], [0.112, 0.03]], 24), {at: [x, up, mid], size: [1, 1, 0.66], ...BRASS})
         s.add('vinyl', turned([[0.115, 0.026], [0.1, 0.038], [0.02, 0.034], [0, 0.034]], 20), {at: [x, up, mid], size: [1, 1, 0.66], ...MATTE, tint: '#8c1230'})
@@ -168,7 +170,7 @@ export function build() {
       else if (row) TRUE[who](place(0, 0, 1), Q)
       else {
         // the true one in the middle, on both sides of it the two smallest eggs of the series
-        TRUE[who](place(0, -0.03, 0.96, turn), 3.4)
+        TRUE[who](place(0, -0.03, 0.96, turn), 4)
         for (const e of [-1, 1]) EGGS[who](stage(s, {at: [x + e * 0.1, up, mid + 0.04], turn: [0, -e * 0.35, 0], size: [0.135, 0.135, 0.125], crush: 0.16, least: 0.14}))
       }
     })

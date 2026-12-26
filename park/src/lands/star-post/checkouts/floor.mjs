@@ -102,7 +102,7 @@ export function build() {
     X1 = 22.42,
     Z0 = -2.28,
     Z1 = 9.76,
-    TONES = [SLAB, {...SLAB, a: '#cc88bc', b: '#6c4470'}, {...SLAB, a: '#ffbcd4', b: '#a4708c'}, {...SLAB, a: '#d898d4', b: '#745488', rough: 0.3}]
+    TONES = [SLAB, {...SLAB, a: '#b894b4', b: '#54405e'}, {...SLAB, a: '#ecc6cc', b: '#80607a'}, {...SLAB, a: '#c4a4cc', b: '#5c4a72', rough: 0.3}]
   s.add('stone', shape([X0, 0, -2.35, X0, 0, Z1, X1, 0, Z1, X0, 0, -2.35, X1, 0, Z1, X1, 0, -2.35]), {a: '#3a2a48', b: '#1c1426', c: '#4a3658', wear: 0})
   const rows = [Z0]
   while (rows.at(-1) < Z1 - 1.7) rows.push(rows.at(-1) + 0.95 + 0.5 * roll())
@@ -170,7 +170,7 @@ export function build() {
 
     const tilt = [0.012, -0.008, 0.01, -0.012, 0.006, -0.01][i] // nobody lays six rugs in one line
     const m = new T.Matrix4().makeRotationY(tilt).setPosition(x, 0, 2.88)
-    s.add('rug', rug(1.3, 2.5, roll), {matrix: m, ...MUSTARD, k: [48, 0.8, 1.25], a: '#a87a2a', b: '#4e2a16', c: '#cc9e4a', wear: 0.6, smooth: 30})
+    s.add('rug', rug(1.3, 2.5, roll), {matrix: m, ...MUSTARD, k: [62, 0.65, 1.25], a: '#a87a2a', b: '#4e2a16', c: '#cc9e4a', wear: 0.6, smooth: 30})
     for (const [k, g] of folded([0.4, 0.3, 0.4, 0.3], 0.125, 0.0222, 0.0072, 0.12).entries()) s.add('brass', g, {matrix: m, ...(k ? COPPER : BRIGHT)})
     s.add('brass', folded([0.425, 0.32, 0.425, 0.32], 0.134, 0.0215, 0.0035, 0.12)[0], {matrix: m, ...BRIGHT})
     s.add('brass', folded([0.425, 0.32, 0.425, 0.32], 0.134, 0.0215, 0.0035, 0.12)[1], {matrix: m, ...BRIGHT})

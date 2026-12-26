@@ -73,6 +73,7 @@ export function build() {
   for (const e of [[[343, 480], [372, 462], [430, 490], [508, 545], [498, 572], [412, 584], [362, 540]], [[706, 580], [760, 540], [880, 488], [904, 516], [872, 572], [792, 608], [724, 602]]]) {
     const m = e.reduce((a, p) => [a[0] + p[0] / e.length, a[1] + p[1] / e.length], [0, 0])
     s.add('lamp', hull([...e.map(p => spot([...p, 0.12])), ...e.map(p => spot([...p, 0])), ...e.map(p => spot([m[0] + (p[0] - m[0]) * 0.45, m[1] + (p[1] - m[1]) * 0.45, 0.2]))]), {...EYE, into: 'eyes'})
+    s.add('lamp', hull([...e.map(p => spot([m[0] + (p[0] - m[0]) * 0.5, m[1] + (p[1] - m[1]) * 0.5, 0.19])), ...e.map(p => spot([m[0] + (p[0] - m[0]) * 0.2, m[1] + (p[1] - m[1]) * 0.2, 0.225]))]), {a: '#ffa426', b: '#c84a08', c: '#ffe07a', k: [1.7, 0, 0, 1], into: 'eyes'})
     s.add('enamel', gem(solid(e.map(([u, v]) => [m[0] + (u - m[0]) * 1.22, m[1] + (v - m[1]) * 1.3, 0.09]), 0.3, 1), 0.01), {...MOUTH, a: '#1a0a30'})
   }
   // mouth: a dark hollow, wet gums, blunt teeth

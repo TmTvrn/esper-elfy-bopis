@@ -49,10 +49,12 @@ export function buildCapsuleWall() {
   dispatch(metal, glass)
   postmaster(metal, glass, prints)
   // Local helpers: f = forward from the wall's back plane (west is forward), z = plan north, y = height above the level origin.
-  const P = (k, f, y, z, sx, sy, sz, c, rx = 0, ry = 0, rz = 0, lit = false) => put(k, XB - f, y, z, sx, sy, sz, c, rx, ry, rz, lit)
+  // What shines by itself here is old gold in lamp light: brighter, the shelves would outshine the planet machine in front of them.
+  const calm = {[GOLD]: '#a86e22', [shine]: '#c8944a', '#ffe9ad': '#94643a', '#f3ecff': '#b8a294', '#ffb040': '#a8641c'},
+    P = (k, f, y, z, sx, sy, sz, c, rx = 0, ry = 0, rz = 0, lit = false) => put(k, XB - f, y, z, sx, sy, sz, (lit && calm[c]) || c, rx, ry, rz, lit)
   // A disc whose axis runs along x (a face plate on a west-facing surface): radius r, thickness t.
   const disc = (f, y, z, r, t, c, lit = false) => {
-    if (r > 0.055) return put('post', XB - f, y, z, r, t, r, c, 0, 0, PI / 2, lit)
+    if (r > 0.055) return P('post', f, y, z, r, t, r, c, 0, 0, PI / 2, lit)
     turn(
       metal,
       (d, u, v) => [XB - f - d, y + u, z + v],

@@ -103,17 +103,17 @@ function cut([outline, hole], sx, sy, x, z0, z1, bevel, inset = 0) {
 }
 function word(s, text, a0, a1) {
   const wide = c => Math.max(...GLYPH[c][0].map(p => p[0])),
-    gap = text === 'VAULT' ? 0.02 : 0.06, // V, A, L and T lean into each other
-    all = [...text].reduce((l, c) => l + wide(c) + gap, -gap),
+    gap = i => (i < text.length - 1 ? {FI: 0.1, VA: -0.13, AU: 0.03, UL: 0.07, LT: -0.07}[text.slice(i, i + 2)] ?? 0.06 : 0), // V, A, L and T lean into each other
+    all = [...text].reduce((l, c, i) => l + wide(c) + gap(i), 0),
     high = 0.352,
     k = (far(a1) - far(a0)) / all
   let x = 0
-  for (const c of text) {
+  for (const [i, c] of [...text].entries()) {
     const put = (material, z0, z1, bevel, inset, look) => s.add(material, round(cut(GLYPH[c], k, high, x, z0, z1, bevel, inset), a0, LOW + 0.066), look)
     put('brass', -0.006, 0.048, 0.007, 0, BRASS)
     put('enamel', 0.044, 0.055, 0.003, 0.008, {smooth: 35, ...CREAM, wear: 0.12})
     put('enamel', 0.054, 0.0595, 0.0025, 0.0155, {smooth: 35, ...CREAM, wear: 0.12})
-    x += (wide(c) + gap) * k
+    x += (wide(c) + gap(i)) * k
   }
 }
 /** A four-point spark with ridges, r to its long tip. */

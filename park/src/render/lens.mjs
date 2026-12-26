@@ -156,7 +156,7 @@ export function makeLens(renderer) {
   )
   const pPrint = pass(
     `${DEPTH}
- ${POWER}${TIDE}uniform sampler2D tMain,tA,tB,tGlow;uniform mat4 uProj;uniform vec2 uHalf;uniform float uFull,uGlow,uExpose,uTime,uSat,uDusk;uniform vec4 uAir;uniform vec3 uShade,uLight;uniform float uEdge;out vec4 o;
+ ${POWER}${TIDE}uniform sampler2D tMain,tA,tB,tGlow;uniform mat4 uProj;uniform vec2 uHalf;uniform float uFull,uGlow,uExpose,uTime,uSat,uDusk,uSnap;uniform vec4 uAir;uniform vec3 uShade,uLight;uniform float uEdge;out vec4 o;
  uniform mat3 uTurn;uniform vec3 uEye;uniform vec2 uWear;
  // How sharply the surface bends at p, from depth alone. A flat plane is exactly 0 because this depth is linear in 1/distance.
  float bend(vec2 e,float d,float a,float tan_){float l=raw(uv-e),r=raw(uv+e),k=d-a;float jl=abs(l-d)/abs(k),jr=abs(r-d)/abs(k),lim=tan_*7.;return jl>lim||jr>lim?0.:(l+r-2.*d)/(k*tan_);}
@@ -195,7 +195,7 @@ export function makeLens(renderer) {
   c+=texture(tGlow,uv).rgb*uGlow;
   c=neutral(max(c,0.)*uExpose);
   float y=dot(c,vec3(.2126,.7152,.0722));
-  c=dusk(c,uDusk*(1.-smoothstep(.015,.2,y)));c=mix(vec3(y),c,uSat);c*=mix(uShade,uLight,smoothstep(.0,.55,y));c=mix(c,c*c*(3.-2.*c),.1);
+  c=dusk(c,uDusk*(1.-smoothstep(.015,.2,y)));c=mix(vec3(y),c,uSat);c*=mix(uShade,uLight,smoothstep(.0,.55,y));c=mix(c,c*c*(3.-2.*c),uSnap);
   vec2 e=(uv-.5)*vec2(1.05,1.);c*=1.-uEdge*smoothstep(.16,.62,dot(e,e)*1.9);
   c=mix(c*12.92,1.055*pow(max(c,1e-5),vec3(1./2.4))-.055,step(.0031308,c));
   o=vec4(c+(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)/255.,1.);
@@ -213,6 +213,7 @@ export function makeLens(renderer) {
       uTime: U(0),
       uSat: U(1.05),
       uDusk: U(1),
+      uSnap: U(0.1), // how far light and dark are pulled apart at the end
       uShade: U(new T.Vector3(0.97, 0.96, 1.06)),
       uLight: U(new T.Vector3(1.02, 1, 0.97)),
       uEdge: U(0.24),
@@ -230,8 +231,10 @@ export function makeLens(renderer) {
       edge: pPrint.uniforms.uEdge,
       wear: pPrint.uniforms.uWear,
       dusk: pPrint.uniforms.uDusk,
+      snap: pPrint.uniforms.uSnap,
       shade: pPrint.uniforms.uShade,
       bright: pBright.uniforms.uFloor,
+      dress: light.uPkDress, // finer cloth for guests, people/dress.mjs
     },
     targets: {main, copy, gather},
   }

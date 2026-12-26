@@ -7,7 +7,7 @@ const {WINE, PLUM, MOULD} = looks,
   BRASS = {smooth: 35, ...looks.BRASS},
   OLD_BRASS = {smooth: 35, ...looks.OLD_BRASS},
   GREEN = {smooth: 35, ...looks.BOTTLE},
-  MOULD2 = {...MOULD, a: '#4e5e80', b: '#1e2640', c: '#6c7ea0'},
+  MOULD2 = {...MOULD, a: '#40565c', b: '#121e24', c: '#567078'},
   HOLLOW = {a: '#1a0e1e', b: '#08040c', c: '#120816', wear: 0, rough: 0.8, gloss: 0.1}, // enamel: the inside of a cast mouth
   THREAD = {a: '#d9a04a', b: '#7a4a1c', c: '#ffdc94', k: [160], wear: 0.1}, // cloth
   VIOLET = {a: '#a83cff', c: '#eac8ff', k: [1.1]} // lamp
@@ -104,7 +104,7 @@ function roarer(s) {
   // the one eye
   const E = [0, H[1] + 0.335, H[2] + 0.31]
   put('stone', turned([[0.155, -0.04], [0.16, 0.01], [0.135, 0.045], [0.115, 0.03]], 16).rotateX(PI / 2), look, {at: E, turn: [-0.35, 0, 0]})
-  put('stone', ball(0.125, 2), {...look, a: '#9a80a8'}, {at: E})
+  put('stone', ball(0.125, 2), {...look, a: '#94707c'}, {at: E})
   put('enamel', turned([[0.055, 0], [0.045, 0.012], [0, 0.016]], 12).rotateX(PI / 2), {...HOLLOW, smooth: 60}, {at: [E[0], E[1] + 0.035, E[2] + 0.118], turn: [-0.28, 0, 0]})
   for (const [a, h, b] of [[-1.15, 0.24, -0.2], [-0.6, 0.27, -0.15], [0, 0.22, -0.4], [0.6, 0.27, -0.15], [1.15, 0.24, -0.2]]) put('stone', horn(0.08, h, b), {...MOULD, smooth: 0}, {at: [0.35 * Math.sin(a), H[1] + 0.13 + 0.3 * Math.cos(a), H[2] - 0.05 - 0.08 * Math.cos(a)], turn: [0, 0, -a * 0.9]})
   // what the mould left behind: the seam over the skull, casting plugs, a chip
@@ -129,13 +129,13 @@ function shy(s) {
   for (const [x, h, lean, r, gaze] of [[0, 0.3, 0.02, 0.125, 0], [-0.17, 0.17, 0.42, 0.105, -0.5], [0.18, 0.2, -0.4, 0.11, 0.35]]) {
     const top = [x - Math.sin(lean) * h, 0.76 + Math.cos(lean) * h, 0.03]
     put('stone', tube([[x * 0.8, 0.68, 0], [(x * 0.8 + top[0]) / 2, (0.7 + top[1]) / 2, -0.02], top], t => 0.062 - 0.01 * t, {n: 8, steps: 4}), look)
-    put('stone', ball(r, 2), {...look, a: '#7888a8'}, {at: top})
+    put('stone', ball(r, 2), {...look, a: '#66808a'}, {at: top})
     put('stone', turned([[r * 1.09, 0], [r * 1.06, 0.03], [r * 0.8, r * 0.78], [0, r * 1.08]], 12), look, {at: top, turn: [-0.35, gaze, 0]})
     put('enamel', turned([[r * 0.42, 0], [r * 0.34, 0.012], [0, 0.018]], 12).rotateX(PI / 2), {...HOLLOW, smooth: 60}, {at: [top[0] + Math.sin(gaze) * r * 0.93, top[1] - r * 0.12, top[2] + Math.cos(gaze) * r * 0.93], turn: [0.1, gaze, 0]})
   }
   // a crooked little mouth with two square teeth
   put('enamel', slab([[-0.12, 0.012], [-0.06, 0.028], [0.05, 0.022], [0.12, 0.04], [0.08, -0.03], [0, -0.05], [-0.08, -0.035]], 0.03, 0.006), {...HOLLOW, smooth: 60}, {at: [0, 0.565, 0.225], turn: [0.02, 0, 0]})
-  for (const q of [-1, 1]) put('stone', block(0.045, 0.05, 0.03, 0.008), {...MOULD2, a: '#7888a8'}, {at: [q * 0.027, 0.572, 0.25]})
+  for (const q of [-1, 1]) put('stone', block(0.045, 0.05, 0.03, 0.008), {...MOULD2, a: '#66808a'}, {at: [q * 0.027, 0.572, 0.25]})
   for (const [x, y, z, r] of [[0.23, 0.64, 0.14, 0.035], [-0.25, 0.5, 0.12, 0.03], [0.27, 0.16, 0.16, 0.04], [-0.24, 0.22, 0.17, 0.03]]) put('stone', ball(r, 1), look, {at: [x, y, z], size: [1, 1, 0.6]})
   for (const [x, y, a] of [[0.29, 0.3, 1.4], [-0.29, 0.62, -1.3]]) put('stone', turned([[0.03, -0.02], [0.03, 0.035], [0.024, 0.04], [0, 0.04]], 8).rotateX(PI / 2), look, {at: [x, y, 0.02], turn: [0, a, 0]})
 }
@@ -159,7 +159,7 @@ export function build() {
   const s = new Set3('east')
   for (const z of COLUMNS) column(s, z)
   // hangings in dark folds behind everything
-  s.add('velvet', folds(0, 4.5, 0.1, 4.62, {seed: 21, rows: 7, wide: [0.14, 0.24], deep: 0.06}), {at: [6.985, 0, -7.55], turn: [0, -PI / 2, 0], smooth: 170, along: 'y', ...PLUM})
+  s.add('velvet', folds(0, 4.5, 0.1, 4.62, {seed: 21, rows: 7, wide: [0.14, 0.24], deep: 0.06}), {at: [6.985, 0, -7.55], turn: [0, -PI / 2, 0], smooth: 170, along: 'y', ...PLUM, a: '#200b20', c: '#40203c'})
   s.add('brass', tube([[6.9, 4.4, -3.2], [6.9, 4.4, -7.4]], 0.018, {n: 7, straight: true}), BRASS)
   bow(s, COLUMNS[0], COLUMNS[1], 3.78, 0.5)
   bow(s, COLUMNS[1], COLUMNS[2], 2.86, 0.72)
