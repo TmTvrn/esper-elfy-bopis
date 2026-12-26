@@ -227,8 +227,8 @@ export function halos(group, isLamp, {size = 3, power = 0.24} = {}) {
   return m
 }
 
-/** A beam of light with dust in it, from a lamp at `from` down to `to` (in the room). wide: its radius at both ends. deep: below 1 it is flatter from front to back, for a curtain close behind. It fades toward its sides. */
-export function beam({from, to, wide = [0.1, 1], deep = 1, color = '#ffd79a', power = 0.3}) {
+/** A beam of light with dust in it, from a lamp at `from` down to `to` (in the room). wide: its radius at both ends. deep: below 1 it is flatter from front to back, for a curtain close behind. near: a beam that people walk through fades for eyes closer than this many meters. It fades toward its sides. */
+export function beam({from, to, wide = [0.1, 1], deep = 1, color = '#ffd79a', power = 0.3, near = 0}) {
   const a = new T.Vector3(...from),
     b = new T.Vector3(...to),
     long = a.distanceTo(b),
@@ -242,15 +242,15 @@ export function beam({from, to, wide = [0.1, 1], deep = 1, color = '#ffd79a', po
         transparent: true,
         depthWrite: false,
         blending: T.AdditiveBlending,
-        uniforms: {uTime, uC: {value: new T.Color(color).multiplyScalar(power)}},
+        uniforms: {uTime, uNear: {value: near}, uC: {value: new T.Color(color).multiplyScalar(power)}},
         vertexShader: `varying vec3 vP,vN;varying float vDown;
           void main(){vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;vN=normalize(mat3(modelMatrix)*normal);vDown=1.-uv.y;gl_Position=projectionMatrix*viewMatrix*w;}`,
-        fragmentShader: `uniform vec3 uC;uniform float uTime;varying vec3 vP,vN;varying float vDown;
+        fragmentShader: `uniform vec3 uC;uniform float uTime,uNear;varying vec3 vP,vN;varying float vDown;
           float h(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
           float n(vec3 p){vec3 i=floor(p),f=fract(p);f*=f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
           void main(){vec3 e=normalize(cameraPosition-vP);float face=max(0.,-dot(normalize(vN),e));
             float haze=.55+.6*n(vP*vec3(1.3,.35,1.3)+vec3(uTime*.05,uTime*.03,0.)),speck=smoothstep(.93,.99,n(vP*34.+vec3(0.,uTime*.4,uTime*.15)));
-            gl_FragColor=vec4(uC*pow(face,3.2)*(haze+speck*1.6)*smoothstep(0.,.06,vDown)*mix(1.,.45,vDown)*smoothstep(1.,.8,vDown),1.);}`,
+            gl_FragColor=vec4(uC*pow(face,3.2)*(haze+speck*1.6)*smoothstep(0.,.06,vDown)*mix(1.,.45,vDown)*smoothstep(1.,.8,vDown)*(uNear>0.?smoothstep(uNear*.25,uNear,distance(cameraPosition,vP)):1.),1.);}`,
       }),
     )
   shape.scale(1, 1, deep).setAttribute('normal', round) // flat or not, it fades like a round one

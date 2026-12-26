@@ -346,6 +346,19 @@ window.deep = (u, v, z) => {
     d = new T.Vector3(2 * u - 1, 1 - 2 * v, 0.5).unproject(cam).sub(cam.position)
   return cam.position.clone().sub(o).addScaledVector(d, (z - cam.position.z + o.z) / d.z).toArray().map(x => +x.toFixed(2))
 }
+/** The room from any other place, as a picture. Meters of the room. For from.mjs. */
+window.shot = (at, look, fov = info.camera.fov) => {
+  const o = new T.Vector3(...ORIGIN)
+  if (at) {
+    cam.position.set(...at).add(o)
+    cam.lookAt(new T.Vector3(...look).add(o))
+  } else home()
+  cam.fov = at ? fov : info.camera.fov
+  cam.updateProjectionMatrix()
+  cam.updateMatrixWorld()
+  draw()
+  return canvas.toDataURL('image/webp', 0.92)
+}
 if (save) window.sheet = piece === 'materials' ? await materials() : await sheet()
 else {
   // ---------------------------------------------------------------- by hand

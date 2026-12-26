@@ -110,12 +110,16 @@ export const RECIPES = {
     paint: `float s=ply(vUvS),hair=n3(vec3((vUvS.x-vUvS.y)*20.,(vUvS.x+vUvS.y)*4.,3.));col=mix(uA,uB,smoothstep(.6,1.,s)*.75)*(.74+.46*hair);col=mix(col,uC,smoothstep(.55,.85,mid)*.35);rough=.9;`,
   },
   // Woven cloth: towels, sails, aprons, mats. uK.x threads per meter, uK.y soft pile. uC tints the hem and folds.
+  // uK.z daylight that comes through from behind, strongest near the dome light of the room (0 none, 1 a tent in the sun).
   cloth: {
     a: '#efe6d4', b: '#a8987e', c: '#ffffff', k: [260, 0, 0, 0], rough: 0.92, wear: 0.4, coat: 0,
     head: 'float weave(vec3 q){vec2 u=q.xy*uK.x*3.1416+q.z*uK.x*1.7;return sin(u.x)*sin(u.y);}',
     high: 'return weave(q)*.00035*uNear+(fbm(q*vec3(30.))-.5)*.0030*uK.y+(n3(q*9.)-.5)*.0025;',
     paint: `float w=weave(q)*uNear;col=mix(uB,uA,.62+.2*w+.28*mid)*(.9+.2*fine);col=mix(col,uB*.8,smoothstep(.5,1.,(1.-open)*.8+nook*.4)*.6);col=mix(col,uC,rim*.25);
-      float fuzz=pow(1.-abs(dot(normalize(cameraPosition-vP),n)),3.);col+=uA*fuzz*.22;rough=.93;`,
+      float fuzz=pow(1.-abs(dot(normalize(cameraPosition-vP),n)),3.);col+=uA*fuzz*.22;rough=.93;
+      if(uK.z>0.){float far=length(uDome.xyz-vP),sun=1./(1.+pow(far/1.35,3.)),slub=n3(p*vec3(3.,30.,95.))*.5+n3(p*vec3(80.,30.,4.))*.5,patch_=smoothstep(.52,.72,fbm(p*vec3(.9,.9,1.7)+2.6));
+        float thin=mix(.12,1.,smoothstep(.55,.98,abs(n.y)))*(.3+.7*smoothstep(.15,.7,open))*(.6+.8*slub);col*=(.72+.56*slub)*mix(.45,1.1,smoothstep(.55,.98,abs(n.y)));
+        glow=mix(uA*uA*1.4,uC*uA*1.6,min(1.,sun*1.2+patch_*.5))*uK.z*(.045+.85*sun+.16*patch_)*thin*(1.-.6*nook);}`,
   },
   // Velvet: dark where you look straight at it, glowing along the folds, brushed in patches, threadbare where it hangs over an edge.
   // uA the pile, uB the deep of the folds, uC the sheen. uK.x how strongly it is brushed.
