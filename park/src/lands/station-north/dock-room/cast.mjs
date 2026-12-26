@@ -154,30 +154,50 @@ function backgroundGuest(s) {
 }
 
 function skySkimmer(s) {
-  // Whimsical alien crested sky-skimmer swooping in open sky right of DOCK sign clutching a sandwich!
+  // Whimsical alien sky-glider swooping in open sky right of DOCK sign clutching a sandwich in its tendrils!
   const pos = [10.6, 2.86, -2.35]
   const m = new T.Matrix4().compose(V(pos), new T.Quaternion().setFromEuler(new T.Euler(0.08, -0.52, -0.18)), V(1.18, 1.18, 1.18))
   const put = (mat, geo, opt = {}) => s.add(mat, geo.clone().applyMatrix4(m), opt)
 
-  // Plump white body & head
-  put('cloth', ball(0.2, 2).scale(1.45, 0.85, 0.85), {smooth: 55, ...EYE_WHITE})
-  put('cloth', ball(0.14, 2).translate(0.26, 0.1, 0), {smooth: 55, ...EYE_WHITE})
-  // Tiny sailor/dock cap on its head
-  put('cloth', turned([[0.11, 0], [0.13, 0.05], [0.08, 0.09], [0, 0.1]], 8).translate(0.26, 0.2, 0), {smooth: 40, ...UNIFORM_BLUE})
-  // Bright amber beak
-  put('enamel', turned([[0.055, 0], [0.03, 0.14], [0, 0.22]], 6).rotateZ(-PI / 2 - 0.18).translate(0.37, 0.08, 0), {smooth: 40, a: '#f59c24', b: '#a4560a', c: '#ffd068', rough: 0.35})
-  // Expressive eyes
-  alienEye(s, [0.33, 0.14, 0.09], 0.026, m)
-  alienEye(s, [0.33, 0.14, -0.09], 0.026, m)
-  // Swept outstretched alien wings (white with dark slate tips)
+  const SKIMMER_TEAL = {a: '#44c6be', b: '#16666e', c: '#a4fff4', rough: 0.46}
+  const SKIMMER_FIN = {a: '#8c68d8', b: '#402684', c: '#d8beff', rough: 0.44}
+  const ANTENNA_GLOW = {a: '#7cf6ff', b: '#22a4bc', c: '#ffffff', k: [1.5, 0, 0, 0]}
+
+  // Sleek faceted teal alien body & lilac head (zero bird/gull white-and-beak motif)
+  put('skin', ball(0.19, 1).scale(1.5, 0.78, 0.88), {smooth: 25, ...SKIMMER_TEAL})
+  put('skin', ball(0.145, 2).scale(1.08, 0.92, 0.95).translate(0.25, 0.09, 0), {smooth: 50, ...SKIN_LILAC})
+  // Dorsal lilac crest fin along back
+  put('skin', block(0.28, 0.09, 0.04, 0.015).rotateZ(-0.18).translate(-0.04, 0.16, 0), {smooth: 35, ...SKIMMER_FIN})
+  // Twin trailing alien ribbon-tail streamers
   for (const side of [-1, 1]) {
-    put('cloth', block(0.24, 0.045, 0.68, 0.02).rotateX(side * 0.38).rotateY(side * -0.22).translate(-0.06, 0.18, side * 0.42), {smooth: 40, ...EYE_WHITE})
-    put('cloth', block(0.18, 0.035, 0.42, 0.015).rotateX(side * 0.55).rotateY(side * -0.32).translate(-0.18, 0.34, side * 0.82), {smooth: 40, ...ENAMEL_NAVY})
+    put('skin', tube([[-0.24, 0.01, side * 0.04], [-0.46, 0.05, side * 0.11], [-0.66, 0.02, side * 0.16]], 0.022, {n: 6}), {smooth: 45, ...SKIMMER_FIN})
   }
-  // Chunky multi-layer sandwich held in beak!
+  // Tiny sailor/dock cap perched jauntily on its head
+  put('cloth', turned([[0.105, 0], [0.125, 0.05], [0.08, 0.09], [0, 0.1]], 8).translate(0.25, 0.2, 0), {smooth: 40, ...UNIFORM_BLUE})
+  // Twin glowing antennae curving from the brow
+  for (const side of [-1, 1]) {
+    put('skin', tube([[0.29, 0.18, side * 0.06], [0.36, 0.3, side * 0.12], [0.43, 0.36, side * 0.15]], 0.014, {n: 6}), {smooth: 45, ...SKIN_LILAC})
+    put('lamp', ball(0.032, 1).translate(0.44, 0.37, side * 0.15), {smooth: 45, ...ANTENNA_GLOW})
+  }
+  // Three expressive alien eyes (two lateral + one center brow eye)
+  alienEye(s, [0.34, 0.12, 0.09], 0.028, m)
+  alienEye(s, [0.34, 0.12, -0.09], 0.028, m)
+  alienEye(s, [0.38, 0.17, 0], 0.024, m)
+  // Pair of curved coral alien tendrils clutching the sandwich (no bird beak)
+  for (const side of [-1, 1]) {
+    put('skin', tube([[0.36, 0.05, side * 0.05], [0.46, 0.01, side * 0.09], [0.54, -0.02, side * 0.07]], 0.02, {n: 6}), {smooth: 45, ...SKIN_CORAL})
+  }
+  // Sweeping double-tiered alien ribbon-fins (iridescent teal inner + lilac-violet outer sweep)
+  for (const side of [-1, 1]) {
+    put('skin', block(0.26, 0.04, 0.66, 0.018).rotateX(side * 0.36).rotateY(side * -0.22).translate(-0.04, 0.16, side * 0.42), {smooth: 40, ...SKIMMER_TEAL})
+    put('skin', block(0.2, 0.03, 0.48, 0.014).rotateX(side * 0.52).rotateY(side * -0.34).translate(-0.18, 0.32, side * 0.84), {smooth: 40, ...SKIMMER_FIN})
+    put('skin', block(0.14, 0.025, 0.34, 0.01).rotateX(side * 0.24).rotateY(side * -0.45).translate(-0.22, 0.08, side * 0.32), {smooth: 40, ...SKIN_CORAL})
+  }
+  // Chunky multi-layer sandwich held in its alien tendrils!
   const sm = m.clone().multiply(new T.Matrix4().compose(V(0.56, -0.02, 0), new T.Quaternion().setFromEuler(new T.Euler(0.1, 0.2, -0.35)), V(1, 1, 1)))
   s.add('wood', block(0.22, 0.045, 0.18, 0.012).translate(0, 0.045, 0).applyMatrix4(sm), {smooth: 35, a: '#e6b878', b: '#9a6830', c: '#fff0cc', rough: 0.78})
   s.add('leaf', block(0.24, 0.024, 0.2, 0.008).translate(0, 0.012, 0).applyMatrix4(sm), {smooth: 35, a: '#56b23a', b: '#24661c', c: '#b8f062'})
   s.add('enamel', block(0.2, 0.024, 0.17, 0.008).translate(0, -0.012, 0).applyMatrix4(sm), {smooth: 35, ...HULL_CRIMSON})
   s.add('wood', block(0.22, 0.045, 0.18, 0.012).translate(0, -0.045, 0).applyMatrix4(sm), {smooth: 35, a: '#e6b878', b: '#9a6830', c: '#fff0cc', rough: 0.78})
 }
+
