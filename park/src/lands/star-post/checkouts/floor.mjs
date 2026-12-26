@@ -170,7 +170,7 @@ export function build() {
 
     const tilt = [0.012, -0.008, 0.01, -0.012, 0.006, -0.01][i] // nobody lays six rugs in one line
     const m = new T.Matrix4().makeRotationY(tilt).setPosition(x, 0, 2.88)
-    s.add('rug', rug(1.3, 2.5, roll), {matrix: m, ...MUSTARD, k: [62, 0.65, 1.25], a: '#a87a2a', b: '#4e2a16', c: '#cc9e4a', wear: 0.6, smooth: 30})
+    s.add('rug', rug(1.3, 2.5, roll), {matrix: m, ...MUSTARD, k: [62, 0.65, 1.25], a: '#936c26', b: '#42220f', c: '#b48a3c', wear: 0.6, smooth: 30})
     for (const [k, g] of folded([0.4, 0.3, 0.4, 0.3], 0.125, 0.0222, 0.0072, 0.12).entries()) s.add('brass', g, {matrix: m, ...(k ? COPPER : BRIGHT)})
     s.add('brass', folded([0.425, 0.32, 0.425, 0.32], 0.134, 0.0215, 0.0035, 0.12)[0], {matrix: m, ...BRIGHT})
     s.add('brass', folded([0.425, 0.32, 0.425, 0.32], 0.134, 0.0215, 0.0035, 0.12)[1], {matrix: m, ...BRIGHT})

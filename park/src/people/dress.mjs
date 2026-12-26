@@ -7,7 +7,7 @@ import {measure} from '../style/pbr/kit.mjs'
 const REACH = 0.12
 /** Gives a figure (loose triangles, meters) how far every corner is from the sharp edges of its face. 0 is far, so a shape without it has no seams. */
 export function seams(g) {
-  const {rim3, nook3} = measure(new T.BufferGeometry().setAttribute('position', g.attributes.position), 16).attributes,
+  const {rim3, nook3} = measure(new T.BufferGeometry().setAttribute('position', g.attributes.position), 24).attributes,
     n = rim3.count,
     out = new Uint8Array(4 * n)
   for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) out[4 * i + k] = 255 * Math.max(0, 1 - Math.min(rim3.array[3 * i + k], nook3.array[3 * i + k]) / REACH)
@@ -40,7 +40,7 @@ export function dress(s, person) {
           vec3 c=diffuseColor.rgb;
           c*=mix(1.,(.74+.26*fold+.24*felt)*(.62+.58*w)*(.86+.28*fine),uPkDress.w);
           // a pressed edge, rubbed pale, and a row of stitches beside it
-          float line=px*.8,edge=1.-smoothstep(.0035,.0045+line,d+.003*(felt-.5)),stitch=smoothstep(.0125-line,.0135,d)*(1.-smoothstep(.0165,.0175+line,d))*step(.36,fract((p.x+p.y*1.31+p.z)*34.))*(1.-smoothstep(.004,.009,px));
+          float line=px*.8,edge=1.-smoothstep(.0035,.0045+line,d+.003*(felt-.5)),stitch=smoothstep(.0125-line,.0135,d)*(1.-smoothstep(.0158,.0166+line,d))*step(.36,fract((p.x+p.y*1.31+p.z)*34.))*(1.-smoothstep(.004,.009,px));
           float under=smoothstep(.0045,.007,d)*(1.-smoothstep(.011,.03,d));
           c*=1.-.24*under*uPkDress.w;
           c=mix(c,c*1.5+vec3(.05,.035,.025)*(.4+c),.75*edge*uPkDress.w);
