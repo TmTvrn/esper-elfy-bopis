@@ -17,7 +17,7 @@ import {
 export const ready = true
 
 // Warm rosy-cream sclera that blushes softly rosy toward both corners (via eye shader nook/open)
-const SCLERA = {a: '#fae8cc', b: '#ce6660', c: '#ffffff'}
+const SCLERA = {a: '#f2cfa8', b: '#c4524a', c: '#ffffff', k: [1]}
 const CORNEA = {a: '#eef6fa', b: '#9ab4c0', c: '#ffffff', k: [0.07]}
 
 // Six eyes ~20% larger so each nearly kisses the crimson gum arch, tilted away from the mouth.
