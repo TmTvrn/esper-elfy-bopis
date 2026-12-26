@@ -85,7 +85,7 @@ export function word(text, {size = 0.3, depth = 0.04, bevel = Math.min(0.01, dep
     solid = join(parts)
   solid.translate(-wide / 2, 0, 0)
   // where two strokes meet, one bulb is enough
-  const apart = bulbs.filter(([a, b], i) => !bulbs.slice(0, i).some(([c, d]) => Math.hypot(a - c, b - d) < 0.105 * size))
+  const apart = bulbs.filter(([a, b], i) => !bulbs.slice(0, i).some(([c, d]) => Math.hypot(a - c, b - d) < Math.min(0.105, step * 0.8) * size))
   return {solid, wide, bulbs: apart.map(([a, b]) => [a - wide / 2, b])}
 }
 export const bend = (g, r) => warp(g.clone(), (x, y, z) => [(r + z) * Math.sin(x / r), y, (r + z) * Math.cos(x / r) - r])

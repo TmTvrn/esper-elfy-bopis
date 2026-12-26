@@ -2,7 +2,9 @@
 
 A field lab under a circus-red tent, where the crew digs a giant out of an alien world and sells the kits for it. Warm sun through worn canvas, cool light from the works behind. Code: `park/src/lands/diggings/fossil-dig/`, one file for each piece. Draw with `node studio/scene/look.mjs fossil-dig/<piece>`.
 
-**Done: canopy, shell, westwall, eastrock. The rest is still ROUGH.** The large shapes already land on the picture, so keep places and outlines and replace the shapes. `counter` and `usher` are empty stubs (`ready = false`), the old things still stand there.
+**Done: canopy, shell, westwall, eastrock, skeleton, skull, tray, counter. The rest (forgotten, table, tools, usher) is still ROUGH.** The large shapes already land on the picture, so keep places and outlines and replace the shapes. `usher` is an empty stub (`ready = false`), the old one still stands there.
+
+**Sculpting.** Bones, creatures and casts are bodies melted together with `park/src/style/pbr/sculpt.mjs` (`fuse`, `carve`, `hewn`, `bough` …) in the material `bone` (looks `OLD_BONE`, `RIB_BONE`, `TUSK`). Take the same for the usher and the Forgotten. `index.mjs` joins equal materials of all pieces into one mesh, so reuse the looks: a new look costs a mesh, an old one does not. `counter.mjs` exports nothing, but `skeleton.mjs` has `vertebra(n, cell)` and `skull.mjs` has `tooth(w, h, d)`.
 
 **Frame.** Meters, 0 on the floor under the camera, x right, y up, -z ahead. World = room + [-9.6, 0.08, -60]. Camera [0, 1.6, 0.15] looks at [-1.27, 2.83, -5.6], 68 degrees. It is the park's own view, 15 cm further back.
 
@@ -28,7 +30,7 @@ A field lab under a circus-red tent, where the crew digs a giant out of an alien
 | tube slide | **the Forgotten** (below): it was always a slide-like wave, and stays a named friend |
 
 ## For every piece
-Budget is triangles / meshes. The room may have 260,000 / 170 together. Used by the finished ones: canopy 46,500 / 21, shell 35,400 / 32, westwall 35,100 / 21, eastrock 9,700 / 18. A bar many meters long and only millimeters thin can turn the whole room black (bad numbers in the reflections): cut it into short pieces. All stone things use `stone` with looks, `smooth` only on round ones. Lamps only at the places in `light.mjs`.
+Budget is triangles / meshes. The room may have 260,000 / 170 together. Used by the finished ones: canopy 46,500 / 21, shell 35,400 / 32, westwall 35,100 / 21, eastrock 9,700 / 18, skeleton 42,000 / 23, skull 16,000 / 13, tray 22,400 / 33, counter 38,700 / 55. Drawn on its own a piece shows more meshes than it costs in the room, where equal materials are joined: the whole room stands at 251,000 / 135 now. Table, tools, Forgotten and usher should stay under 60,000 triangles together. A bar many meters long and only millimeters thin can turn the whole room black (bad numbers in the reflections): cut it into short pieces. All stone things use `stone` with looks, `smooth` only on round ones. Lamps only at the places in `light.mjs`.
 
 ### Lot 1: the building
 **shell** · floor, gantry, posts · 22,000 / 14
@@ -65,9 +67,9 @@ Budget is triangles / meshes. The room may have 260,000 / 170 together. Used by 
 
 ### Lot 2: the Giant and the dig
 **skeleton** · spine, forked ribs, rib baskets · 48,000 / 14
-- 13 joints, `joint(i)`; 0 is the thin tail at the left, 12 the neck under the skull. Three-lobed, 0.38 r to each lobe, 0.34 r thick, window r 0.17 r with a cut marrow gem set back in it. Not 13 copies: three shapes, turned and worn differently, pores, cracks, a teal or pink vein in joints 9 to 11. Spacers of darker cartilage between them.
-- Forked ribs in pairs on joints 0 to 10, `MARROW_BONE`, along the path in the file. Ends knuckled, second branch from the last third. Lowest point y 3.05: heads stay clear.
-- Museum hardware: leather or steel bands with brass buckles between joints 2|3, 4|5, 6|7, 8|9, 10|11, clevis and cable up to the tent at joints 1, 4, 7, 10. Bone tags with picture signs on cords at [-3.53, 3.69, -4.6], [-1.37, 3.96, -4.6], [-0.34, 4.22, -4.4]; they swing 2 degrees.
+- 15 vertebrae along `joint(t)`, t from -0.4 (tail, left) to 12 (under the skull), closer together at the tail as in the picture. Three-lobed: a heavy belly and two unequal lobes on the crest, a wide window with a bed of marrow crystals, prongs that reach over the next one. No two are equal. Darker cartilage and a strap between them.
+- One forked rib to each vertebra (not pairs: near ones would point into the picture as stubs), red-brown, both tines knuckled. Lowest point y 3.05: heads stay clear.
+- Museum hardware: leather or steel bands with brass buckles between joints 2|3, 4|5, 6|7, 8|9, 10|11, clevis and cable up to the tent at joints 1, 4, 7, 10. Bone tags with picture signs on cords at [-3.53, 3.69, -4.6], [-1.17, 3.61, -3.9], [-0.34, 4.22, -4.4]; they swing 2 degrees.
 - Caged bulb at [0.5, 3.6, -3.6], hung from joint 10.
 - Three rib baskets at the top, x -6.27, -3.32, -0.39, z -1.1 to -2.1, y 3.84 to 4.82: thick pale half rings on two ropes with brass clamps. The first two are the picture's upper left corner.
 
@@ -86,8 +88,9 @@ Budget is triangles / meshes. The room may have 260,000 / 170 together. Used by 
 
 **counter** · back counter · 34,000 / 20
 - x -5.5 to 5.0, z -9.65 to -9.04, height 2.10. Boards with products: tops at y 0.10, 0.55, 1.00, 1.45, front edge z -9.04, depth 0.55, back panel z -9.62. **Exactly these**, products stand on them (`goods` in the workbench).
-- `FIXTURE` carcass, posts with brass shoes at x -5.5, -2.9, -0.7, 0.74, 2.24, 3.73, 5.0, plum plinth and cornice with a brass line, small arched braces. Two openings right of the middle (x 1.48 and 2.98, y 1.12, r 0.6) are framed by brass ring gates with bolts, in front of the boards at z -9.06, open in the middle, a rock and crystal nest behind them only where no pack stands.
-- On top, y 2.1 to 3.1, from the left: the dial board [-4.9, 3.0] (large round window with three drops, small gauge beside it, on a brass pipe), geode eggs, the toy digging rover at [-1.2, 2.5] (keep it: orange and blue, cyan eyes), rib arches of a small giant x 0.5 to 2, round lantern [2.62, 2.32, -9.25], crystals at [2.9, 2.5], and the large plaster cast, 0.5 wide, on two brass stands at [4.2, 2.35].
+- `FIXTURE` carcass, posts with brass shoes at x -5.5, -2.9, -0.7, 0.74, 2.24, 3.73, 5.0, plum plinth and cornice with a brass line, small arched braces. Two openings right of the middle (x 1.48 and 2.98, y 1.12, r 0.6) are framed by brass ring gates with bolts, in front of the boards at z -9.06, open in the middle, a rock and crystal nest behind them only in the gaps between the packs (x 1.38, 2.0 and 3.44 on the board at 0.55, 1.97 on the two above). The board at 1.45 starts at x -3.36: tall packs stand left of it.
+- Behind it stands the **finds rack**: two dark boards at y 2.98 and 3.5, x -4.45 to 2.3, z -9.56, with specimen jars, sign boxes, the bone finder with three small screens, the three rose domes, two slates and two small lamps. It is what the picture shows over the tray, and hides the bare wall there.
+- On top, y 2.1 to 3.1, from the left: the dial board [-5.2, 3.3] (large round window with three drops, small gauge beside it, on a brass pipe), geode eggs, the toy digging rover at [-1.2, 2.5] (keep it: orange and blue, cyan eyes), rib arches of a small giant x 0.5 to 2, round lantern [2.62, 2.32, -9.25], crystals at [2.9, 2.5], and the large plaster cast, 0.5 wide, on two brass stands at [4.2, 2.35].
 - Nothing at x 3.15 to 3.75 in front (bin).
 
 ### Lot 3: things to touch

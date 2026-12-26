@@ -23,6 +23,7 @@ const empty = () => {
     uSkyFill: {value: new T.Color(0, 0, 0)}, // soft light from above and from below, where a spot is open
     uFront: {value: new T.Color(0, 0, 0)}, // broad soft light from where the guest comes in
     uFrontAt: {value: new T.Vector3(0, 0.4, 1)},
+    uPane: {value: 1}, // how clearly the bright way in stands in polished things as two panes (front.pane)
     uGlint: {value: new T.Color(0, 0, 0)}, // long bright windows that only metal sees, for rooms full of gold
     uLowFill: {value: new T.Color(0, 0, 0)},
     uPark: {value: 1}, // how much of the park's own soft lamp light reaches the finished surfaces
@@ -58,6 +59,7 @@ export function lightRoom(group, {lamps = [], dome, fill, front, glint, park = 1
   if (front) {
     room.uFront.value.set(front.color).multiplyScalar(front.power)
     room.uFrontAt.value.set(...front.from).normalize()
+    room.uPane.value = front.pane ?? 1
   }
   if (glint) room.uGlint.value.set(glint.color).multiplyScalar(glint.power)
   if (fill) {

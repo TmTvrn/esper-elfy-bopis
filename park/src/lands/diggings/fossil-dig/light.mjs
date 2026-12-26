@@ -1,9 +1,9 @@
 // Where the light of the Fossil Dig comes from. Only the lead changes this. A piece that makes a lamp puts its bulb at one of these places.
 export const LIGHT = {
   // the sun behind the thin place of the tent, upper left
-  dome: {at: [-3.3, 5.1, -2.2], radius: 1.2, color: '#ffc47a', power: 15},
+  dome: {at: [-3.3, 5.1, -2.2], radius: 1.2, color: '#ffcc88', power: 21},
   beams: [ // they fall behind the spine, so that no bone is veiled
-    {from: [-3.4, 5.25, -5.0], to: [-5.4, 0.4, -7.6], wide: [0.35, 1.5], color: '#ffb866', power: 0.6, near: 6},
+    {from: [-3.4, 5.25, -5.0], to: [-5.4, 0.4, -7.6], wide: [0.35, 1.5], color: '#ffb866', power: 0.85, near: 6},
     {from: [-2.5, 5.25, -4.9], to: [-2.9, 0.6, -7.2], wide: [0.2, 0.9], color: '#ffb866', power: 0.36, near: 6},
     {from: [1.6, 5.3, -8.6], to: [0.4, 0.6, -6.2], wide: [0.2, 0.9], color: '#ffc27a', power: 0.32, near: 6},
   ],
@@ -25,7 +25,7 @@ export const LIGHT = {
     {at: [-7.6, 2.4, -5.4], color: '#ffa860', power: 1.6, size: 0.5}, // and one for the west wall
     {at: [0.6, 2.6, -9.2], color: '#7a9cff', power: 1.6, size: 0.5}, // cool light from the works behind
     {at: [-3.4, 2.6, -8.6], color: '#7a9cff', power: 1.4, size: 0.5},
-    {at: [-3.4, 4.3, -4.2], color: '#ffb060', power: 2.6, size: 0.7}, // the sun on the inside of the tent, left
+    {at: [-3.4, 4.3, -4.2], color: '#ffbc70', power: 4.2, size: 0.7}, // the sun on the inside of the tent, left
     {at: [1.6, 4.4, -7.4], color: '#ff9a5a', power: 2.2, size: 0.7}, // and right, toward the back
   ],
 }

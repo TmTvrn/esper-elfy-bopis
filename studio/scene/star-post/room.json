@@ -3,6 +3,7 @@
   "view": "artStarPost",
   "module": "/src/lands/star-post/checkouts/index.mjs",
   "origin": [-29.6, 0.08, -10.18],
+  "behind": "#2a1f44",
   "box": [-8, -0.4, -7, 24, 6, 16],
   "camera": {"at": [0, 1.53, 0], "look": [4.4, 1.63, 5.68], "fov": 67}
 }
