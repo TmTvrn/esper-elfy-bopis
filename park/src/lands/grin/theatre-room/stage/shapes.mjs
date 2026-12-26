@@ -25,63 +25,34 @@ export function buildDiamondField({w = 0.28, h = 0.36} = {}) {
   return {gem, bezel}
 }
 
-/**
- * Build the wavy arched gold stem and a pair/cluster of carved gold leaves spanning one field
- * between two neighboring diamonds (span = width between diamond centers, local origin at field center).
- */
+/** A carved vine between two gems: a long wave, curls that roll up at its ends, and a plump leaf of three lobes in the middle. */
 export function buildCarvedLeaves(span = 1.48) {
-  const gold = []
-  const half = span * 0.42
-
-  // Graceful double-arch wavy stem sweeping from lower left over the crest to lower right
-  const stemPts = [
-    [-half, -0.17, 0.024],
-    [-half * 0.55, 0.06, 0.028],
-    [-half * 0.14, 0.14, 0.032],
-    [0, 0.04, 0.034],
-    [half * 0.14, 0.14, 0.032],
-    [half * 0.55, 0.06, 0.028],
-    [half, -0.17, 0.024],
-  ]
-  gold.push(tube(stemPts, 0.022, {n: 6, steps: 18}))
-
-  // Secondary lower scroll curl hugging the bottom molding
-  const subLeft = [
-    [-half * 0.72, -0.15, 0.024],
-    [-half * 0.45, -0.04, 0.028],
-    [-half * 0.28, -0.10, 0.026],
-  ]
-  const subRight = [
-    [half * 0.72, -0.15, 0.024],
-    [half * 0.45, -0.04, 0.028],
-    [half * 0.28, -0.10, 0.026],
-  ]
-  gold.push(tube(subLeft, 0.016, {n: 5, steps: 8}))
-  gold.push(tube(subRight, 0.016, {n: 5, steps: 8}))
-
-  // Pair of carved gold leaves (plus a small center bud) blossoming at the center of the wavy stem
-  const leaves = [
-    {long: 0.28, wide: 0.13, rz: 0.85, ox: -0.04, oy: 0.04},
-    {long: 0.28, wide: 0.13, rz: -0.85, ox: 0.04, oy: 0.04},
-    {long: 0.22, wide: 0.10, rz: 2.35, ox: -0.03, oy: -0.02},
-    {long: 0.22, wide: 0.10, rz: -2.35, ox: 0.03, oy: -0.02},
-  ]
-  for (const lf of leaves) {
-    const g = leaf(lf.long, lf.wide, 0.24, 5)
-    // leaf() lies in XZ along +Z; rotate so it lies flat on the XY stage front facing +Z
-    g.rotateX(-PI / 2)
-    g.rotateZ(lf.rz)
-    g.translate(lf.ox, lf.oy, 0.045)
-    gold.push(g)
+  const half = span / 2 - 0.16, out = []
+  const thick = r => t => r * (0.45 + 0.55 * Math.sin(Math.min(1, Math.max(0, t)) * PI))
+  for (const side of [-1, 1]) {
+    // from the gem up over the panel and down to the leaf, then a curl under it
+    const wave = Array.from({length: 13}, (_, i) => {
+      const t = i / 12
+      return [side * half * (1 - t * 0.86), -0.13 + 0.25 * Math.sin(t * PI) ** 0.8 + 0.06 * t, 0.012]
+    })
+    out.push(tube(wave, thick(0.021), {n: 7, steps: 30}))
+    const curl = (x, y, r, way, from) => tube(Array.from({length: 18}, (_, i) => {
+      const a = from + way * i * 0.42, k = r * (1 - i / 21)
+      return [side * (x + Math.cos(a) * k), y + Math.sin(a) * k, 0.012 + 0.0006 * i]
+    }), t => 0.017 * (1 - 0.55 * t), {n: 7, steps: 40})
+    out.push(curl(half * 0.56, -0.055, 0.092, 1, 1.9), curl(half * 0.94, 0.1, 0.055, -1, -2))
   }
-
-  // Central carved gold rosette boss
-  const boss = ball(0.044, 0)
-  boss.scale(1.0, 1.0, 0.65)
-  boss.translate(0, 0.02, 0.048)
-  gold.push(boss)
-
-  return gold
+  for (const [turn, long, wide] of [[0, 0.23, 0.11], [0.95, 0.2, 0.1], [-0.95, 0.2, 0.1], [2.2, 0.13, 0.075], [-2.2, 0.13, 0.075]]) {
+    const lobe = new T.SphereGeometry(1, 14, 10).scale(wide / 2, long / 2, 0.03).translate(0, long / 2, 0).toNonIndexed()
+    lobe.deleteAttribute('normal')
+    const P = lobe.attributes.position
+    for (let i = 0; i < P.count; i++) {
+      const x = P.getX(i), y = P.getY(i)
+      P.setXYZ(i, x * (1.25 - 0.75 * (y / long)), y, P.getZ(i) - 0.016 * Math.exp(-((x / 0.008) ** 2)) + 0.03) // a rib pressed in down the middle
+    }
+    out.push(lobe.rotateZ(turn).translate(0, -0.06, 0))
+  }
+  return out
 }
 
 /**
