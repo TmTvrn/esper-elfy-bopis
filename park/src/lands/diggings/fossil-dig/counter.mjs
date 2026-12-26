@@ -3,7 +3,7 @@
 import {Set3, T, block, slab, tube, turned, ring, hull, ball, PI, TAU} from '../../../style/pbr/kit.mjs'
 import {sculpt, orb, bough, brick, fuse, carve, lumpy} from '../../../style/pbr/sculpt.mjs'
 import {FIXTURE, BOARD, BRASS, IRON, BLUE, TRUSS, HAZARD, ROVER, LACQUER, LEATHER, TIMBER, DARK_WOOD, PLASTER, OLD_BONE, RIB_BONE, TUSK, ROCK, MARROW, EYE_GEM, AMETHYST, PINK_GEM, ICE_GEM, ROPE, BULB} from './looks.mjs'
-import {boulder, cluster, seal, shard} from './rocks.mjs'
+import {boulder, chip, cluster, seal, shard} from './rocks.mjs'
 import {bell} from './lamps.mjs'
 import {vertebra} from './skeleton.mjs'
 export const ready = true
@@ -15,7 +15,7 @@ const lobes = (R, n = 24) => Array.from({length: n}, (_, i) => { const a = (i / 
 
 export function build() {
   const s = new Set3('counter'),
-    knob = (x, y, z, k = 1) => s.add('brass', turned([[0.02, 0], [0.018, 0.012], [0, 0.016]].map(q => q.map(v => v * k)), 9).rotateX(PI / 2), {at: [x, y, z], smooth: 60, ...BRASS})
+    knob = (x, y, z, k = 1) => s.add('brass', turned([[0.02, 0], [0.018, 0.012], [0, 0.016]].map(q => q.map(v => v * k)), 7).rotateX(PI / 2), {at: [x, y, z], smooth: 60, ...BRASS})
   const long = X1 - X0, mid = (X0 + X1) / 2
 
   // ------------------------------------------------ the case. Board tops at 0.10, 0.55, 1.00 and 1.45: the products stand on them
@@ -62,7 +62,7 @@ export function build() {
   // ------------------------------------------------ two ring gates, open in the middle, bolted to the posts
   for (const cx of [1.49, 2.985]) {
     const cy = 1.06, z = FRONT + 0.0
-    s.add('brass', turned([[0.56, 0], [0.56, 0.03], [0.585, 0.045], [0.61, 0.045], [0.618, 0.036], [0.636, 0.036], [0.645, 0.045], [0.665, 0.042], [0.675, 0.03], [0.675, 0], [0.56, 0]], 40).rotateX(PI / 2), {at: [cx, cy, z], smooth: 35, ...BRASS})
+    s.add('brass', turned([[0.56, 0], [0.56, 0.03], [0.585, 0.045], [0.61, 0.045], [0.618, 0.036], [0.636, 0.036], [0.645, 0.045], [0.665, 0.042], [0.675, 0.03], [0.675, 0], [0.56, 0]], 32).rotateX(PI / 2), {at: [cx, cy, z], smooth: 35, ...BRASS})
     for (let i = 0; i < 12; i++) { const a = ((i + 0.5) / 12) * TAU; knob(cx + 0.627 * Math.cos(a), cy + 0.627 * Math.sin(a), z + 0.036, 0.95) }
     // a hinge to the left, a catch to the right, and the giant's sign on top
     s.add('brass', block(0.05, 0.16, 0.05, 0.01), {at: [cx - 0.685, cy, z + 0.03], ...BRASS})
@@ -71,12 +71,32 @@ export function build() {
     s.add('brass', slab(lobes(0.075), 0.03, 0.008, {holes: [circle(14, 0.03).reverse()]}), {at: [cx, cy + 0.625, z + 0.03], smooth: 30, ...BRASS})
     s.add('crystal', ball(0.031, 1), {at: [cx, cy + 0.625, z + 0.046], ...MARROW, wear: 0})
   }
-  // rock and crystal nests behind the gates, only where no pack stands
-  for (const [x, y, w] of [[1.375, 0.55, 0.26], [2.0, 0.55, 0.46], [1.97, 1.0, 0.28], [1.97, 1.45, 0.26], [3.44, 0.55, 0.25]]) {
-    const n = Math.round(w * 100)
-    for (let i = 0; i < 3; i++) s.add('stone', boulder(w * 0.42, 0.12, 0.16, n + i), {at: [x + (i - 1) * w * 0.3, y + 0.035, -9.3 + 0.05 * (i % 2)], ...(i % 2 ? ROCK.violet : ROCK.plum)})
-    cluster(s, [x, y + 0.05, -9.32], [[-0.3 * w, 0, 0.13, 0.034, -0.05, 0.02, 1], [-0.12 * w, -0.02, 0.24, 0.05, -0.02, 0, 0], [0.08 * w, 0.0, 0.19, 0.044, 0.03, 0.03, 0], [0.26 * w, -0.01, 0.15, 0.04, 0.05, 0, 0], [0.0, 0.07, 0.1, 0.03, 0, 0.06, 1]].map(q => [q[0], q[1], q[2], q[3], q[4] * 4, q[5] * 3, q[6]]), [{...MARROW, wear: 0}, ICE_GEM])
-  }
+  // behind each gate an opened geode, cut into layers by the boards: dark rock outside, a pale rind, crystals in the middle. It also covers the plain backs of cartons there
+  const REAR = -9.235, gems = [{...MARROW, wear: 0}, ICE_GEM, AMETHYST]
+  for (const [cx, x0, x1] of [[1.49, 0.8, 2.18], [2.985, 2.3, 3.67]])
+    for (const y of [0.55, 1.0, 1.45]) {
+      const n = 7, w = (x1 - x0) / n
+      s.add('stone', chip(x1 - x0, 0.33, 0.03), {at: [(x0 + x1) / 2, y + 0.165, REAR], ...ROCK.violet})
+      for (let i = 0; i < n; i++) {
+        const x = x0 + (i + 0.5) * w, far = Math.hypot(x - cx, y + 0.17 - 1.1), seed = Math.round(x * 90 + y * 40),
+          look = far > 0.52 ? (seed % 2 ? 'violet' : 'plum') : far > 0.24 ? 'pale' : 'violet',
+          tall = far > 0.24 ? 0.37 + 0.03 * Math.sin(seed) : 0.13
+        s.add('stone', boulder(w * 1.35, tall, 0.17, seed, 13), {at: [x, y + tall * 0.44, REAR + 0.055 + 0.015 * Math.sin(seed * 2)], ...ROCK[look]})
+        if (far < 0.42) cluster(s, [x, y + (far > 0.24 ? 0.13 : 0.05), REAR + (far > 0.24 ? 0.11 : 0.06)], (far > 0.24 ? [[-0.03, 0, 0.13, 0.026, -0.25, 0.5], [0.035, 0, 0.1, 0.024, 0.35, 0.6, 1]] : [[-0.06, 0, 0.22, 0.042, -0.2, 0.1, 0], [0.01, 0.02, 0.29, 0.05, 0.02, 0.05, i % 2], [0.075, 0.0, 0.2, 0.04, 0.22, 0.12, 2], [-0.02, 0.06, 0.11, 0.03, -0.2, 0.5, 2]]), gems)
+      }
+    }
+  // and beside them small sample drawers, each with a brass pull and one sign
+  for (const [x0, x1, n, rows] of [[3.79, 4.95, 5, [0.55, 1.0, 1.45]], [0.52, 0.685, 1, [1.0, 1.45]]])
+    for (const y of rows) {
+      const w = (x1 - x0) / n
+      s.add('paintedWood', block(x1 - x0, 0.33, 0.06, 0.008), {at: [(x0 + x1) / 2, y + 0.165, REAR + 0.02], along: 'x', ...FIXTURE})
+      for (let i = 0; i < n; i++) {
+        const x = x0 + (i + 0.5) * w
+        s.add('wood', block(w - 0.022, 0.285, 0.03, 0.008), {at: [x, y + 0.165, REAR + 0.06], along: 'x', ...BOARD})
+        s.add('brass', turned([[0.036, 0], [0.036, 0.008], [0.014, 0.012], [0.012, 0.026], [0.022, 0.032], [0, 0.04]], 9).rotateX(PI / 2), {at: [x, y + 0.11, REAR + 0.074], smooth: 45, ...BRASS})
+        s.add('brass', slab(lobes(0.028, 12), 0.008, 0.002), {at: [x, y + 0.225, REAR + 0.076], ...BRASS})
+      }
+    }
 
   // ------------------------------------------------ on the counter, from the left
   // the dial board: a round window with three drops, a small gauge beside it, on one brass pipe
@@ -154,7 +174,7 @@ export function build() {
     const edge = [[-0.26, -0.19], [-0.23, -0.23], [0.21, -0.235], [0.26, -0.2], [0.265, 0.1], [0.24, 0.21], [0.12, 0.235], [-0.2, 0.225], [-0.255, 0.17], [-0.265, 0.0]]
     const body = hull(edge.flatMap(([x, y]) => [[x, y, -0.02], [x * 0.95, y * 0.95, -0.045], [x * 0.95, y * 0.95, 0.035], [x, y, 0.01]]))
     s.add('stone', body, {matrix: M([4.2, TOP + 0.3, -9.24], [-0.14, 0, 0]), ...PLASTER})
-    s.add('stone', sculpt(carve(0.012, brick([0, 0.01, 0.034], [0.238, 0.208, 0.018], 0.012), print), {lo: [-0.26, -0.22, 0.0], hi: [0.26, 0.24, 0.07], cell: 0.021}), {matrix: M([4.2, TOP + 0.3, -9.24], [-0.14, 0, 0]), smooth: 42, ...PLASTER})
+    s.add('stone', sculpt(carve(0.012, brick([0, 0.01, 0.034], [0.238, 0.208, 0.018], 0.012), print), {lo: [-0.26, -0.22, 0.0], hi: [0.26, 0.24, 0.07], cell: 0.025}), {matrix: M([4.2, TOP + 0.3, -9.24], [-0.14, 0, 0]), smooth: 42, ...PLASTER})
     s.add('vinyl', tube([[0.04, -0.165, 0], [0.075, -0.14, 0], [0.07, -0.175, 0], [0.05, -0.17, 0], [0.105, -0.145, 0], [0.115, -0.18, 0], [0.135, -0.15, 0], [0.15, -0.178, 0], [0.17, -0.15, 0], [0.215, -0.165, 0]].map(([a, b]) => [a, b, 0.0525]), 0.0032, {n: 4, steps: 40}), {matrix: M([4.2, TOP + 0.3, -9.24], [-0.14, 0, 0]), ...LEATHER})
     for (const x of [4.05, 4.35]) {
       s.add('brass', block(0.05, 0.025, 0.24, 0.007), {at: [x, TOP + 0.014, -9.24], ...BRASS})

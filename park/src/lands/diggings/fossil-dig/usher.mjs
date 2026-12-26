@@ -38,7 +38,7 @@ export function build() {
   const elbowR = [0.305, 0.865, 0.07], wristR = [0.405, 1.045, 0.135], elbowL = [-0.272, 0.765, 0.0], wristL = [-0.268, 0.635, 0.095]
   const torso = fuse(0.07, orb([0, 0.865, 0.0], [0.145, 0.125, 0.1]), orb([0, 0.72, 0.004], [0.112, 0.12, 0.086]), orb([0, 0.555, -0.008], [0.165, 0.13, 0.13]), limb([-0.11, 0.935, 0], [0.11, 0.935, 0], 0.058)),
     body = fuse(0.035, carve(0.02, torso, orb([0, 0.44, 0.0], [0.13, 0.12, 0.1]), limb([0, 0.55, 0.2], [0, 0.36, 0.2], 0.05, 0.13)), limb([0.15, 0.93, 0], elbowR, 0.053, 0.044), limb(elbowR, wristR, 0.044, 0.042), limb([-0.15, 0.93, 0], elbowL, 0.053, 0.045), limb(elbowL, wristL, 0.045, 0.042))
-  cloth(on, sculpt(lumpy(0.0035, 0.11, body, 2), {lo: [-0.33, 0.4, -0.16], hi: [0.5, 1.1, 0.21], cell: 0.026}), coat)
+  cloth(on, sculpt(lumpy(0.0035, 0.11, body, 2), {lo: [-0.33, 0.4, -0.16], hi: [0.5, 1.1, 0.21], cell: 0.029}), coat)
   // two tails, long, with a gold hem
   for (const e of [-1, 1]) {
     const n = 7, p = [], tail = (i, j, back) => { const t = i / n, w = 0.085 * (1 - t) ** 0.75 + 0.004, x = e * (0.012 + 0.075 * t) + e * w * j, z = -0.105 - 0.1 * t + 0.07 * t * t - 0.02 * Math.cos((j - 0.5) * 2.4) - back * 0.012; return [x, 0.6 - 0.44 * t + 0.02 * j, z] }
@@ -93,7 +93,7 @@ export function build() {
   const mouth = (x, y, z) => { const half = 0.028 * Math.sqrt(Math.max(0, 1 - (x / 0.102) ** 2)), low = smile(x) - half * 1.15, up = smile(x) + half * 0.75; return Math.max(low - y, y - up, Math.abs(x) - 0.102, 0.05 - z) }
   const ear = e => bough([[e * 0.135, 0.17, -0.01, 0.034], [e * 0.2, 0.21, -0.03, 0.025], [e * 0.27, 0.215, -0.05, 0.016], [e * 0.33, 0.17, -0.055, 0.012], [e * 0.355, 0.115, -0.045, 0.011]])
   const face = carve(0.012, fuse(0.03, skull, orb([0, 0.142, 0.15], [0.017, 0.013, 0.02]), limb([-0.1, 0.247, 0.105], [-0.035, 0.236, 0.127], 0.016), limb([0.1, 0.247, 0.105], [0.035, 0.236, 0.127], 0.016), ear(1), ear(-1)), mouth, ...[-1, 1].map(e => orb([e * EYE[0], EYE[1], EYE[2] + 0.012], [0.05, 0.05, 0.05])))
-  skin(at, sculpt(face, {lo: [-0.37, -0.07, -0.16], hi: [0.37, 0.35, 0.18], cell: 0.0175}))
+  skin(at, sculpt(face, {lo: [-0.37, -0.07, -0.16], hi: [0.37, 0.35, 0.18], cell: 0.019}))
   for (const e of [-1, 1]) skin(at, ball(0.024, 2), {at: [e * 0.357, 0.1, -0.042], a: '#e8709c', b: '#a04080', c: '#ffc0e0'}) // the tips glow a little in the lantern light
   // eyes that stay awake for everybody
   for (const e of [-1, 1]) {

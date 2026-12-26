@@ -1,8 +1,8 @@
 // The dig tray: a tilted timber frame full of real sand. Half freed in it lie a small rib cage whose ribs fork, a seal bone and the skull of the giant's child.
-// In the third eye socket of that skull a Snoozle is asleep, and nobody has noticed. Its tiny tracks lead across the sand to its bed.
+// It has three ringed sockets in a row and a jaw of three lobes. In its third socket a Snoozle is asleep, and nobody has noticed. Its tiny tracks lead across the sand to its bed.
 import {Set3, T, block, slab, tube, turned, hull, ball, PI, TAU} from '../../../style/pbr/kit.mjs'
 import {sculpt, orb, bough, hoop, fuse, carve, lumpy} from '../../../style/pbr/sculpt.mjs'
-import {TIMBER, FIXTURE, SAND, OLD_BONE, RIB_BONE, TUSK, TOOTH, EYE_GEM, BRASS, IRON, SLIDE, ROPE, BOARD, CANVAS, HAZARD, LACQUER, LEATHER, ROCK, SNOOZE} from './looks.mjs'
+import {TIMBER, FIXTURE, SAND, OLD_BONE, TUSK, TOOTH, EYE_GEM, BRASS, IRON, SLIDE, ROPE, BOARD, CANVAS, HAZARD, LACQUER, LEATHER, ROCK, SNOOZE} from './looks.mjs'
 import {boulder, random, seal} from './rocks.mjs'
 import {tooth} from './skull.mjs'
 export const ready = true
@@ -26,8 +26,8 @@ function sand(u, v) {
   const edge = Math.min(u, 2.6 - u, v, 1.12 - v)
   let h = 0.012 + 0.05 * (soft(u * 5 + 3, v * 5) - 0.45) + 0.026 * (soft(u * 13, v * 13 + 7) - 0.5) + 0.012 * (soft(u * 29, v * 29) - 0.5)
   h += 0.035 * Math.exp(-edge * 9)
-  h += dip(u, v, 0.68, 0.62, 0.52, 0.42, 0.035, 0.03) + dip(u, v, 1.33, 0.5, 0.25, 0.25, 0.03, 0.035) + dip(u, v, 2.27, 0.63, 0.27, 0.22, 0.05, 0.0) + dip(u, v, 2.12, 0.6, 0.56, 0.46, 0.015, 0.02)
-  h += dip(u, v, 2.02, 0.14, 0.16, 0.07, 0.02, 0.012) + dip(u, v, 2.33, 0.1, 0.2, 0.07, 0.022, 0.012) // where the chisel has been
+  h += dip(u, v, 0.68, 0.62, 0.52, 0.42, 0.035, 0.03) + dip(u, v, 1.33, 0.5, 0.25, 0.25, 0.03, 0.035) + dip(u, v, 2.07, 0.62, 0.55, 0.42, 0.035, 0.02)
+  h += dip(u, v, 1.66, 0.12, 0.13, 0.06, 0.02, 0.012) + dip(u, v, 2.2, 0.09, 0.2, 0.05, 0.02, 0.012) // where the chisel has been
   if (u < 0.5 && v < 0.5) h += 0.006 * Math.sin((u - v * 0.4) * 48) * (0.5 - u) * 3 // strokes of the brush
   return Math.min(0.085, h)
 }
@@ -41,22 +41,35 @@ const field = (n, m, f, U = [0, 1], W = [0, 1]) => {
     }
   return new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(p, 3))
 }
-/** The child's skull, lying on its side: three sockets in a row, the last one large. */
+/** The three sockets of the child, all of one size: middle, and how far it leans. */
+const SOCKETS = [[1.72, 0.68], [2.07, 0.735], [2.42, 0.68]]
+/** The child's skull, lying on its back: a broad brow with three ringed sockets in a row, a comb of forked crests over them and a jaw of three lobes below. */
 function childSkull() {
+  const both = f => [f(-1), f(1)].flat(),
+    ring = (u, v, w, a, b, r) => (x, y, z) => Math.hypot((Math.hypot((x - u) / a, (y - v) / b) - 1) * (a + b) * 0.5, z - w) - r
   const mass = fuse(
     0.05,
-    orb([1.83, 0.75, 0.03], [0.19, 0.15, 0.095]),
-    bough([[1.63, 0.73, 0.03, 0.055], [1.8, 0.86, 0.06, 0.07], [2.1, 0.89, 0.085, 0.058], [2.38, 0.86, 0.08, 0.058], [2.54, 0.72, 0.06, 0.055], [2.56, 0.52, 0.05, 0.058], [2.46, 0.4, 0.045, 0.052]]),
-    bough([[1.76, 0.58, 0.05, 0.065], [1.93, 0.46, 0.07, 0.066], [2.2, 0.395, 0.08, 0.055], [2.47, 0.4, 0.05, 0.05]]),
-    bough([[2.02, 0.84, 0.06, 0.075], [1.99, 0.66, 0.065, 0.078], [1.95, 0.48, 0.06, 0.07]]),
-    bough([[1.66, 0.7, 0.04, 0.055], [1.625, 0.52, 0.035, 0.038], [1.65, 0.36, 0.02, 0.018]]),
-    bough([[1.8, 0.54, 0.05, 0.055], [1.815, 0.4, 0.045, 0.044], [1.755, 0.245, 0.02, 0.019]]),
+    orb([2.07, 0.67, 0.02], [0.5, 0.2, 0.085]),
+    bough([[1.6, 0.56, 0.03, 0.055], [1.82, 0.5, 0.06, 0.06], [2.07, 0.52, 0.075, 0.065], [2.32, 0.5, 0.06, 0.06], [2.54, 0.56, 0.03, 0.055]]),
+    // five crests that end in two prongs each
+    ...[-2, -1, 0, 1, 2].flatMap(i => {
+      const u = 2.07 + i * 0.19, v = 0.955 - 0.018 * i * i
+      return [bough([[u - i * 0.012, v - 0.11, 0.05, 0.05], [u, v, 0.105, 0.04]]), bough([[u, v - 0.01, 0.1, 0.034], [u - 0.05, v + 0.06, 0.155, 0.026]]), bough([[u, v - 0.01, 0.1, 0.034], [u + 0.052, v + 0.05, 0.16, 0.025]])]
+    }),
   )
-  const EYES = [[1.81, 0.76, 0.1, 1], [2.015, 0.69, 0.135, 0.48]],
-    rims = EYES.flatMap(([u, v, w, k]) => [hoop([u, v, w], 0.105 * k, 0.024 * k + 0.004)]),
-    cuts = EYES.map(([u, v, w, k]) => orb([u, v, w + 0.03], [0.082 * k, 0.078 * k, 0.085]))
-  const rim3 = (x, y, z) => { const q = Math.hypot((x - 2.27) / 0.27, (y - 0.63) / 0.2); return Math.hypot((q - 1) * 0.21, z - 0.105) - 0.022 } // the raised ring round the large socket
-  return sculpt(lumpy(0.004, 0.1, carve(0.02, fuse(0.03, mass, rim3, ...rims), ...cuts, orb([2.27, 0.63, 0.1], [0.235, 0.17, 0.3])), 2), {lo: [1.52, 0.18, -0.09], hi: [2.68, 1.02, 0.22], cell: 0.033, feel: 0.05})
+  // the jaw: a broad tongue in the middle and two lobes that close in from the sides, each with a window
+  const jaw = fuse(
+    0.035,
+    bough([[2.07, 0.5, 0.07, 0.07], [2.07, 0.39, 0.085, 0.085], [2.07, 0.27, 0.06, 0.07]]),
+    ...both(e => [bough([[2.07 + e * 0.43, 0.54, 0.04, 0.06], [2.07 + e * 0.42, 0.4, 0.065, 0.075], [2.07 + e * 0.345, 0.27, 0.06, 0.066], [2.07 + e * 0.25, 0.225, 0.04, 0.04]])]),
+  )
+  const holes = [
+    ...SOCKETS.map(([u, v]) => orb([u, v, 0.14], [0.122, 0.142, 0.2])),
+    ...both(e => [orb([2.07 + e * 0.175, 0.535, 0.12], [0.02, 0.045, 0.06]), orb([2.07 + e * 0.395, 0.345, 0.14], [0.036, 0.042, 0.1])]),
+    orb([2.07, 0.35, 0.17], [0.04, 0.046, 0.1]),
+  ]
+  const rims = SOCKETS.map(([u, v]) => ring(u, v, 0.1, 0.145, 0.168, 0.03))
+  return sculpt(lumpy(0.004, 0.1, carve(0.016, fuse(0.022, mass, jaw, ...rims), ...holes), 2), {lo: [1.5, 0.15, -0.07], hi: [2.64, 1.08, 0.22], cell: 0.029, feel: 0.05})
 }
 // the small rib cage: [u, v, how high it stands out] along each rib, from the spine down
 const RIBS = [
@@ -73,7 +86,7 @@ export function build() {
     matrix = TRAY,
     on = (u, v, w = 0) => new T.Vector3(u, v, w).applyMatrix4(TRAY).toArray(),
     put = (u, v, w, turn = [0, 0, 0]) => TRAY.clone().multiply(new T.Matrix4().makeTranslation(u, v, w)).multiply(new T.Matrix4().makeRotationFromEuler(new T.Euler(...turn, 'YXZ')))
-  s.add('stone', field(68, 30, (u, v) => [u, v, sand(u, v)], [0, 2.6], [0, 1.12]), {matrix, smooth: 38, ...SAND})
+  s.add('stone', field(60, 26, (u, v) => [u, v, sand(u, v)], [0, 2.6], [0, 1.12]), {matrix, smooth: 38, ...SAND})
 
   // the frame: four timbers, notched into each other, with brass corners
   const beam = (u, v, w, h, along) => s.add('wood', block(w, h, 0.17, 0.016), {matrix: put(u, v, 0.005), along, ...TIMBER})
@@ -105,21 +118,22 @@ export function build() {
   })
   s.add('bone', sculpt(lumpy(0.003, 0.05, fuse(0.02, ...RIBS.flatMap(([[u, v]], i) => [orb([u - 0.01, v + 0.005, 0.035], [0.05, 0.038, 0.042]), orb([u + 0.012, v + 0.045, 0.045], [0.022, 0.03, 0.03])]), bough(RIBS.map(([[u, v]]) => [u, v, 0.02, 0.022]))), 4), {lo: [0.24, 0.72, -0.04], hi: [1.02, 1.04, 0.12], cell: 0.026, feel: 0.04}), {matrix, smooth: 42, ...OLD_BONE.plain})
 
-  // the seal bone, red-brown, half out of its bed
-  s.add('bone', seal(0.2, 42), {matrix: put(1.33, 0.5, -0.008, [0.12, 0.1, 0.4]), smooth: 30, ...RIB_BONE, a: '#c08850', k: [0.8, 0, 0.2, 0]})
+  // the seal bone: three plain lobes round a ring, half out of its bed
+  s.add('bone', seal(0.185, 36, 0.36, 0.35), {matrix: put(1.3, 0.52, -0.002, [0.12, 0.1, 0.12]), smooth: 34, ...OLD_BONE.plain})
 
   // the child's skull
   s.add('bone', childSkull(), {matrix, smooth: 42, ...OLD_BONE.plain})
-  for (let i = 0; i < 7; i++) {
-    const u = 1.98 + 0.078 * i, v = 0.385 - 0.05 * Math.sin(((i + 0.6) / 7) * PI)
-    s.add('ivory', tooth(0.024, 0.078 - 0.005 * Math.abs(i - 3), 0.022), {matrix: put(u, v + 0.012, 0.075, [0.28, 0, 0.06 * (i - 3)]), ...TOOTH})
-  }
+  // blunt teeth in the two gaps between the lobes
+  for (const e of [-1, 1]) for (let i = 0; i < 3; i++) s.add('ivory', tooth(0.022, 0.08 - 0.01 * Math.abs(i - 1), 0.022), {matrix: put(2.07 + e * (0.155 + 0.06 * i), 0.455, 0.075, [0.2, 0, e * 0.06 * (i - 1)]), ...TOOTH})
   const gem = []
-  for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU; gem.push([0.088 * Math.cos(a), 0.083 * Math.sin(a), 0], [0.05 * Math.cos(a + 0.39), 0.047 * Math.sin(a + 0.39), 0.045], [0.05 * Math.cos(a), 0.05 * Math.sin(a), -0.04]) }
-  s.add('crystal', hull(gem), {matrix: put(1.81, 0.76, 0.085), ...EYE_GEM})
+  for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU; gem.push([0.118 * Math.cos(a), 0.138 * Math.sin(a), 0], [0.068 * Math.cos(a + 0.39), 0.08 * Math.sin(a + 0.39), 0.05], [0.05 * Math.cos(a), 0.05 * Math.sin(a), -0.04]) }
+  s.add('crystal', hull(gem), {matrix: put(...SOCKETS[0], 0.055), ...EYE_GEM})
+  // the other two sockets are empty and dark. In the middle one a splinter of green is left
+  for (const [u, v] of SOCKETS.slice(1)) s.add('vinyl', turned([[0.136, 0.02], [0.1, 0.0], [0, 0.0]], 16).rotateX(PI / 2), {matrix: put(u, v, 0.022).multiply(new T.Matrix4().makeScale(1, 1.15, 1)), smooth: 60, ...LEATHER, coat: 0, rough: 0.8, wear: 0})
+  s.add('crystal', hull([[-0.03, 0, 0], [0.03, 0.012, 0], [0.02, -0.03, 0], [-0.015, 0.03, 0.0], [0.004, 0, 0.05], [-0.01, 0.006, 0.045]]), {matrix: put(SOCKETS[1][0] + 0.045, SOCKETS[1][1] - 0.065, 0.022, [0.3, 0.2, 0]), ...EYE_GEM})
 
   // stones that came out of the sand
-  for (const [u, v, q, look] of [[1.27, 0.99, 0.1, 'plum'], [0.12, 0.74, 0.1, 'pale'], [0.16, 0.6, 0.07, 'plum'], [0.1, 0.33, 0.075, 'plum'], [0.11, 0.1, 0.11, 'pale'], [0.24, 0.08, 0.055, 'plum'], [1.05, 0.13, 0.095, 'plum'], [1.12, 0.17, 0.05, 'pale'], [2.48, 0.11, 0.1, 'plum'], [2.4, 0.075, 0.045, 'pale'], [1.5, 0.86, 0.05, 'plum'], [0.62, 0.12, 0.05, 'plum'], [0.7, 0.09, 0.035, 'pale'], [1.52, 0.28, 0.045, 'plum'], [2.5, 1.0, 0.07, 'plum'], [1.08, 0.72, 0.04, 'plum']])
+  for (const [u, v, q, look] of [[1.27, 0.99, 0.1, 'plum'], [0.12, 0.74, 0.1, 'pale'], [0.16, 0.6, 0.07, 'plum'], [0.1, 0.33, 0.075, 'plum'], [0.11, 0.1, 0.11, 'pale'], [0.24, 0.08, 0.055, 'plum'], [1.05, 0.13, 0.095, 'plum'], [1.12, 0.17, 0.05, 'pale'], [2.52, 0.12, 0.09, 'plum'], [1.52, 0.09, 0.045, 'pale'], [1.5, 0.86, 0.05, 'plum'], [0.62, 0.12, 0.05, 'plum'], [0.7, 0.09, 0.035, 'pale'], [1.47, 0.22, 0.045, 'plum'], [2.55, 1.02, 0.05, 'plum'], [1.08, 0.72, 0.04, 'plum']])
     s.add('stone', boulder(q, q * 0.8, q * 0.7, Math.round(u * 100)), {matrix: put(u, v, sand(u, v) + q * 0.12, [0, 0, u * 9]), ...ROCK[look]})
   for (let i = 0; i < 48; i++) {
     const u = 0.06 + 2.48 * r(), v = 0.05 + 1.02 * r(), q = 0.012 + 0.016 * r()
@@ -174,7 +188,7 @@ export function build() {
   }
   // the chisel, left in the sand
   {
-    const a = new T.Vector3(...on(2.13, 0.15, 0.045)), b = new T.Vector3(...on(2.52, 0.29, 0.075)), L = a.distanceTo(b),
+    const a = new T.Vector3(...on(1.98, 0.06, 0.045)), b = new T.Vector3(...on(2.4, 0.12, 0.07)), L = a.distanceTo(b),
       m = new T.Matrix4().compose(a, new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), b.clone().sub(a).normalize()), new T.Vector3(1, 1, 1))
     s.add('steel', hull([[-0.03, 0, 0.004], [0.03, 0, 0.004], [-0.03, 0.03, -0.008], [0.03, 0.03, -0.008], [-0.026, 0.2, -0.008], [0.026, 0.2, -0.008], [-0.026, 0.2, 0.01], [0.026, 0.2, 0.01], [-0.03, 0.03, 0.01], [0.03, 0.03, 0.01]]), {matrix: m, along: 'x', ...SLIDE})
     s.add('brass', turned([[0.02, 0.19], [0.03, 0.195], [0.03, 0.222], [0.02, 0.228]], 12), {matrix: m, smooth: 40, ...BRASS})
@@ -198,8 +212,8 @@ export function build() {
   }
 
   // the sleeper in the third socket
-  const HOME = on(2.27, 0.63, 0.075), into = 'snoozle', bed = s.part(into, HOME),
-    lie = TRAY.clone().setPosition(0, 0, 0).multiply(new T.Matrix4().makeRotationX(0.6)).multiply(new T.Matrix4().makeScale(1.12, 1.12, 1.12)) // turned to the guest
+  const HOME = on(2.42, 0.675, 0.085), into = 'snoozle', bed = s.part(into, HOME),
+    lie = TRAY.clone().setPosition(0, 0, 0).multiply(new T.Matrix4().makeRotationX(0.6)).multiply(new T.Matrix4().makeScale(0.86, 0.86, 0.86)) // turned to the guest
   const HEAD = [-0.095, -0.012, 0.055],
     bean = fuse(0.06, orb(HEAD, [0.08, 0.07, 0.068]), orb([0.035, 0.012, 0.06], [0.108, 0.085, 0.075]), orb([0.135, -0.022, 0.035], [0.052, 0.042, 0.036])),
     soft_ = {matrix: lie, into, smooth: 70}

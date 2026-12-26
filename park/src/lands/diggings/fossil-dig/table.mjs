@@ -3,6 +3,7 @@
 import {Set3, T, block, slab, tube, turned, ring, hull, warp, PI, TAU} from '../../../style/pbr/kit.mjs'
 import {sculpt, brick, orb, limb, fuse, carve, hewn, lumpy} from '../../../style/pbr/sculpt.mjs'
 import {FIXTURE, BOARD, BRASS, DARK_WOOD, PLASTER, TOOTH, IRON, LACQUER, CASE, HIDE, LEATHER} from './looks.mjs'
+import {chip} from './rocks.mjs'
 export const ready = true
 const X0 = -3.4, X1 = 0.6, MID = -1.4, Z = -3.5
 const COLORS = {red: '#b02c18', teal: '#147670', violet: '#4e2a8c', ochre: '#b06c10', wine: '#861a48', crate: '#1d7f80', plum: '#5a2c5c'}
@@ -22,7 +23,7 @@ export const SIGN = {
 export function build() {
   const s = new Set3('table'),
     brass = (g, o) => s.add('brass', g, {...BRASS, ...o}),
-    knob = (x, y, z, k = 1, d = 1) => brass(turned([[0.021, 0], [0.019, 0.008], [0.011, 0.015], [0, 0.017]].map(q => q.map(v => v * k)), 9).rotateX(d * PI / 2), {at: [x, y, z], smooth: 60})
+    knob = (x, y, z, k = 1, d = 1) => brass(turned([[0.021, 0], [0.019, 0.008], [0.011, 0.015], [0, 0.017]].map(q => q.map(v => v * k)), 7).rotateX(d * PI / 2), {at: [x, y, z], smooth: 60})
 
   // ------------------------------------------------ the two cheeks. They lean out toward the foot, every part of them with the same lean
   for (const e of [-1, 1]) {
@@ -55,7 +56,7 @@ export function build() {
       s.add('wood', block(w, 0.03, 0.44, 0.006), {at: [x, y - 0.015, Z + e * 0.24], along: 'x', ...BOARD})
       if (y === 0.8 || y === 0.94) continue // behind the apron
       s.add('wood', block(w, 0.046, 0.028, 0.01), {at: [x, y - 0.0235, Z + e * 0.471], along: 'x', ...BOARD}) // nosing
-      brass(block(w, 0.009, 0.02, 0.003), {at: [x, y - 0.0505, Z + e * 0.468]})
+      brass(chip(w, 0.009, 0.02), {at: [x, y - 0.0505, Z + e * 0.468]})
     }
   s.add('paintedWood', block(0.04, 0.34, 0.9, 0.008), {at: [-2.3, 1.29, Z], along: 'y', ...FIXTURE}) // between the crates and the packs
   s.add('paintedWood', block(2.92, 0.03, 0.92, 0.008), {at: [-0.85, 1.465, Z], along: 'x', ...FIXTURE})
@@ -66,7 +67,7 @@ export function build() {
   for (const [x, y] of [[-3.2, 0.45], [-1.5, 0.45], [-3.2, 0.1]]) {
     frame(x, y - 0.042, -3.01, 0.25, 0.09, 0.02)
     s.add('paper', block(0.225, 0.06, 0.004, 0.001), {at: [x, y + 0.002, -3.004], a: '#b89a6c', b: '#6a4628', c: '#d8bf94', wear: 0.3, rough: 0.95, coat: 0})
-    for (const e of [-1, 1]) brass(block(0.016, 0.026, 0.045, 0.005), {at: [x + e * 0.108, y + 0.012, -3.02]})
+    for (const e of [-1, 1]) brass(chip(0.016, 0.026, 0.045), {at: [x + e * 0.108, y + 0.012, -3.02]})
   }
 
   // ------------------------------------------------ the apron and its ledge
@@ -75,7 +76,7 @@ export function build() {
     s.add('paintedWood', block(4.02, 0.128, 0.05, 0.012), {at: [MID, 0.856, z], along: 'x', ...FIXTURE})
     s.add('wood', block(4.0, 0.026, e > 0 ? 0.17 : 0.09, 0.009), {at: [MID, 0.937, e > 0 ? -2.977 : Z - 0.5], along: 'x', ...BOARD})
     // edges of brass, in lengths, so that no single one mirrors a lamp along the whole shelf
-    for (let i = 0; i < 8; i++) for (const [y, dz] of [[0.915, 0.026], [0.797, 0.022]]) brass(block(0.494, 0.014, 0.016, 0.004), {at: [X0 + 0.25 + i * 0.5, y, z + e * dz], wear: 0.55})
+    for (let i = 0; i < 8; i++) for (const [y, dz] of [[0.915, 0.026], [0.797, 0.022]]) brass(chip(0.494, 0.014, 0.016), {at: [X0 + 0.25 + i * 0.5, y, z + e * dz], wear: 0.55})
     for (let i = 0; i < 9; i++) if (i !== 4) knob(MID + (i - 4) * 0.46, 0.856, z + e * 0.024, 1.25, e)
     // the sign of the giant in the middle, on a small shield
     brass(slab(circle(22, 0.078), 0.014, 0.005).rotateY(e > 0 ? 0 : PI), {at: [MID, 0.86, z + e * 0.024], smooth: 30})
@@ -98,20 +99,20 @@ export function build() {
       // a low front board, so that nothing slides out: a plum field, the giant's sign on a disc, a worn brass foot
       enamel(block(w - 0.03, 0.13, 0.022, 0.006), COLORS.crate, put({at: [0, 1.01, 0.002]}))
       enamel(block(w - 0.17, 0.085, 0.014, 0.005), COLORS.plum, put({at: [0, 1.022, 0.012]}))
-      brass(block(w - 0.13, 0.026, 0.014, 0.004), put({at: [0, 0.962, 0.016]}))
+      brass(chip(w - 0.13, 0.026, 0.014), put({at: [0, 0.962, 0.016]}))
       s.add('ivory', slab(circle(18, 0.04), 0.008, 0.002).rotateY(e > 0 ? 0 : PI), put({at: [0, 1.024, 0.017], ...TOOTH}))
       brass(slab(lobes(0.024), 0.008, 0.002, {holes: [hole(8, 0.009)]}).rotateY(e > 0 ? 0 : PI), put({at: [0, 1.023, 0.024]}))
       // the lid: a lip that grips the posts, a body with broken edges, a raised field
       const lid = (hw, hd, y0, y1, c) => hull([[hw, y0, hd - c], [hw - c, y0, hd], [hw - c, y0, -hd + c], [hw, y0, -hd + c]].flatMap(([x, y, z]) => [[x, y, z], [-x, y, z], [x, y1 - c, z], [-x, y1 - c, z], [x - c * 0.9, y1, z * (1 - c / hd)], [-x + c * 0.9, y1, z * (1 - c / hd)]]))
       enamel(lid(w / 2 + 0.004, 0.236, 0, 0.05, 0.008), COLORS.crate, put({at: [0, 1.478, -0.22]}))
       enamel(lid(w / 2 - 0.008, 0.226, 0, 0.1, 0.028), COLORS.crate, put({at: [0, 1.527, -0.222]}))
-      brass(block(w + 0.012, 0.012, 0.014, 0.004), put({at: [0, 1.529, 0.012]}))
+      brass(chip(w + 0.012, 0.012, 0.014), put({at: [0, 1.529, 0.012]}))
       // two straps over the lid, each with a buckle and a tongue
       for (const q of [-0.125, 0.125]) {
         const strap = [[-0.44, 1.632], [-0.03, 1.632], [-0.004, 1.615], [0.01, 1.59], [0.024, 1.53], [0.024, 1.4]]
         for (let i = 0; i < strap.length - 1; i++) {
           const [a, b] = [strap[i], strap[i + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1])
-          brass(block(0.052, 0.012, l + 0.008, 0.003), put({at: [q, (a[1] + b[1]) / 2, (a[0] + b[0]) / 2], turn: [-e * Math.atan2(b[1] - a[1], b[0] - a[0]), 0, 0]}))
+          brass(chip(0.052, 0.012, l + 0.008), put({at: [q, (a[1] + b[1]) / 2, (a[0] + b[0]) / 2], turn: [-e * Math.atan2(b[1] - a[1], b[0] - a[0]), 0, 0]}))
         }
         brass(slab([[-0.042, -0.05], [0.042, -0.05], [0.042, 0.05], [-0.042, 0.05]], 0.022, 0.006, {holes: [[[-0.024, -0.03], [-0.024, 0.03], [0.024, 0.03], [0.024, -0.03]]]}), put({at: [q, 1.455, e > 0 ? 0.022 : 0.044]}))
         s.add('steel', block(0.016, 0.075, 0.016, 0.004), put({at: [q, 1.455, 0.045], ...IRON}))
@@ -134,7 +135,7 @@ export function build() {
     for (const q of [-1, 1]) {
       brass(block(0.036, 0.034, 0.113, 0.007), {at: [q * (w / 2 - 0.013), 0.016, 0], ...c})
       brass(block(0.032, 0.03, 0.119, 0.007), {at: [q * (w / 2 - 0.008), h - 0.022, 0], ...c})
-      brass(block(0.026, 0.044, 0.014, 0.004), {at: [q * w * 0.27, body + 0.004, 0.058], ...c}) // clasps
+      brass(chip(0.026, 0.044, 0.014), {at: [q * w * 0.27, body + 0.004, 0.058], ...c}) // clasps
       brass(turned([[0.009, 0], [0.007, 0.006], [0, 0.008]], 7).rotateX(PI / 2), {at: [q * w * 0.27, body - 0.01, 0.064], smooth: 60, ...c})
     }
     // carrying handle, folded to the front
@@ -155,7 +156,7 @@ export function build() {
       brass(block(0.042, 0.085, 0.016, 0.006), {at: [x + q, y + 0.038, -2.925]})
       brass(turned([[0.024, 0], [0.024, 0.01], [0.012, 0.016]], 10), {at: [x + q, y - 0.004, -2.918], smooth: 50})
       knob(x + q, y + 0.055, -2.917, 0.5)
-      brass(block(0.03, 0.014, 0.1, 0.004), {at: [x + q, y + 0.004, -2.97]})
+      brass(chip(0.03, 0.014, 0.1), {at: [x + q, y + 0.004, -2.97]})
     }
   }
 
