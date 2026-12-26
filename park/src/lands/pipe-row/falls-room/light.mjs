@@ -26,7 +26,7 @@ export const LIGHT = {
     {at: [-3.9, 2.9, -9.8], color: GOO, power: 3.0, size: 0.5}, // 11 the curtain, near end
     {at: [-3.9, 2.9, -13.4], color: GOO, power: 3.0, size: 0.5}, // 12 the curtain, far end
     {at: [-2.2, 3.6, -3.4], color: GOO, power: 1.4, size: 0.4}, // 13 goo between the claws, light from below on the hand
-    {at: [2.75, 1.9, -4.3], color: '#ff8c5a', power: 1.5, size: 0.4}, // 14 the cabinet, on wave and scout
+    {at: [2.95, 1.95, -4.75], color: '#ffa878', power: 2.9, size: 0.4}, // 14 the cabinet, on wave and scout
     {at: [1.0, 1.2, -4.2], color: '#8a4cff', power: 0.9, size: 0.3}, // 15 violet from the oil film, inside the wave
   ],
 }
