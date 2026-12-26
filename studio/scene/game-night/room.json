@@ -1,0 +1,9 @@
+{
+  "title": "Game Night · Dice Door",
+  "view": "northGames",
+  "module": "/src/lands/game-night/dice-room/index.mjs",
+  "origin": [-0.3, 0.08, -71.4],
+  "box": [-8, -0.5, -16, 8, 7, 2],
+  "packs": false,
+  "camera": {"at": [0, 1.54, 0], "look": [0.3, 1.82, -7.6], "fov": 74}
+}
