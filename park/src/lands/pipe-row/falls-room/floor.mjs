@@ -15,12 +15,12 @@ const flatZ = (w, h, d, b) => flat(d, h, w, b).rotateY(PI / 2)
 export function build() {
   const s = new Set3('floor'), d = dice(8)
   // ---- the sump under the grating: a black wet floor, and pools of goo that light the bars from below
-  s.add('stone', new T.PlaneGeometry(4.3, 16.1), {at: [-1.6, 0.004, -8.4], turn: FLAT, a: '#0a0c08', b: '#040504', c: '#101608', gloss: 0.3, rough: 0.8})
+  s.add('stone', new T.PlaneGeometry(4.3, 16.1), {at: [-1.6, 0.004, -8.4], turn: FLAT, a: '#0b0a09', b: '#040403', c: '#15110c', gloss: 0.3, rough: 0.8})
   for (const [x, z, r, n] of [[-2.55, -2.1, 0.62, 1], [-2.5, -4.3, 0.75, 3], [-1.75, -3.6, 0.3, 11], [-2.35, -6.5, 0.8, 5], [-2.7, -8.9, 0.6, 7], [-2.3, -11.6, 0.7, 9], [-1.0, -13.2, 0.5, 10], [-2.6, -14.3, 0.5, 12]])
   {
     // the pool fades out: a dark thin skin around a bright deep middle
     s.add('goo', puddle(r * 1.5, n + 40, 0.004), {at: [x, 0.005, z], ...GOO, a: '#2f6a0c', b: '#0c2404', c: '#5a9a1c', k: [0.5, 0.5, 0]})
-    s.add('goo', puddle(r * 0.86, n, 0.007), {at: [x, 0.0065, z], ...GOO_TANK, k: [1.2, 1, 0]})
+    s.add('goo', puddle(r * 0.86, n, 0.007), {at: [x, 0.0065, z], ...GOO_TANK, k: [2.4, 1, 0]})
   }
   const foam = []
   for (let i = 0; i < 26; i++) foam.push(put(ball(d(0.006, 0.011), 1), [d(-3.1, -0.4), 0.011, d(-2, -9)], [0, 0, 0], [1.6, 0.8, 1.6]))
@@ -28,9 +28,9 @@ export function build() {
   // ---- grating in eight frames of 2 m: flat bars along, twisted bars across, worn at the crossings
   for (let i = 0; i < 115; i++) {
     const z = -0.45 - i * 0.14
-    s.add('steel', flat(3.46, 0.018, i % 2 ? 0.044 : 0.052, 0.007), {at: [-1.6, 0.031, z], ...BAR, ...(i % 3 ? {} : {a: '#a29a92'})})
+    s.add('steel', flat(3.46, 0.018, i % 2 ? 0.03 : 0.036, 0.006), {at: [-1.6, 0.031, z], ...BAR, ...(i % 3 ? {} : {a: '#a29a92'})})
   }
-  for (let i = 0; i < 25; i++) s.add('steel', flatZ(0.05, 0.026, 16, 0.009), {at: [-3.3 + i * 0.1417, 0.034, -8.4], ...BAR})
+  for (let i = 0; i < 25; i++) s.add('steel', flatZ(0.036, 0.026, 16, 0.008), {at: [-3.3 + i * 0.1417, 0.034, -8.4], ...BAR})
   for (let i = 0; i <= 8; i++) {
     const z = -0.42 - i * 1.995
     s.add('steel', block(3.5, 0.03, 0.075, 0.008), {at: [-1.6, 0.034, z], ...DARK_IRON})
@@ -58,8 +58,8 @@ for (const k of [-1, 1]) { s.add('brass', flatZ(0.036, 0.02, 0.47, 0.006), {at: 
   const V = (o, w) => [[0, o], [1.0 - o, 1.24 + o * 0.2], [0.76, 1.5 - o * 1.2], [0, 0.47 - o * 1.3], [-0.76, 1.5 - o * 1.2], [-1.0 + o, 1.24 + o * 0.2]]
   for (let i = 0; i < 5; i++) {
     const at = [-1.55, 0.043, -0.86 - 3.25 * i]
-    s.add('steel', slab(V(0), 0.014, 0.004), {at, turn: FLAT, ...DARK_IRON})
-    s.add('enamel', slab(V(0.03), 0.012, 0.004), {at: [at[0], at[1] + 0.012, at[2]], turn: FLAT, ...AMBER, a: '#f09a22', wear: 0.48})
+    s.add('brass', slab(V(0), 0.017, 0.006), {at, turn: FLAT, ...COPPER, smooth: 40})
+    s.add('enamel', slab(V(0.035), 0.012, 0.003), {at: [at[0], at[1] + 0.012, at[2]], turn: FLAT, ...AMBER, a: '#ff9414', b: '#7a3a12', c: '#f07a10', wear: 0.42})
     for (const [x, y] of [[0, 0.22], [0.4, 0.76], [-0.4, 0.76], [0.83, 1.26], [-0.83, 1.26]]) s.add('brass', turned([[0.02, 0], [0.018, 0.004], [0, 0.007]], 8), {at: [at[0] + x, 0.066, at[2] - y], ...GOLD, smooth: 40})
   }
   // ---- goo that dripped here, flat enough to roll through

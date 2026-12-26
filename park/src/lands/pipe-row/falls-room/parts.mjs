@@ -77,7 +77,7 @@ export function tooth(r, long, seed) {
 
 // ---------------------------------------------------------------- metalwork
 /** A domed bolt on +y. */
-export const bolt = (r = 0.016, n = 6) => turned([[r * 1.3, 0], [r * 1.22, r * 0.3], [r * 0.85, r * 0.95], [0, r * 1.15]], n)
+export const bolt = (r = 0.016, n = 6) => turned([[r * 1.28, 0], [r * 0.85, r * 0.95], [0, r * 1.15]], n)
 /** A small rivet on +y, for long rows. */
 export const rivet = (r = 0.012) => turned([[r, 0], [r * 0.8, r * 0.55], [0, r * 0.8]], 6)
 /** A band around a pipe of radius r, `wide` along +y, with a lip on both sides. */
