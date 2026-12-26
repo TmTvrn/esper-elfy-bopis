@@ -146,6 +146,11 @@ export function build() {
     copper(turned([[0.07, -0.02], [0.082, 0.0], [0.08, 0.028], [0.058, 0.034], [0.054, 0.015]], 14), {matrix: m})
     s.add('lamp', turned([[0.056, 0.014], [0.04, 0.03], [0, 0.038]], 12), {matrix: m, ...SLOT, smooth: 60})
   }
+  for (const z of [-2.68, -2.85, -3.02]) { // and three more by the wheel
+    const m = aim([-4.13, 2.36, z], [0.75, 0.66, 0])
+    copper(turned([[0.05, -0.02], [0.06, 0.0], [0.058, 0.024], [0.042, 0.03], [0.038, 0.012]], 12), {matrix: m})
+    s.add('lamp', turned([[0.04, 0.012], [0.028, 0.026], [0, 0.032]], 10), {matrix: m, ...SLOT, smooth: 60})
+  }
   // domed end with the hand wheel
   iron(turned([[0.4, 0], [0.4, 0.06], [0.34, 0.12], [0.2, 0.17], [0, 0.19]], 22), {matrix: aim([B[0], B[1], -3.19], [0, 0, -1]), smooth: 40})
   const hub = [-3.77, 1.93, -3.0], look = [0.86, 0.06, 0.5], back = hub.map((v, k) => v - look[k] * 0.42)

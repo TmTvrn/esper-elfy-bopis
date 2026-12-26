@@ -4,7 +4,7 @@ import {DARK_IRON, AMBER, SLOT, GOO, GOO_TANK, COPPER, GOLD} from './looks.mjs'
 import {T, PI, dice, block, slab, roundRect, bolt, rivet, puddle, put, ball, join, turned} from './parts.mjs'
 export const ready = true
 const FLAT = [-PI / 2, 0, 0], // lays a shape of the xy plane on the floor, its +y away from the guest
-  BAR = {...DARK_IRON, a: '#6e5f52', b: '#1c1511', c: '#6a3a20', wear: 0.6, rough: 0.3, coat: 0.55, wet: true} // rubbed bright by a thousand carts
+  BAR = {...DARK_IRON, a: '#7c6656', b: '#20160f', c: '#6a3a20', wear: 0.6, rough: 0.3, coat: 0.55, wet: true} // rubbed bright by a thousand carts
 /** A flat bar that lies along x, its lower side left out because nobody ever sees it. */
 function flat(w, h, d, b) {
   const [x, y, z] = [w / 2, h / 2, d / 2], rim = [[-y, z], [y - b, z], [y, z - b], [y, b - z], [y - b, -z], [-y, -z]], pos = []
@@ -28,7 +28,7 @@ export function build() {
   // ---- grating in eight frames of 2 m: flat bars along, twisted bars across, worn at the crossings
   for (let i = 0; i < 115; i++) {
     const z = -0.45 - i * 0.14
-    s.add('steel', flat(3.46, 0.018, i % 2 ? 0.03 : 0.036, 0.006), {at: [-1.6, 0.031, z], ...BAR, ...(i % 3 ? {} : {a: '#857563'})})
+    s.add('steel', flat(3.46, 0.018, i % 2 ? 0.03 : 0.036, 0.006), {at: [-1.6, 0.031, z], ...BAR, ...(i % 3 ? {} : {a: '#977c66'})})
   }
   for (let i = 0; i < 25; i++) s.add('steel', flatZ(0.036, 0.026, 16, 0.008), {at: [-3.3 + i * 0.1417, 0.034, -8.4], ...BAR})
   for (let i = 0; i <= 8; i++) {
@@ -54,7 +54,7 @@ for (const k of [-1, 1]) { s.add('brass', flatZ(0.036, 0.02, 0.47, 0.006), {at: 
       for (const k of [-1, 1]) s.add('steel', rivet(0.011), {at: [x + k * 0.115, 0.042, z - 0.395], ...BAR, smooth: 40})
     }
   }
-  s.add('steel', flatZ(0.26, 0.012, 15.95, 0.004), {at: [0.585, 0.008, -8.4], ...DARK_IRON, a: '#3a2f2a', wet: true, coat: 0.6}) // the strip between curb and trough
+  s.add('steel', flatZ(0.26, 0.012, 15.95, 0.004), {at: [0.585, 0.008, -8.4], ...DARK_IRON, a: '#3a2f2a'}) // the strip between curb and trough
   // ---- arrows: thick plates, their paint rubbed off where wheels cross them
   const V = (o, w) => [[0, o], [1.0 - o, 1.24 + o * 0.2], [0.76, 1.5 - o * 1.2], [0, 0.47 - o * 1.3], [-0.76, 1.5 - o * 1.2], [-1.0 + o, 1.24 + o * 0.2]]
   for (let i = 0; i < 5; i++) {

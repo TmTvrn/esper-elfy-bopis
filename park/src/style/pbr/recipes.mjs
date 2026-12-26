@@ -287,8 +287,8 @@ export const RECIPES = {
     head: 'float pits(vec3 q){return max(smoothstep(.85,.90,n3(q*30.+7.)),.6*smoothstep(.87,.92,n3(q*64.+2.)));}float crk(vec3 q){return smoothstep(.93,.985,1.-abs(2.*fbm(q*4.2+3.)-1.))*smoothstep(.46,.6,n3(q*4.+1.));}',
     high: 'return (fbm(q*9.)-.5)*.012+(n3(q*46.)-.5)*.0032+(n3(q*120.)-.5)*.0012-.0055*pits(q)-.005*crk(q);',
     paint: `vec3 f=normalize(cross(dFdx(vP),dFdy(vP)));f*=sign(dot(f,n));float tone=h31(floor(f*2.6+5.)),g=fbm(q*6.),h=fbm(q*21.),pit=pits(q),cr=crk(q),line=smoothstep(.009+pixel*1.1,.001,e1+(n3(p*26.)-.5)*.006);
-      float lit=clamp(.55+.30*f.y+.45*dot(f,normalize(vec3(-.5,.25,.8)))+.5*(tone-.5)+.6*(g-.5)+.4*(h-.5),0.,1.);
-      col=mix(mix(uB,uA,.38),uA,smoothstep(.0,.5,lit));col=mix(col,uC,smoothstep(.55,1.,lit)*.8);col=mix(col,uB*.6,max(pit*.8,cr*.55));col=mix(col,uC*1.25,line*.85);
+      float lit=clamp(.55+.30*f.y+.40*dot(f,normalize(vec3(-.5,.25,.8)))+.9*(tone-.5)+.6*(g-.5)+.4*(h-.5),0.,1.);
+      col=mix(mix(uB,uA,.22),uA,smoothstep(.05,.6,lit));col=mix(col,uC,smoothstep(.55,1.,lit)*.8);col=mix(col,uB*.6,max(pit*.8,cr*.55));col=mix(col,uC*1.25,line*.85);
       float spark=smoothstep(.80,.9,n3(p*150.))*uNear*smoothstep(.35,.7,lit);col+=uC*spark*.9;col*=mix(.45,1.,open);
       metal=.55*(1.-.8*max(pit,cr));rough=uRough+.22*(1.-g)+.3*pit-.12*line;glow=uC*(line*.10+spark*.25)*open;`,
   },
@@ -333,13 +333,14 @@ export const RECIPES = {
       if(uK.w>0.){float l=vUvS.y,Q=vUvS.x+.022*sin(l*1.5+.6)+.05*(n3(vec3(l*.7,vUvS.x*3.,2.))-.5);
         // black, with a few broad liquid reflections that run with the flow: chrome and blue along the back, violet and magenta on the side, molten gold in the hollow
         float s1=n3(vec3(Q*46.,l*.5,1.)),s2=n3(vec3(Q*120.,l*.7,4.)),silky=.12+1.15*smoothstep(.36,.70,s1*.7+s2*.3);
-        #define G(i,a,b) smoothstep(a,b,n3(vec3(l*1.7+float(i)*3.7,Q*3.,float(i)*5.-uTime*.05*uK.z)))
+        #define G(i,a,b) smoothstep(a,b,n3(vec3(l*1.15+float(i)*3.7,Q*2.,float(i)*5.-uTime*.05*uK.z)))
         #define B(c,w) exp(-pow((Q-(c))/(w),2.))
+        #define R(c,w,g) (exp(-pow((Q-(c))/((w)*(.25+.75*(g))),2.))*(g)) // a streak that thins out toward its ends
         float up=smoothstep(.7,1.6,l),low=1.-smoothstep(1.2,2.3,l),end=1.-smoothstep(3.4,4.4,l);
         float in_=.045*up;
-        vec3 oil=vec3(.6,.8,1.)*B(.030,.006)*G(1,.3,.5)*1.2+vec3(.04,.22,1.)*B(.062,.013)*G(2,.36,.6)+vec3(.10,.85,.80)*B(.094,.006)*G(3,.45,.6)*.9
-          +uB*vec3(1.3,.7,1.)*B(.150,.012)*G(4,.44,.66)*silky*.9+vec3(.95,.12,.85)*B(.178,.0055)*G(5,.44,.6)*silky*1.3+uB*B(.205+in_*.4,.009)*G(7,.46,.66)*silky*.7+vec3(.05,.75,.95)*B(.222+in_*.4,.006)*G(6,.42,.6)*(.12+1.1*low)*silky*1.5
-          +(uC*vec3(1.,.50,.07)*B(.274+in_,.017)*1.5+vec3(1.,.74,.26)*B(.279+in_,.0060)*2.*G(8,.25,.5)+vec3(.85,.12,.02)*B(.246+in_,.012)*.7)*silky*mix(.45,1.,up)*end+vec3(.80,.07,.60)*B(.318+in_,.010)*G(9,.3,.55)*silky*(.6+.6*low)+vec3(1.,.8,.5)*B(.342+in_,.004)*.6*G(10,.35,.55)
+        vec3 oil=vec3(.6,.8,1.)*.7*R(.030,.005,G(1,0.22,0.58))*1.2+vec3(.04,.22,1.)*R(.062,.013,G(2,0.28,0.68))+vec3(.10,.85,.80)*R(.094,.006,G(3,0.37,0.68))*.9
+          +uB*vec3(1.3,.7,1.)*R(.150,.012,G(4,0.36,0.74))*silky*.9+vec3(.95,.12,.85)*R(.178,.0055,G(5,0.36,0.68))*silky*1.3+uB*R(.205+in_*.4,.009,G(7,0.38,0.74))*silky*.7+vec3(.05,.75,.95)*R(.222+in_*.4,.0045,G(6,0.34,0.68))*(.12+1.1*low)*silky*1.5
+          +(uC*vec3(1.,.50,.07)*B(.274+in_,.017)*1.5+vec3(1.,.74,.26)*B(.279+in_,.0060)*2.*G(8,0.20,0.58)+vec3(.85,.12,.02)*B(.246+in_,.012)*.7)*silky*mix(.45,1.,up)*end+vec3(.80,.07,.60)*R(.318+in_,.010,G(9,0.22,0.63))*silky*(.6+.6*low)+vec3(1.,.8,.5)*B(.342+in_,.004)*.6*G(10,0.27,0.63)
           +uC*vec3(1.,.4,.06)*B(.44,.045)*.35*silky*end;
         float win=B(.118,.0045)*G(11,.46,.6)+.8*B(.236+in_*.6,.0035)*G(12,.5,.64)+.8*B(.046,.0035)*G(13,.4,.55);
         col=mix(uA,oil*.5,.35);metal=.25;rough=uRough;glow=(oil*.95+vec3(.92,.9,1.)*win*1.1+mix(vec3(.55,.68,1.),vec3(1.,.72,.34),smoothstep(-.1,.45,-n.y))*smoothstep(.70,.93,face)*(.25+.75*smoothstep(.35,.6,n3(p*2.6+3.)))*.8)*uK.w*(.4+.6*open);}`,
