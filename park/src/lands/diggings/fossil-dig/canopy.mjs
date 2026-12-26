@@ -169,13 +169,13 @@ export function build() {
   }
 
   // valances to the west and to the east: pleated, with a scalloped edge and a tassel of brass at every tip
-  for (const [x, y0, side] of [[-9.76, 4.5, 1], [5.6, 4.46, -1]]) {
+  for (const [x, y0, side] of [[-9.8, 4.3, 1], [5.6, 4.32, -1]]) {
     const z0 = side > 0 ? -0.4 : -3.2,
       n = 92,
       f = (u, v) => {
         const z = z0 + (-10 - z0) * u,
           t = mod(z, 1.2) / 1.2,
-          y = 5.54 + (y0 - 5.54 + 0.17 * (1 - Math.sin(PI * t))) * v
+          y = 5.54 + (y0 - 5.54 + 0.13 * (1 - Math.sin(PI * t))) * v
         return [x + side * (0.03 * Math.sin(z * 21) + 0.02 * Math.sin(z * 47 + 1)) * (0.3 + v), y, z]
       }
     s.add('cloth', sheet(f, n, 5), {...CANVAS_DEEP, side: 'both', smooth: 62, wear: 0.2})

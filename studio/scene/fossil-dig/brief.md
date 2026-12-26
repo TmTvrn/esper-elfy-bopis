@@ -28,7 +28,7 @@ A field lab under a circus-red tent, where the crew digs a giant out of an alien
 | tube slide | **the Forgotten** (below): it was always a slide-like wave, and stays a named friend |
 
 ## For every piece
-Budget is triangles / meshes. The room may have 260,000 / 170 together. All stone things use `stone` with looks, `smooth` only on round ones. Lamps only at the places in `light.mjs`.
+Budget is triangles / meshes. The room may have 260,000 / 170 together. Used by the finished ones: canopy 46,500 / 21, shell 35,400 / 32, westwall 35,100 / 21, eastrock 9,700 / 18. A bar many meters long and only millimeters thin can turn the whole room black (bad numbers in the reflections): cut it into short pieces. All stone things use `stone` with looks, `smooth` only on round ones. Lamps only at the places in `light.mjs`.
 
 ### Lot 1: the building
 **shell** · floor, gantry, posts · 22,000 / 14
@@ -42,8 +42,8 @@ Budget is triangles / meshes. The room may have 260,000 / 170 together. All ston
 **canopy** · tent · 30,000 / 12
 - Heavy canvas in swags between ropes, x -9.5 to 5.6, z -10 to 1.6. Hung at y 5.42, lowest point 4.86. Under it nothing: the bones reach y 4.97. `CANVAS`, `CANVAS_DEEP` at the back and right, `CANVAS_SUN` where it is worn thin: upper left, the picture's bright spot is [-3.2, 5.2, -2.9].
 - Real folds (three sizes), a stitched seam along every swag edge (stitches as small golden thread bars), hem with eyelets, one purple `PATCH` 0.75 by 0.55 with crooked golden stitches at [-3.0, 5.0, -3.3].
-- Ropes with knots and brass rings: picture points [-6.9, 4.5, -4.8] to the west beam, [-4.9, 4.9, -4.4], and a long sagging one from [-4.3, 4.8, -4.3] to [-1.8, 5.35, -4.4].
-- Sun in the gap over the gantry: slits of `SUN` y 5.2 to 5.4, z -9.96, seen only between swags at x -6, -2, 1.8, with thin roof ribs before them. Close every other hole: the rough one shows gray triangles where four swags meet.
+- Ropes with knots and brass rings: knots at [-5.4, 4.9, -3.72] and [-3.55, 4.94, -3.62], rings on the west beam at [-9.43, 4.5, -4.6] and [-9.43, 4.5, -5.8], and a long sagging one from [-4.3, 4.8, -4.3] to [-1.8, 5.35, -4.4].
+- Sun in the gap over the gantry: slits of `SUN` y 5.2 to 5.4, z -9.96, seen only between swags at x -6, -2, 1.8, with thin roof ribs before them. Every other hole is closed.
 - West valance behind the beam: x -9.75, y 4.4 to 5.55, z -0.4 to -10, with a scalloped edge.
 
 **westwall** · strata, ear bone, rib branch, bell lamps · 40,000 / 20

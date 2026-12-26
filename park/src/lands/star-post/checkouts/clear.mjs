@@ -8,7 +8,7 @@ export const CLEARS = {
   floor: [old([-5.9, -0.02, -2.3, 17.6, 0.07, 9.4], /starpost0|signs_paint:19|medal_star|shell0/)],
   walls: [old([-5.95, -0.1, 9.45, 10.32, 4.7, 10.3], /Road front · windows/), old([14.34, -0.1, 9.45, 22.6, 4.7, 10.3], /Road front · windows/)],
   ceiling: [old([-5.9, 4.3, -2.3, 22.5, 4.61, 10.1], /starpost0>box/)],
-  rings: [old([-0.95, 3.6, 0.6, 6.75, 4.6, 5.4], /starpost0/)],
+  rings: [old([-0.95, 3.6, 0.6, 6.75, 4.6, 5.4], /starpost0/), old([-0.5, 3.15, 0.6, 5.6, 3.65, 5.7], /starpost0>Post office . enamel/)] /* the second box: the paper rocket and the lowest bits of the old tracks */,
   sun: [old([1.7, 3.1, 1.7, 4.2, 4.12, 4.2], /starpost0/), old([0.4, 3.05, 3.3, 2.8, 4.1, 5.1], /starpost0/), old([-0.6, 3.3, 2.6, 0.4, 3.95, 3.9], /starpost0/), old([2.8, 3.1, 4, 5, 4.05, 5.6], /starpost0/)],
   drum: [old([7.3, 2.45, -0.1, 12.5, 4.65, 5.2], /starpost0/)],
   kiosk: [old([11, 0.02, 2.6, 13.6, 3.5, 5.3], /self pay/), old([8.9, 0.02, 4.2, 9.9, 2.1, 5], /self pay/)],

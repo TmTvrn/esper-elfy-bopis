@@ -1,6 +1,6 @@
 // The colors every piece of the vault shares, so that all brass is one brass. Use: s.add('brass', shape, {at: […], ...BRASS}).
-export const BRASS = {a: '#f0a81e', b: '#3e1c06', c: '#6a6a4a', wear: 0.35, k: [0.75, 0.8], rough: 0.17} // brass: rims, frames, letters' edges
-export const OLD_BRASS = {a: '#ae7618', b: '#241004', c: '#5e4a2a', wear: 0.4, k: [0.5, 0.6]} // brass: beams, pipes, backs, kick plates
+export const BRASS = {a: '#f0a81e', b: '#3e1c06', c: '#6a6a4a', wear: 0.35, k: [0, 0.8, 0.75], rough: 0.17} // brass: rims, frames, letters' edges
+export const OLD_BRASS = {a: '#ae7618', b: '#241004', c: '#5e4a2a', wear: 0.4, k: [0, 0.6, 0.5]} // brass: beams, pipes, backs, kick plates
 export const STEEL = {a: '#a9a4b0', b: '#3c3844', c: '#6a4a30', wear: 0.35} // steel: collars, axles, casters
 export const LACQUER = {a: '#08603a', b: '#031a10', c: '#054028', wear: 0.16} // enamel: emerald ceiling fields, columns
 export const SPIRAL = {a: '#4a8a1e', b: '#173610', c: '#6a9c2a', wear: 0.25} // enamel: the raised spiral arms
