@@ -13,12 +13,12 @@ export const PINK_GEM = {a: '#f09ad6', b: '#a04ab0', c: '#ffe6fa', k: [0.8, 1, 1
 export const ICE_GEM = {a: '#8adcf0', b: '#3a7ac0', c: '#f0ffff', k: [0.8, 1, 1], wear: 0} // crystal
 // Six bands of rock from the foot up. Shared by both walls and by the Forgotten.
 export const ROCK = {
-  red: {a: '#8e3034', b: '#3a1420', c: '#c05a40', rough: 0.68},
-  teal: {a: '#23837c', b: '#0f3a44', c: '#63c4b0', rough: 0.6},
-  pale: {a: '#94808a', b: '#4a3a48', c: '#c8b4b4', rough: 0.7},
-  orange: {a: '#c8592b', b: '#5e2018', c: '#f09a50', rough: 0.66},
-  plum: {a: '#6c3c7a', b: '#2c1638', c: '#a070a8', rough: 0.64},
-  violet: {a: '#54379a', b: '#22144a', c: '#8a6cc8', rough: 0.62},
+  red: {a: '#863436', b: '#34121e', c: '#cc6a50', rough: 0.68, wear: 0.65},
+  teal: {a: '#2a7f7c', b: '#0f343e', c: '#78c8b8', rough: 0.6, wear: 0.65},
+  pale: {a: '#94808a', b: '#4a3a48', c: '#d0c0be', rough: 0.7, wear: 0.65},
+  orange: {a: '#bf5a30', b: '#541e18', c: '#f6a860', rough: 0.66, wear: 0.65},
+  plum: {a: '#643a62', b: '#281632', c: '#b08aa8', rough: 0.64, wear: 0.65},
+  violet: {a: '#523c8a', b: '#201542', c: '#9880cc', rough: 0.62, wear: 0.65},
 } // stone
 export const CANVAS = {a: '#ac1c30', b: '#4a0a1c', c: '#ff8a48', k: [70, 0, 0.9]} // cloth: the tent. The third number is the sun that comes through
 export const CANVAS_DEEP = {a: '#84184a', b: '#34082a', c: '#ff7050', k: [70, 0, 0.7]} // cloth: its back swags

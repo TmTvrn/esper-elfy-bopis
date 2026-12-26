@@ -2,11 +2,11 @@
 
 A field lab under a circus-red tent, where the crew digs a giant out of an alien world and sells the kits for it. Warm sun through worn canvas, cool light from the works behind. Code: `park/src/lands/diggings/fossil-dig/`, one file for each piece. Draw with `node studio/scene/look.mjs fossil-dig/<piece>`.
 
-**What stands now is ROUGH.** The large shapes already land on the picture, so keep places and outlines and replace the shapes. `counter` and `usher` are empty stubs (`ready = false`), the old things still stand there.
+**Done: canopy, shell, westwall, eastrock. The rest is still ROUGH.** The large shapes already land on the picture, so keep places and outlines and replace the shapes. `counter` and `usher` are empty stubs (`ready = false`), the old things still stand there.
 
 **Frame.** Meters, 0 on the floor under the camera, x right, y up, -z ahead. World = room + [-9.6, 0.08, -60]. Camera [0, 1.6, 0.15] looks at [-1.27, 2.83, -5.6], 68 degrees. It is the park's own view, 15 cm further back.
 
-**Room.** x -8.4 to 5.6, z -10 to 3, stone slab above at y 5.56. West of x -8.4 runs a street with its own pavement (keep it), up to our west wall. North of z -10 lies Relay Works: open, only our gantry stands between. Behind the camera a great arch is a guest's friend: not ours (the workbench hides it). Helpers are in `looks.mjs`: `joint`, `onJoint`, `onSkull`, `onTray`, and `rocks.mjs`: `rock`.
+**Room.** x -8.4 to 5.6, z -10 to 3, stone slab above at y 5.56 (a flat old lid hung at 5.32 under it; the canopy takes it away). West of x -8.4 runs a street with its own pavement (keep it), up to our west wall. North of z -10 lies Relay Works: open, only our gantry stands between. Behind the camera a great arch is a guest's friend: not ours (the workbench hides it). Helpers are in `looks.mjs`: `joint`, `onJoint`, `onSkull`, `onTray`, in `rocks.mjs`: `rock`, `boulder`, `bed` (a bed of rock), `shard` and `cluster` (crystals), `seal` (a seal bone), `touch` (where a wall is), and in `lamps.mjs`: `bell` (bell lamp). `node studio/scene/from.mjs fossil-dig <folder> "x,y,z>x,y,z>angle" …` shows the room at full size from any place.
 
 ## Words
 **None.** No letters, no numbers, no logo. Tags and labels carry pictures: the giant's sign (three lobes round a ring), a crystal, a drop, a ring with three dots. The signature on the cast is one looping scribble that reads as no word. The products on the shelves keep their own print.
@@ -59,7 +59,7 @@ Budget is triangles / meshes. The room may have 260,000 / 170 together. All ston
 **eastrock** · outcrop and fallen rock · 32,000 / 14
 - z -3.3 to -9.0, foot x 3.85 to 5.5, y 0 to 4.1. Picture points of its skyline: [4.3, 4.3, -7.9], [4.3, 3.8, -5.0]; plum bed through [4.0, 2.8, -5.2], ledge at [4.0, 2.3, -5.3], teal bed at [3.6, 1.6, -5.5], foot stones red and plum at [3.9, 0.9, -6.6].
 - Big chunks, 0.8 to 2 m, slanting up toward the guest. Bottom to top: red, teal with a pale cap, orange, plum, violet, plum, orange. Above y 1.8 it may lean to x 3.5 so that it grows into the top of the Forgotten. **x 3.15 to 3.75, z -8.95 to -8.39 stays free** (waste bin), and x under 3.75 at the floor.
-- Curb y 0 to 0.5 at x 3.9 where it shows in front of the rock, `BLUE`. Top beam x 4.42, y 4.22, z -3.3 to -9.85, hazard stripes at its far end, a knee block at [4.42, 4.2, -9.8].
+- No curb: the rock stands on the floor, as in the picture. Top beam x 4.42, y 4.22, z -3.3 to -9.85, hazard stripes at its far end, a knee block at [4.42, 4.2, -9.8].
 - `ICE_GEM` and `AMETHYST` cluster in a crack at [4.2, 2.9, -5.2], 0.35 high. Seal bones at [4.1, 3.4, -5.5] (r 0.17); a split pod at [3.9, 2.3, -5.0].
 - Its south end at z -3.3 is seen by everybody who comes out of Understone: finish it.
 

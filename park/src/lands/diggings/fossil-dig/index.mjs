@@ -33,6 +33,7 @@ export const CLEAR = [
   {box: [-3.7, -0.1, -4.2, 0.9, 2.6, -2.7], only: SHELVES, not: STAYS}, // the fixture under the products of the dig table
   {box: [-3.7, 1.4, -4.2, 0.9, 2.6, -2.7], only: /^:props0>(box|post|stone)/}, // jars, brush and magnifier
   {box: [-5.7, -0.1, -10, 5.2, 3.3, -8.9], only: SHELVES, not: STAYS},
+  {box: [3.4, -0.3, -6.5, 5.3, 1.6, -3.35], only: /^:(props0|cave0)>(stone|box)/}, // loose old rocks where the outcrop stands now
   {box: [-10, -0.1, -8.2, -7.6, 2, -5.6], only: /host usher/},
   {box: [2, -0.1, -7.7, 3.6, 3, -4.7], only: /fig_the_forgotten/}, // forgotten.mjs leaves something to say hello to
 ]
