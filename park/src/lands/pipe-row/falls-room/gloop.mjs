@@ -95,5 +95,19 @@ export function build() {
   // a tear, and a drop from his chin
   s.add('goo', melt([[[skin(0.6, 0.1, 0.004), 0.012], [skin(0.63, 0.0, 0.006), 0.02], [skin(0.635, -0.04, 0.006), 0.022]]], {cell: 0.012, blend: 0.012}), {...f, a: '#b8e8d0', b: '#3a8a70', c: '#ffffff', k: [0.8, 0, 0, 1], smooth: 60})
   for (let i = 0; i < 3; i++) s.add('goo', put(turned([[0, 0], [1, 0.1], [0.9, 0.7], [0, 1]], 14), [0, 0, 0], [0, 0, 0], [0.05 + 0.04 * d(), 0.012, 0.04 + 0.03 * d()]), {at: [d(-0.4, 0.4), 0.486, d(0.72, 0.9)], ...f, ...GOO})
+  // ---- the same stand, small, under Wrack and Plasmo. The name plates of the old ones stay in front
+  for (const z of [-7.6, -11.8]) {
+    const x = -3.14
+    iron(eight(0.452 * K, 0.08, 0.45, 0.012), {at: [x, 0, z]})
+    dark(eight(0.486 * K, 0.03, 0.12, 0.014), {at: [x, 0, z]})
+    copper(eight(0.478 * K, 0.42, 0.5, 0.014), {at: [x, 0, z]})
+    dark(turned([[0.44, 0.49], [0.44, 0.53], [0.425, 0.54], [0, 0.54]], 28), {at: [x, 0, z]})
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * TAU, c = a + PI / 8
+      copper(block(0.05, 0.3, 0.05, 0.012), {at: [x + Math.sin(c) * 0.456 * K, 0.27, z + Math.cos(c) * 0.456 * K], turn: [0, c, 0]})
+      for (const y of [0.19, 0.36]) gold(bolt(0.01), {matrix: aim([x + Math.sin(c) * (0.456 * K + 0.024), y, z + Math.cos(c) * (0.456 * K + 0.024)], [Math.sin(c), 0, Math.cos(c)])})
+      if (i % 2) portLamp(s, 0.05, new T.Matrix4().makeTranslation(x + Math.sin(a) * 0.455, 0.275, z + Math.cos(a) * 0.455).multiply(new T.Matrix4().makeRotationY(a)), {bars: 2})
+    }
+  }
   return {group: s.finish()}
 }

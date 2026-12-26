@@ -281,11 +281,10 @@ export const RECIPES = {
       if(uK.w>0.){float l=vUvS.y,q=vUvS.x*6.2832+.25*sin(l*1.1);vec2 w=vec2(cos(q),sin(q));float s=n3(vec3(w*4.6,l*.42-uTime*.05*uK.z)),t=n3(vec3(w*13.,l*.6+5.)),hollow=max(smoothstep(.3,.85,-w.x),smoothstep(.72,.97,cos(q-2.38)));
         // blue and cyan on its back, violet and magenta on its side, fire in the hollow: thin bright threads on black
         float m=n3(vec3(w*3.,l*.34+9.)),c2=n3(vec3(w*5.,l*.5+20.)),fine2=n3(vec3(w*27.,l*.5+2.));vec3 oil=mix(vec3(.03,.16,1.),uB*1.5,smoothstep(1.,.35,w.x+.8*(m-.5)));
-        oil=mix(oil,vec3(.85,.04,.75),smoothstep(.5,.72,m)*.85);oil=mix(oil,vec3(.05,.75,.85),smoothstep(.6,.76,c2)*.9);oil=mix(oil,mix(uC*vec3(1.,.72,.4),vec3(1.,.08,.35),smoothstep(.6,.85,c2)*.5),hollow*(.5+.5*smoothstep(.3,.6,s)));
+        oil=mix(oil,vec3(.85,.04,.75),smoothstep(.5,.72,m)*.85);oil=mix(oil,vec3(.05,.75,.85),smoothstep(.6,.76,c2)*.9);oil=mix(oil,mix(uC*vec3(1.,.62,.1),vec3(1.,.08,.35),smoothstep(.66,.9,c2)*.4),hollow*(.5+.5*smoothstep(.3,.6,s)));
         float line=smoothstep(.52,.76,s*.72+t*.34+hollow*.10),thread=smoothstep(.56,.8,fine2*.6+s*.5+.06*hollow);
         float a1=abs(q-1.02-.16*sin(l*1.7)),a2=abs(q-2.0-.12*sin(l*2.3+1.)),win=(smoothstep(.06,.0,a1)+.18*smoothstep(.2,.0,a1)+.6*smoothstep(.035,.0,a2))*smoothstep(.36,.66,n3(vec3(l*2.1,q*.7,3.))); // long windows that run with the flow
-        
-        float power=(line*line*1.15+thread*.8)*mix(1.,.22+1.1*smoothstep(.45,.75,fine2*.7+t*.3),hollow);col=mix(uA,oil,.6*line*uK.w);metal=.8*line*uK.w;glow=(oil*power*(.8-.25*hollow)+mix(vec3(.7,.8,1.),oil+.3,.4)*win*.75)*uK.w*(.35+.65*open);}`,
+        float power=(line*line*1.15+thread*.8)*mix(1.,.22+1.1*smoothstep(.45,.75,fine2*.7+t*.3),hollow);col=mix(uA,oil,.6*line*uK.w);metal=.8*line*uK.w;glow=(oil*power*(.8-.25*hollow)+mix(vec3(.7,.8,1.),oil+.3*(1.-.8*hollow),.4+.5*hollow)*win*.75)*uK.w*(.35+.65*open);}`,
   },
   // Anything that shines by itself: bulbs, star lamps. uA the rim, uC the hot middle, uK.x how strong.
   lamp: {

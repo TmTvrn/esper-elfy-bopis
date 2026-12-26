@@ -13,7 +13,7 @@ export function build() {
   for (let i = 0; i < 7; i++) {
     const z = -6.5 - i * 1.0
     iron(slab(roundRect(0.97, 1.98, 0.05), 0.03, 0.01), {at: [WALL - 0.012, 1.13, z], turn: TOWARD})
-    s.add('enamel', slab(roundRect(0.7, 0.8, 0.09), 0.022, 0.008), {at: [WALL - 0.032, 1.5, z], turn: TOWARD, ...IRON, a: i % 2 ? '#34504a' : '#24343a', smooth: 40})
+    s.add('enamel', slab(roundRect(0.7, 0.8, 0.09), 0.022, 0.008), {at: [WALL - 0.032, 1.5, z], turn: TOWARD, ...IRON, a: i % 2 ? '#3a2a4a' : '#24303a', smooth: 40})
     for (const [u, y] of [[-0.44, 0.25], [0.44, 0.25], [-0.44, 1.1], [0.44, 1.1], [-0.44, 2.04], [0.44, 2.04], [0, 2.04]]) studs.push(put(rivet(0.017), [WALL - 0.027, y, z + u], [0, 0, PI / 2]))
   }
   s.add('brass', join(studs), {...GOLD, smooth: 40})
@@ -35,8 +35,8 @@ export function build() {
       s.add('brass', rivet(0.014), {at: [x, 1.935, z], ...GOLD, smooth: 40})
     }
     const out = z > -8 ? 1 : -1
-    iron(slab(roundRect(0.84, 1.42, 0.05), 0.02, 0.007), {at: [3.7, 0.84, z + out * 0.02], a: '#24343a'})
-    s.add('enamel', slab(roundRect(0.6, 1.1, 0.07), 0.018, 0.007), {at: [3.7, 0.86, z + out * 0.034], ...IRON, a: '#34504a', smooth: 40})
+    iron(slab(roundRect(0.84, 1.42, 0.05), 0.02, 0.007), {at: [3.7, 0.84, z + out * 0.02], a: '#2c1c3e'})
+    s.add('enamel', slab(roundRect(0.6, 1.1, 0.07), 0.018, 0.007), {at: [3.7, 0.86, z + out * 0.034], ...IRON, a: '#432a5e', smooth: 40})
     s.add('brass', splat(0.42, 0.02), {at: [3.7, 0.95, z + out * 0.05], turn: [0, out > 0 ? 0 : PI, 0], ...COPPER, smooth: 40})
     for (const y of [0.42, 1.36]) copper(block(0.5, 0.03, 0.02, 0.006), {at: [3.7, y, z + out * 0.046]})
     copper(join([[-0.36, 0.2], [0.36, 0.2], [-0.36, 1.48], [0.36, 1.48]].map(([x, y]) => put(rivet(0.014), [3.7 + x, y, z + out * 0.03], [(out * PI) / 2, 0, 0]))), GOLD)
@@ -50,9 +50,9 @@ export function build() {
   dark(block(0.05, 0.036, 2.97, 0.006), {at: [3.7, 1.556, -8.4]})
   for (const [y, z, l] of [[1.008, -7.745, 1.59], [1.318, -9.18, 1.26]]) copper(block(0.012, 0.034, l, 0.004), {at: [3.257, y, z]})
   for (const e of [-1, 1]) {
-    s.add('enamel', new T.PlaneGeometry(2.92, 1.36).rotateY((e * PI) / 2), {at: [3.7 + e * 0.0175, 0.86, -8.4], ...IRON, a: '#1f2e34', smooth: 40}) // the back behind the goods
+    s.add('enamel', new T.PlaneGeometry(2.92, 1.36).rotateY((e * PI) / 2), {at: [3.7 + e * 0.0175, 0.86, -8.4], ...PLUM, a: '#24163a', smooth: 40}) // the back behind the goods
     for (const y of [0.155, 0.505, 0.855]) {
-      dark(block(0.014, 0.07, 2.9, 0.005), {at: [3.7 + e * 0.468, y - 0.004, -8.4]}), copper(block(0.02, 0.014, 2.9, 0.005), {at: [3.7 + e * 0.47, y + 0.03, -8.4]})
+      s.add('enamel', block(0.014, 0.07, 2.9, 0.005), {at: [3.7 + e * 0.468, y - 0.004, -8.4], ...PLUM, a: '#6a34a0', smooth: 40}), copper(block(0.02, 0.014, 2.9, 0.005), {at: [3.7 + e * 0.47, y + 0.03, -8.4]})
       // price holders of brass, and a line of light under the board
       for (let i = 0; i < 5; i++) copper(block(0.012, 0.042, 0.11, 0.004), {at: [3.7 + e * 0.478, y - 0.006, -7.3 - i * 0.55 + d(-0.06, 0.06)], ...GOLD})
     }
