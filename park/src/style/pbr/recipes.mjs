@@ -49,7 +49,7 @@ export const RECIPES = {
       col=mix(uA*(.86+.28*mid),uB,old*.85);col=mix(col,uA*1.25+.03,rim*.8);
       float green=smoothstep(.62,.9,old*.7+fbm(p*13.+3.)*.62)*(1.-rim)*wear;col=mix(col,uC,green*.7);
       metal=1.-.75*green;rough=uRough+.34*old-.12*rim+.16*(fine-.5)+.3*green;
-      if(uK.x>0.){float pit=smoothstep(.8,.87,n3(q*31.+7.))*.8,crack=smoothstep(.88,.97,1.-abs(2.*fbm(q*5.)-1.))*smoothstep(.45,.6,n3(q*6.));col=mix(uB,uA,clamp(.5+.8*(fbm(p*6.)-.3)+.3*n.y,0.,1.));col=mix(col,uB*.45,uK.x*max(pit,crack*.6));col*=mix(1.,.62+.5*n.y+.3*sin(n.x*9.+n.y*5.+n.z*4.)+.3,uK.x);col=mix(col,uA*1.35+.05,rim*.75);metal=mix(1.,.4,uK.x);rough=uRough+.22*mid+.25*pit;}`,
+      if(uK.x>0.){float pit=smoothstep(.8,.87,n3(q*31.+7.))*.8,crack=smoothstep(.88,.97,1.-abs(2.*fbm(q*5.)-1.))*smoothstep(.45,.6,n3(q*6.));col=mix(uB,uA,clamp(.5+.8*(fbm(p*6.)-.3)+.3*n.y,0.,1.));col=mix(col,uB*.45,uK.x*max(pit,crack*.6));col*=mix(1.,.62+.5*n.y+.3*sin(n.x*9.+n.y*5.+n.z*4.)+.55,uK.x);col=mix(col,uA*1.7+.1,rim*.8);metal=mix(1.,.4,uK.x);rough=uRough+.22*mid+.25*pit;}`,
   },
   // Brushed or turned steel, tin and pewter. q.x runs along the brushing.
   steel: {
@@ -235,7 +235,7 @@ export const RECIPES = {
       body*=.5;float f=1.-abs(dot(e,n)),edge=smoothstep(.42,.93,f),vein=pow(1.-abs(2.*fbm((p+r*.09)*vec3(4.2,1.1,4.2)+vec3(0.,uTime*.06*uK.z,0.))-1.),7.);
       col=mix(uB*.8,uA,clamp(body*.7+edge*.6,0.,1.))*(.5+.5*open);col=mix(col,uC,clamp(edge*edge*.45+skin*.35,0.,.8));
       vec3 back=reflect(e,n);float pane=smoothstep(.962,.972,dot(back,normalize(vec3(.35,.72,.6))))+.6*smoothstep(.984,.99,dot(back,normalize(vec3(-.55,.35,.75))));
-      glow=(mix(uB,uA,clamp(.1+body*.8+edge*.5,0.,1.))*(.17+.6*body*body+.5*edge+.5*vein)+uC*(edge*edge*.3+vein*.16+skin*.3))*uK.x*(.35+.65*open)+vec3(.95,1.,.8)*pane*.75*uK.w;rough=uRough+.03*mid;`,
+      glow=(mix(uB,uA,clamp(.1+body*.8+edge*.5,0.,1.))*(.12+.5*body*body+.8*edge*edge+.5*vein)+uC*(edge*edge*.3+vein*.16+skin*.3))*uK.x*(.35+.65*open)+vec3(.95,1.,.8)*pane*.75*uK.w;rough=uRough+.03*mid;`,
   },
   // Nightsilk: black goo like liquid night with a film of oil on it, whose colors wander over the folds. Use smooth: 60 or more.
   // uA the black, uB and uC two colors that the film leans to. uK.x how much film (0 to 1), uK.y how tight its bands lie, uK.z how fast they wander.
