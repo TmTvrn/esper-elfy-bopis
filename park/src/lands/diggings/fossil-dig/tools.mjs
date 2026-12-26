@@ -15,7 +15,9 @@ export function build() {
     // the bezel in three steps, with a milled middle
     s.add('brass', loop([[0.196, -0.022], [0.236, -0.026], [0.243, -0.018], [0.243, -0.012], [0.254, -0.008], [0.256, 0], [0.254, 0.008], [0.243, 0.012], [0.243, 0.018], [0.236, 0.028], [0.222, 0.032], [0.214, 0.026], [0.204, 0.024], [0.196, 0.016]], 36).rotateX(PI / 2), put({smooth: 32, ...GOLD}))
     for (let i = 0; i < 28; i++) { const a = (i / 28) * TAU; if (Math.abs(a - 1.5 * PI) < 0.2) continue; brass(block(0.008, 0.012, 0.02, 0.002), put({at: [0.2545 * Math.cos(a), 0.2545 * Math.sin(a), 0], turn: [0, 0, a]})) }
-    s.add('glass', turned([[0, -0.03], [0.07, -0.027], [0.14, -0.018], [0.2, 0], [0.14, 0.018], [0.07, 0.027], [0, 0.03]], 32).rotateX(PI / 2), put({smooth: 70, a: '#a8dcf0', b: '#3a7a94', c: '#4a7488', k: [0.12], wear: 0.1}))
+    s.add('ooze', turned([[0, -0.034], [0.07, -0.031], [0.14, -0.021], [0.2, 0], [0.14, 0.021], [0.07, 0.031], [0, 0.034]], 36).rotateX(PI / 2), put({smooth: 70, a: '#9cc4d4', b: '#1c3240', c: '#fff2d8', k: [0.6, 0, 0, 0.3], rough: 0.06}))
+    // the window of the hall stands in it twice, and it gathers the sun at its lower rim
+    for (const [R, a, arc, w] of [[0.145, 1.7, 1.25, 0.017], [0.112, 1.9, 0.7, 0.008], [0.162, 4.9, 1.0, 0.01]]) s.add('crystal', tube(Array.from({length: 9}, (_, i) => { const q = a + (arc * i) / 8; return [R * Math.cos(q), R * Math.sin(q), 0.036 - 0.034 * (R / 0.2) ** 2] }), h => 0.001 + w * Math.sin(h * PI), {n: 6, steps: 14}), put({smooth: 60, ...CURL}))
     // neck, collar, fluted wood, end
     brass(block(0.075, 0.05, 0.05, 0.012), put({at: [0, -0.262, 0]}))
     s.add('brass', turned([[0.0, 0], [0.034, 0], [0.036, 0.01], [0.03, 0.018], [0.022, 0.03], [0.022, 0.044], [0.032, 0.052], [0.034, 0.064], [0.026, 0.074], [0.024, 0.09], [0, 0.09]], 16), put({at: [0, -0.365, 0], smooth: 40, ...GOLD}))

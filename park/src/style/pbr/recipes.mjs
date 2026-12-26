@@ -83,14 +83,25 @@ export const RECIPES = {
   },
   // Pale stone, plaster, shell and dried salt: soft edges, pores, darker where it is damp. uA stone, uB damp, uC a second mineral.
   // uK.x (0 to 1): quarried rock with thin beds along q.x, cracks, chisel dents and grains that glitter.
+  // uK.y above 0 instead: rock that broke. Crisp chips with pale edges, hair-thin beds, grit. The number is how many chips fit into a meter (about 2 to 5).
   stone: {
     a: '#e2d9c4', b: '#8f8a78', c: '#f4ead8', k: [0, 0, 0, 0], rough: 0.72, wear: 0.4, coat: 0,
-    high: 'float g=fbm(q*22.);float r=0.;if(uK.x>0.)r=uK.x*((fbm(q*vec3(1.6,17.,1.6)+3.)-.5)*.022+(fbm(q*5.+1.)-.5)*.030-.010*(1.-smoothstep(.0,.022,abs(fbm(q*vec3(.7,1.5,1.5)+7.)-.5)))*smoothstep(.5,.66,n3(q*1.7+2.)));return (g-.5)*.0042-.0022*smoothstep(.76,.92,n3(q*46.))+(n3(q*6.)-.5)*.004+r;',
+    head: `// chips of broken rock: x how near to the border between two of them, y the tone of the chip, z its height
+      vec3 chip(vec3 q){q=q*vec3(.62,1.5,.62)*uK.y;q+=.22*vec3(n3(q*2.3),n3(q*2.3+5.),n3(q*2.3+9.));vec3 i=floor(q-.5),f=q-i;float a=9.,b=9.,t=0.,h=0.;
+        for(int k=0;k<8;k++){vec3 g=vec3(k&1,(k>>1)&1,k>>2),o=g+.22+.56*vec3(h31(i+g),h31(i+g+17.),h31(i+g+31.)),r=o-f;float d=dot(r,r);if(d<a){b=a;a=d;t=h31(i+g+3.);h=dot(r,vec3(h31(i+g+5.),h31(i+g+7.),h31(i+g+11.))-.5);}else b=min(b,d);}
+        return vec3(sqrt(b)-sqrt(a),t,h);}`,
+    high: 'float g=fbm(q*22.);float r=0.;if(uK.y>0.){vec3 s=chip(q);return s.z*.42/uK.y+(fbm(q*13.)-.5)*.022+(g-.5)*.007-.006*(1.-smoothstep(.0,.06,s.x))*smoothstep(.40,.62,n3(q*2.6+8.));}if(uK.x>0.)r=uK.x*((fbm(q*vec3(1.6,17.,1.6)+3.)-.5)*.022+(fbm(q*5.+1.)-.5)*.030-.010*(1.-smoothstep(.0,.022,abs(fbm(q*vec3(.7,1.5,1.5)+7.)-.5)))*smoothstep(.5,.66,n3(q*1.7+2.)));return (g-.5)*.0042-.0022*smoothstep(.76,.92,n3(q*46.))+(n3(q*6.)-.5)*.004+r;',
     paint: `float g=fbm(q*22.);col=mix(uA,uC,smoothstep(.35,.7,big))*(.80+.36*g);col=mix(col,uB,smoothstep(.45,1.,nook*.6+(1.-open)*.7+.25*mid)*.75);
       col=mix(col,uC*1.06,rim*.5);col*=1.-.22*smoothstep(.76,.92,n3(q*46.));rough=uRough+.2*(g-.5);
       if(uK.x>0.){float beds=fbm(q*vec3(1.6,17.,1.6)+3.),lump=fbm(q*5.+1.),crack=(1.-smoothstep(.0,.02,abs(fbm(q*vec3(.7,1.5,1.5)+7.)-.5)))*smoothstep(.5,.66,n3(q*1.7+2.));
         col*=mix(1.,.52+.62*beds+.36*lump,uK.x);col=mix(col,uC,uK.x*.38*smoothstep(.56,.74,beds)*smoothstep(.4,.65,lump));col=mix(col,uB*.55,uK.x*crack*.5);
-        float grit=smoothstep(.8,.9,n3(p*150.))*uNear;col+=uC*grit*.35*uK.x;rough-=uK.x*(.10+.3*grit)*(1.-crack);}`,
+        float grit=smoothstep(.8,.9,n3(p*150.))*uNear;col+=uC*grit*.35*uK.x;rough-=uK.x*(.10+.3*grit)*(1.-crack);}
+      if(uK.y>0.){vec3 s=chip(q);float grain=fbm(q*vec3(11.,26.,11.)+3.),sand=fbm(q*48.),far=1.-smoothstep(.004,.016,pixel),gap=1.-smoothstep(.0,.035+pixel,s.x),lip=smoothstep(.02,.07,s.x)*(1.-smoothstep(.07,.17,s.x));
+        col=mix(uB,uA*1.12,clamp(.30+.55*s.y+.55*(big-.35),0.,1.))*(.60+.70*grain+.36*sand*far);
+        float line=fract(q.y*6.+1.7*fbm(q*1.3)+.12*mid);col*=1.-.30*smoothstep(.10,.0,abs(line-.5))*smoothstep(.4,.6,n3(q*2.1+4.));
+        col=mix(col,uC,.24*lip*smoothstep(.38,.62,n3(q*9.+2.))*smoothstep(.25,.8,s.y));col=mix(col,uB*.5,gap*.7*smoothstep(.40,.62,n3(q*2.6+8.)));
+        col=mix(col,uC,rim*(.18+.4*smoothstep(.4,.7,n3(q*7.))));col=mix(col,uB*.8,smoothstep(.45,1.,nook*.6+(1.-open)*.7+.25*mid)*.7);
+        float fleck=smoothstep(.76,.86,n3(q*62.))*far;col=mix(col,uC,fleck*.13);rough=uRough+.25*(sand-.5)-.2*fleck;}`,
   },
   // Fossil bone: porous, stained brown in its hollows, rubbed pale on its bulges, with cracks and veins of mineral that grew in them.
   // uA bone, uB the brown of hollows, uC the mineral. uK.x how cracked, uK.y how many veins, uK.z long grain (ribs, tusks), uK.w 1 for shapes from sculpt.mjs.
@@ -98,12 +109,12 @@ export const RECIPES = {
     a: '#c99f6c', b: '#4a2816', c: '#4fd6cf', k: [0.6, 0, 0, 0], rough: 0.56, wear: 0.4, coat: 0,
     high: `float c=abs(fbm(q*2.7+9.)-.5);return (fbm(q*17.)-.5)*.007-.0035*smoothstep(.70,.80,n3(q*41.))-.004*smoothstep(.66,.8,n3(q*15.+3.))-.006*uK.x*(1.-smoothstep(.001,.009,c))*smoothstep(.5,.7,n3(q*2.3+5.));`,
     paint: `float cav=vUvS.x*uK.w,bul=vUvS.y*uK.w,g=fbm(q*15.),c=abs(fbm(q*2.7+9.)-.5),in_=smoothstep(.5,.7,n3(q*2.3+5.));
-      float run=fbm(vec3(q.x*2.2,q.y*24.,q.z*24.));col=mix(uA*.74,uA*1.12,smoothstep(.28,.72,mix(g,run,.6*uK.z)*.6+big*.4));
+      float run=fbm(vec3(q.x*2.2,q.y*24.,q.z*24.));col=mix(uA*.70,uA*1.14,smoothstep(.28,.72,mix(g,run,.25+.4*uK.z)*.6+big*.4));
       col=mix(col,col*vec3(.84,.64,.48),smoothstep(.5,.75,fbm(p*3.4+2.))*.45);
       col=mix(col,uB,clamp(smoothstep(.22,1.05,cav+(1.-open)*.2+.4*(mid-.5))*.85,0.,.85));
       col=mix(col,mix(uA,vec3(1.,.90,.72),.42),clamp(rim*.35+smoothstep(.35,.95,bul+.35*(mid-.5))*.5,0.,.6));
       col*=1.-(1.-.75*uK.z)*(.5*smoothstep(.70,.80,n3(q*41.))*(.4+.6*uNear)+.26*smoothstep(.66,.8,n3(q*15.+3.)));
-      col*=mix(vec3(.50,.40,.36)+.24*uK.z,vec3(1.06),smoothstep(-1.05,.45,n.y)); // dust has made its upper side pale, damp its lower side brown
+      col*=mix(vec3(.66,.55,.50)+.14*uK.z,vec3(1.08),smoothstep(-1.05,.45,n.y)); // dust has made its upper side pale, damp its lower side brown
       col=mix(col,uB*.55,uK.x*in_*(1.-smoothstep(.001,.007,c))*(.4+.6*mid)*1.1);
       float v=uK.y*(1.-smoothstep(.004,.008+.03*mid*mid,abs(fbm(q*2.4+21.)-.5)))*smoothstep(.5,.62,n3(q*2.6+11.));col=mix(col,uC*(.6+.8*g),v);glow=uC*v*.22;
       rough=uRough+.24*(g-.5)-.35*v-.12*bul;`,
@@ -145,9 +156,10 @@ export const RECIPES = {
     high: 'return weave(q)*.00035*uNear+(fbm(q*vec3(30.))-.5)*.0030*uK.y+(n3(q*9.)-.5)*.0025;',
     paint: `float w=weave(q)*uNear;col=mix(uB,uA,.62+.2*w+.28*mid)*(.9+.2*fine);col=mix(col,uB*.8,smoothstep(.5,1.,(1.-open)*.8+nook*.4)*.6);col=mix(col,uC,rim*.25);
       float fuzz=pow(max(0.,1.-abs(dot(normalize(cameraPosition-vP),n))),3.);col+=uA*fuzz*.22;rough=.93;
-      if(uK.z>0.){float far=length(uDome.xyz-vP),sun=1./(1.+pow(far/1.35,3.)),slub=n3(p*vec3(3.,30.,95.))*.5+n3(p*vec3(80.,30.,4.))*.5,patch_=smoothstep(.52-.07*uK.w,.72-.1*uK.w,fbm(p*vec3(.9,.9,1.7)+2.6));
+      if(uK.z>0.){float far=length(uDome.xyz-vP),sun=1./(1.+pow(far/1.35,3.)),slub=n3(p*vec3(3.,30.,95.))*.5+n3(p*vec3(80.,30.,4.))*.5,patch_=smoothstep(.52-.07*min(uK.w,1.),.72-.1*min(uK.w,1.),fbm(p*vec3(.9,.9,1.7)+2.6));
         float thin=mix(.12,1.,smoothstep(.55,.98,abs(n.y)))*(.3+.7*smoothstep(.15,.7,open))*(.6+.8*slub);col*=(.72+.56*slub)*mix(.45,1.1,smoothstep(.55,.98,abs(n.y)));
-        glow=mix(uA*uA*1.4,uC*uA*1.6,min(1.,sun*1.2+patch_*.5))*uK.z*(.045+.85*sun+(.16+.5*uK.w)*patch_)*thin*(1.-.6*nook);}`,
+        float old=min(uK.w,1.);glow=mix(uA*uA*1.4,uC*uA*1.6,min(1.,sun*1.2+patch_*.5))*uK.z*(.045+.85*sun+(.16+.5*old)*patch_)*thin*(1.-.6*nook);
+        if(uK.w>1.5){float hot=1./(1.+pow(far/1.45,4.));glow+=mix(uA*vec3(1.,3.,1.),uC*vec3(1.,.74,.36),smoothstep(.2,.8,hot))*hot*(.5+.7*slub)*(.35+.65*open)*(uK.w-1.)*2.6;}} // the fourth number above 1: cloth around a hole in the tent glows from red to gold`,
   },
   // A thick woven rug, its border woven in. uA the wool, uB the brown of border and shade, uC the pale worn wool. The shape's uv counts meters from
   // the middle of the rug. uK.x stitches per meter, uK.y half its width, uK.z half its length.
