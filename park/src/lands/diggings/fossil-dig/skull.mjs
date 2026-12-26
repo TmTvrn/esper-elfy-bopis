@@ -77,7 +77,7 @@ const mirrored = g => {
   return new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(P, 3)).setAttribute('uv', new T.Float32BufferAttribute(U, 2))
 }
 /** A blunt square tooth, foot at 0, h down along -y. */
-const tooth = (w, h, d) => hull([[-w, 0.02, -d], [w, 0.02, -d], [-w, 0.02, d], [w, 0.02, d], [-w, -h * 0.45, -d], [w, -h * 0.45, -d], [-w, -h * 0.45, d], [w, -h * 0.45, d], [-w * 0.62, -h * 0.94, -d * 0.6], [w * 0.62, -h * 0.94, -d * 0.6], [-w * 0.62, -h * 0.94, d * 0.62], [w * 0.62, -h * 0.94, d * 0.62], [-w * 0.35, -h, 0], [w * 0.35, -h, 0]])
+export const tooth = (w, h, d) => hull([[-w, 0.02, -d], [w, 0.02, -d], [-w, 0.02, d], [w, 0.02, d], [-w, -h * 0.45, -d], [w, -h * 0.45, -d], [-w, -h * 0.45, d], [w, -h * 0.45, d], [-w * 0.62, -h * 0.94, -d * 0.6], [w * 0.62, -h * 0.94, -d * 0.6], [-w * 0.62, -h * 0.94, d * 0.62], [w * 0.62, -h * 0.94, d * 0.62], [-w * 0.35, -h, 0], [w * 0.35, -h, 0]])
 export function build() {
   const s = new Set3('skull'),
     head_ = s.part('head', PIVOT),

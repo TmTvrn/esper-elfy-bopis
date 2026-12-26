@@ -1,5 +1,5 @@
 // The colors and the shared places of the Fossil Dig. Use: s.add('brass', shape, {at: […], ...BRASS}). Only the lead changes this.
-export const BRASS = {a: '#ecc062', b: '#4a2712', c: '#6a6a48', wear: 0.35} // brass: rims, corners, rivets, buckles
+export const BRASS = {a: '#f2cc6a', b: '#4a2712', c: '#6a6a48', wear: 0.35} // brass: rims, corners, rivets, buckles
 export const IRON = {a: '#5a5560', b: '#1d1820', c: '#6a3a20', wear: 0.4} // steel: cable clamps, chains, lamp hoods
 export const SLIDE = {a: '#b2b8c4', b: '#34343f', c: '#8a5a3c', rough: 0.2, wear: 0.45} // steel: where children slide
 export const BLUE = {a: '#2450a0', b: '#30202a', c: '#1a3274', wear: 0.25, coat: 0.5, rough: 0.34} // enamel: all beams and curbs
@@ -34,10 +34,12 @@ export const CANVAS_DEEP = {a: '#84184a', b: '#34082a', c: '#ff7050', k: [70, 0,
 export const CANVAS_SUN = {a: '#f07a38', b: '#a02418', c: '#ffd890', k: [70, 0, 5]} // cloth: worn thin, where the sun comes through
 export const PATCH = {a: '#5a2a78', b: '#2a1238', c: '#8a5ab0', k: [120, 0, 0.35]} // cloth
 export const FIXTURE = {a: '#5c1c3e', b: '#7a4a2c', c: '#481430', k: [0.3], wear: 0.5, coat: 0.5} // paintedWood: shelf unit and counter
-export const TIMBER = {a: '#94502c', b: '#401c10', c: '#c08a5c', wear: 0.35, coat: 0.3} // wood: tray frame, tool handles
+export const TIMBER = {a: '#8c5434', b: '#401c10', c: '#c08a5c', wear: 0.35, coat: 0.3} // wood: tray frame, tool handles
 export const BOARD = {a: '#cf9a5a', b: '#7a4a24', c: '#e8cc98', wear: 0.35} // wood: shelf boards, pale
+export const LACQUER = {a: '#8c1226', b: '#7a4a2c', c: '#6a0c1e', k: [0.5], wear: 0.3, coat: 0.9} // paintedWood: red handles
+export const SNOOZE = {plum: {a: '#8a50c4', b: '#4a2478', c: '#d8b0ff', k: [0.6]}, stripe: {a: '#f0962a', b: '#a04a10', c: '#ffd890', k: [0.6]}} // velvet: the Snoozle
 export const LEATHER = {a: '#2c1f2c', b: '#120a12', c: '#6a4438', wear: 0.4, coat: 0.6, rough: 0.35} // vinyl: belts around the spine
-export const SAND = {a: '#c98f50', b: '#7a4a26', c: '#eec488', rough: 0.95} // stone
+export const SAND = {a: '#a87e42', b: '#4c2e16', c: '#c0944e', rough: 0.95, scale: 0.55} // stone
 export const FLOOR = {a: '#80505a', b: '#3c2030', c: '#b47c78', rough: 0.3, coat: 0.7, scale: 1.8, wet: true} // stone: burnished slabs
 export const FLOOR_B = {a: '#6c424c', b: '#341a28', c: '#9c6a68', rough: 0.34, coat: 0.7, scale: 1.8, wet: true} // stone: every third slab
 export const ROPE = {a: '#c9a36a', b: '#6f4a28', c: '#efd9ab'} // rope
