@@ -1,5 +1,6 @@
 // Where the light of the Fossil Dig comes from. Only the lead changes this. A piece that makes a lamp puts its bulb at one of these places.
 export const LIGHT = {
+  park: 0.7, // the park's own soft light would wash out the reds
   // the sun behind the thin place of the tent, upper left
   dome: {at: [-4.3, 5.3, -2.85], radius: 1.15, color: '#ffdca0', power: 32},
   beams: [ // they fall behind the spine, so that no bone is veiled
@@ -36,4 +37,4 @@ export const LIGHT = {
 /** How the lens looks at this room: no drawn edges, because the materials wear by themselves, warm shade, a little haze. */
 export const LENS = {wear: [0, 0], air: [0.0012, 0.0006, 0.03, 0.0006], sat: 0.96, expose: 1.8, dusk: 0, snap: 0.22, shade: [1, 0.98, 1.02]}
 /** How light the park keeps this room (render/light.mjs, 80 is as painted). */
-export const KEY = {storeys: [1], key: 24}
+export const KEY = {storeys: [1], key: 20}
