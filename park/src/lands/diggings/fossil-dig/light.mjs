@@ -19,7 +19,7 @@ export const LIGHT = {
     {at: [-7.12, 3.38, -9.96], color: '#ffc06a', power: 0.8, size: 0.1}, // hoods on the gantry
     {at: [2.32, 3.38, -9.96], color: '#ffc06a', power: 0.8, size: 0.1},
     {at: [2.62, 2.32, -9.25], color: '#ffb24e', power: 0.6, size: 0.07}, // round lantern on the counter
-    {at: [-1.0, 3.4, -1.8], color: '#ffd6a0', power: 1.3, size: 0.6}, // a soft one for the dig tray
+    {at: [-1.3, 2.7, -0.9], color: '#ffdcb0', power: 3.0, size: 0.6}, // a soft one for the dig tray
     {at: [2.2, 3.0, -4.4], color: '#ffdcb0', power: 2.6, size: 0.4}, // a soft one for the slide
     {at: [2.6, 3.6, -6.2], color: '#ffb070', power: 1.8, size: 0.5}, // and one for the east rocks
     {at: [-7.6, 2.4, -5.4], color: '#ffa860', power: 1.6, size: 0.5}, // and one for the west wall
