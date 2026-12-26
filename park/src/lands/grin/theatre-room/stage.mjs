@@ -14,7 +14,7 @@ export const ready = true
 // Shared material palettes (11 meshes total — well under 16-mesh budget)
 const STAGE_WOOD = {...WOOD, a: '#5e3722', b: '#26130a', c: '#866040', k: [0.36], wear: 0.45}
 const WORN_DECK = {...WOOD, a: '#7c5030', b: '#381e0e', c: '#b08658', k: [0.36], wear: 0.68}
-const FRONT_RED = {a: '#6e101c', b: '#28040a', c: '#961e2c', wear: 0.35}
+const FRONT_RED = {a: '#5a0c1a', b: '#200308', c: '#7a1626', wear: 0.3, rough: 0.2}
 // Cut red gem per lead's recipe: crystal with k: [0.8, 1, 1], smooth: 0, wear: 0
 const RUBY_GEM = {a: '#e01a20', b: '#5a0408', c: '#ff8a70', k: [0.8, 1, 1], wear: 0}
 const FOOT_GLOW = {...BULB, a: '#ffaa2c', c: '#ffe8a0', k: [1.35]}
@@ -74,7 +74,7 @@ export function build() {
       const midX = (dx + diamondXs[i + 1]) * 0.5
       const span = diamondXs[i + 1] - dx
       for (const g of buildCarvedLeaves(span)) {
-        s.add('brass', g, {at: [midX, 0.33, -9.06], smooth: 35, ...GOLD})
+        s.add('brass', g, {at: [midX, 0.33, -9.06], smooth: 60, ...GOLD})
       }
     }
   }
