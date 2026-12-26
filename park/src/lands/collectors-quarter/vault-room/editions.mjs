@@ -132,13 +132,13 @@ export function box(s, x, y, z, who, bare) {
   for (const e of [-1, 1]) s.add('brass', turned([[0.006, 0], [0, 0.004]], 5), {at: [x + e * 0.112, y + 0.043, z - 0.0085], turn: [PI / 2, 0, 0], ...BRASS})
   for (const [a, w] of [[-0.03, 0.05], [0.04, 0.03]]) s.add('vinyl', new T.PlaneGeometry(w, 0.005).translate(0, 0, 0.0005), {at: [x + a, y + 0.044, z - 0.0085], ...MATTE, tint: '#7a4a1c'})
   // the card behind, with a sun in the color of the figure
-  s.add('vinyl', slab(hood.map(([a, b]) => [a * 0.97, b - 0.004]).reverse(), 0.004, 0.001), {at: [x, y, back - 0.016], ...MATTE, tint: (a, b) => lit(b > 0.3 ? '#ffc070' : '#c87838', b > 0.3 ? 4.5 : 1.6)})
+  s.add('vinyl', slab(hood.map(([a, b]) => [a * 0.97, b - 0.004]).reverse(), 0.004, 0.001), {at: [x, y, back - 0.016], ...MATTE, tint: (a, b) => lit(b > 0.3 ? '#ffc070' : '#c87838', b > 0.3 ? 3 : 1.5)})
   if (!bare) s.add('vinyl', turned([[0.118, 0.003], [0, 0.003]], 18).rotateX(PI / 2), {at: [x, y + 0.27, back - 0.0125], ...MATTE, tint: () => lit(CARD[who], 2.4)})
   // the clear hood with cut corners, its edges bound in foil
   const F = hood.map(q => p(q, front)),
     G = hood.map(([a, b]) => p([a * 0.86, b === 0.075 ? b : b - 0.014], z - 0.002)),
     B = hood.map(q => p(q, back))
-  s.add('glass', hull([...F, ...G, ...B]), {...looks.CLEAR, k: [0.02], gloss: 0.3, wear: 0})
+  s.add('glass', hull([...F, ...G, ...B]), {...looks.CLEAR, k: [0.02], gloss: 0.3, wear: 0, scale: 400})
   s.add('brass', tube(G, 0.0032, {n: 3, straight: true}), BRASS)
   for (const i of [1, 2, 3, 4]) s.add('brass', tube([G[i], F[i], B[i]], 0.0026, {n: 3, straight: true}), BRASS)
 }
@@ -154,7 +154,7 @@ export function build() {
         none = column === 7
       box(s, x, y, z, who, none)
       const turn = turns[(column + row * 4) % 15],
-        place = (dx, dz, k, a = turn, size = HIGH[who]) => stage(s, {at: [x + dx, up, mid + dz], turn: [0, a, 0], size: [size * k, size * k, size * k * 0.86], crush: k === 1 ? 0.07 : 0.1, least: k === 1 ? 0.06 : 0.09})
+        place = (dx, dz, k, a = turn, size = HIGH[who]) => stage(s, {at: [x + dx, up, mid + dz], turn: [0, a, 0], size: [size * k, size * k, size * k * 0.86], crush: k === 1 ? 0.08 : 0.12, least: k === 1 ? 0.06 : 0.1})
       if (none) {
         s.add('brass', turned([[0.125, 0], [0.13, 0.006], [0.13, 0.022], [0.12, 0.03], [0.112, 0.03]], 24), {at: [x, up, mid], size: [1, 1, 0.66], ...BRASS})
         s.add('vinyl', turned([[0.115, 0.026], [0.1, 0.038], [0.02, 0.034], [0, 0.034]], 20), {at: [x, up, mid], size: [1, 1, 0.66], ...MATTE, tint: '#8c1230'})
@@ -169,7 +169,7 @@ export function build() {
       else {
         // the true one in the middle, on both sides of it the two smallest eggs of the series
         TRUE[who](place(0, -0.03, 0.96, turn), 3.4)
-        for (const e of [-1, 1]) EGGS[who](stage(s, {at: [x + e * 0.1, up, mid + 0.04], turn: [0, -e * 0.35, 0], size: [0.135, 0.135, 0.125], crush: 0.13, least: 0.13}))
+        for (const e of [-1, 1]) EGGS[who](stage(s, {at: [x + e * 0.1, up, mid + 0.04], turn: [0, -e * 0.35, 0], size: [0.135, 0.135, 0.125], crush: 0.16, least: 0.14}))
       }
     })
   return {group: s.finish()}
