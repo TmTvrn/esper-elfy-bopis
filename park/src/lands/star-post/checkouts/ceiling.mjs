@@ -3,6 +3,7 @@
 import {Set3, T, block, turned, PI} from '../../../style/pbr/kit.mjs'
 import {TIMBER, NIGHT, GOLD, DARK_GOLD, GREEN, BULB, CARTON, GIFTS} from './looks.mjs'
 import {sparkle} from './walls.mjs'
+import {HUB} from './rings.mjs'
 export const ready = true
 const LID = 4.555
 
@@ -34,6 +35,7 @@ export function build() {
   main.slice(0, 9).forEach((x, i) => {
     for (const [side, x0, x1] of [[0, x + 0.095, x + 1.275], [1, x + 1.725, x + 2.905]])
       Z.forEach(([z0, z1], j) => {
+        if ([x0, x1].every(u => [z0, z1].every(v => Math.hypot((u - HUB[0]) / 3.42, (v - HUB[2]) / 2.05) < 1))) return // above the dial of the planet machine nobody sees it
         const lit = (i + j + side) % 2 === 0 && j > 0 && j < 5,
           e = 0.045,
           m = lit ? 0.14 : 0

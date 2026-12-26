@@ -5,6 +5,8 @@ export const LIGHT = {
   fill: {above: '#b89ca0', below: '#b8968a', power: 6},
   // the room behind the guest: warm, so that whatever faces the camera is not black
   front: {from: [-0.45, 0.35, -1], color: '#ffd8ac', power: 3.8},
+  // long bright windows that only polished metal sees
+  glint: {color: '#ffd9a0', power: 2},
   lamps: [
     {at: [2.95, 3.6, 2.97], color: '#ffb858', power: 5, size: 0.5}, // the sun itself
     {at: [1.3, 3.55, 4.2], color: '#58e0d8', power: 0.7, size: 0.35}, // the teal planet, lit from inside
