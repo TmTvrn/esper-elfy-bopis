@@ -14,8 +14,9 @@ import * as vault from '../lands/collectors-quarter/vault-room/index.mjs'
 import * as checkouts from '../lands/star-post/checkouts/index.mjs'
 import * as falls from '../lands/pipe-row/falls-room/index.mjs'
 import * as dig from '../lands/diggings/fossil-dig/index.mjs'
+import * as arrival from '../outdoors/arrival-room/index.mjs'
 
-const ROOMS = [lagoon, theatre, band, choir, den, vault, checkouts, falls, dig, dining]
+const ROOMS = [lagoon, theatre, band, choir, den, vault, checkouts, falls, dig, dining, arrival]
 const inside = new T.Vector3()
 
 /** Builds the rooms and lets their materials get ready, then swaps them in. Call light() when the park's own light stands, before the pictures are dropped from memory. */

@@ -1,0 +1,26 @@
+// The colors every piece of the front entrance shares. Use: s.add('brass', shape, {at: […], ...GOLD}).
+export const GOLD = {a: '#c48a3c', b: '#3a1e0c', c: '#5c5c3c', wear: 0.4} // brass
+export const RICH = {a: '#e8ac50', b: '#4a260c', c: '#7c6434', wear: 0.3} // brass, polished
+export const OLD_GOLD = {a: '#94682f', b: '#2a1a10', c: '#4e5c44', wear: 0.45} // brass, weathered
+export const TEAL = {a: '#2c7f80', b: '#5c3820', c: '#184c56', wear: 0.6} // painted metal
+export const IRON = {a: '#5a5464', b: '#221c2a', c: '#6c4030', wear: 0.5} // steel, forged
+export const PLUM = {a: '#4c2c58', b: '#1c0f26', c: '#7c5484', wear: 0.5} // painted wood, girders and frames
+export const TRUNK = {a: '#5c3270', b: '#1f0e2c', c: '#a070a8', wear: 0.45} // wood, the grown pillars
+export const OAK = {a: '#80502e', b: '#341a0e', c: '#b0784a', wear: 0.5} // wood, stalls
+export const DARK_OAK = {a: '#58331f', b: '#22110a', c: '#8a5a38', wear: 0.5} // wood
+export const ROCK = {a: '#684a80', b: '#2c1c3e', c: '#94749c', wear: 0.5} // stone, the mountain
+export const PALE = {a: '#b8a290', b: '#5c4a4a', c: '#e4d2b4', wear: 0.5} // stone, the carved arch
+export const PAVE = ['#8c6a68', '#7c5c60', '#987470', '#846264', '#a07c70', '#745458'] // stone, the hexagons of the square
+export const CRIMSON = {a: '#8c1428', b: '#2c0810', c: '#4c0a18', wear: 0.35} // enamel
+export const AMBER = {a: '#d87c1c', b: '#4c1c0a', c: '#a8480e', wear: 0.35} // enamel
+export const RED_CLOTH = {a: '#a02a30', b: '#4c0e16', c: '#d8685c'} // cloth
+export const CREAM_CLOTH = {a: '#ecd9b4', b: '#a88860', c: '#fff4dc'} // cloth
+export const LEAF = {a: '#4c8c34', b: '#1c4824', c: '#c8e468'} // leaf
+export const DEEP_LEAF = {a: '#2c6c3c', b: '#0e3424', c: '#90c868'} // leaf
+export const MOSS = {a: '#8c9c3c', b: '#3c4c20', c: '#5c5030'} // moss
+export const ROSE_GEM = {a: '#ff5ca0', b: '#8c1c5c', c: '#ffd0e4', k: [0.7, 1, 1]} // crystal
+export const VIOLET_GEM = {a: '#9a5cec', b: '#3c1c8c', c: '#ecd0ff', k: [0.7, 1, 1]} // crystal
+export const TEAL_GEM = {a: '#22d4c0', b: '#04584f', c: '#c8fff4', k: [1, 1, 1]} // crystal
+export const GLOW = {a: '#ffa83c', c: '#ffecb8', k: [1.3]} // lamp
+export const PANE = {a: '#e8892c', c: '#ffc868', k: [1.2, 0, 0, 1]} // lamp, a lit window
+export const DARK = {a: '#1c1220', b: '#0a0610', wear: 0.2, rough: 0.5} // enamel

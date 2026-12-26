@@ -9,7 +9,7 @@ import {inPark} from '../../park/tools/lib/browser.mjs'
 import {takeTurn} from '../../park/tools/lib/turns.mjs'
 
 /** Runs in the park's page. Points come out in the room's own frame: origin on the floor below the camera, -z ahead. */
-async function freeze({origin, box, textureSize, packs}) {
+async function freeze({origin, box, textureSize, packs, far}) {
   const {world, lens} = study,
     V3 = world.position.constructor,
     M4 = world.matrix.constructor,
@@ -82,6 +82,7 @@ async function freeze({origin, box, textureSize, packs}) {
       if (!q.visible && !/^(moves|props|people)/.test(q.name || '')) return
       if (q.name) path.unshift(q.name)
     }
+    const beyond = far && !new RegExp(far.only).test(path.join('>')) // behind far.z only the things that far.only names, so that a view of a house does not freeze its rooms
     const mat = [].concat(m.material)[0]
     if (mat.visible === false || mat.isShaderMaterial || /^(sky|Horizon)/.test(path[0] || '')) return
     const P = m.geometry.attributes.position,
@@ -116,7 +117,7 @@ async function freeze({origin, box, textureSize, packs}) {
         if (flip) ix.reverse()
         ix.forEach((q, j) => (m.isSkinnedMesh ? m.getVertexPosition(q, v[j]) : v[j].fromBufferAttribute(P, q)).applyMatrix4(M))
         const mid = [(v[0].x + v[1].x + v[2].x) / 3, (v[0].y + v[1].y + v[2].y) / 3, (v[0].z + v[1].z + v[2].z) / 3]
-        if (v[1].distanceTo(v[0]) + v[2].distanceTo(v[0]) < 0.006 || !inside(mid) || (v.some(q => !inside([q.x, q.y, q.z])) && Math.max(v[0].distanceTo(v[1]), v[0].distanceTo(v[2])) > 9)) continue
+        if (v[1].distanceTo(v[0]) + v[2].distanceTo(v[0]) < 0.006 || !inside(mid) || (beyond && mid[2] < far.z) || (v.some(q => !inside([q.x, q.y, q.z])) && Math.max(v[0].distanceTo(v[1]), v[0].distanceTo(v[2])) > 9)) continue
         if (!sheet) {
           if (!sheets.has(kind)) sheets.set(kind, {p: [], c: [], u: [], n: [], order: m.renderOrder})
           sheet = sheets.get(kind)
@@ -176,7 +177,7 @@ const name = process.argv[2],
 try {
   const room = JSON.parse(readFileSync(join(here, 'room.json')))
   await inPark('/?still&fat&seed=1#' + room.view, async page => {
-    await page.waitForFunction(() => window.study?.work, null, {timeout: 120e3, polling: 400})
+    await page.waitForFunction(() => window.study?.work, null, {timeout: 420e3, polling: 400})
     await page.evaluate(() => window.study.ready).catch(() => {})
     await page.waitForTimeout(1500)
     const {head, data, say} = await page.evaluate(`(${freeze})(${JSON.stringify({textureSize: 224, ...room})})`),
