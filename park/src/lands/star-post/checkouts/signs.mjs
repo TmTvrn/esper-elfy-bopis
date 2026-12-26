@@ -27,12 +27,12 @@ export function build() {
     DARK_GOLD = {...DARK, rough: 0.4},
     PLATE = {...INK, rough: 0.85, coat: 0},
     lit = [],
-    ball = turned([[0.023, 0], [0.02, 0.009], [0.011, 0.016], [0, 0.018]], 7).rotateX(PI / 2),
+    ball = turned([[0.022, 0], [0.017, 0.011], [0, 0.018]], 7).rotateX(PI / 2),
     frame = slab(plate(0.39, 0.335, -0.36, 0.36), 0.15, 0.016, {holes: [plate(0.315, 0.265, -0.285, 0.285).reverse()]}).translate(0, 0, -0.075),
     lip = slab(plate(0.365, 0.312, -0.335, 0.335), 0.186, 0.012, {holes: [plate(0.332, 0.28, -0.302, 0.302).reverse()]}).translate(0, 0, -0.093),
     inner = slab(plate(0.33, 0.278, -0.3, 0.3), 0.1, 0.006).translate(0, 0, -0.05),
-    boss = turned([[0.06, 0], [0.06, 0.088], [0.049, 0.104], [0.034, 0.104], [0.031, 0.099], [0.022, 0.108], [0, 0.11]], 10).rotateX(PI / 2),
-    fins = [[0.47, 0.15, 0.115], [0.39, 0.002, 0.108], [0.31, -0.136, 0.1]].map(([l, y, h]) => [fin(l, h, {thick: 0.1, n: 5}), y])
+    boss = turned([[0.06, 0], [0.06, 0.088], [0.049, 0.104], [0.032, 0.1], [0, 0.11]], 9).rotateX(PI / 2),
+    fins = [[0.47, 0.15, 0.115], [0.39, 0.002, 0.108], [0.31, -0.136, 0.1]].map(([l, y, h]) => [fin(l, h, {thick: 0.1, n: 4}), y])
   DESKS.forEach((x, i) => {
     const o = [x, SIGN[1], SIGN[2]],
       put = (mat, g, look, at = [0, 0, 0], turn) => s.add(mat, g, {at: at.map((v, k) => v + o[k]), turn, ...look}),
