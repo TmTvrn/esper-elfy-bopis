@@ -122,7 +122,7 @@ const all = Object.keys(PIECES).filter(p => PIECES[p].ready),
 if (unknown) throw Error(`no piece ${piece}. There are: ${Object.keys(REGIONS).join(', ')}`)
 const old = q.has('bare') ? new T.Group() : await oldRoom(q.has('gone') ? Object.keys(REGIONS) : all)
 world.add(old)
-const ours = build()
+const ours = build(undefined, !!piece && piece !== 'all') // the second: keep the pieces apart, for rooms that join equal materials
 world.add(ours)
 wireLight(world)
 const lens = makeLens(renderer),
