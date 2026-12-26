@@ -1,0 +1,8 @@
+{
+  "title": "Figure Vault",
+  "view": "roomVault",
+  "module": "/src/lands/collectors-quarter/vault-room/index.mjs",
+  "origin": [9, 6, -48.35],
+  "box": [-10, -0.5, -14, 11, 5.6, 1.5],
+  "camera": {"at": [0.2, 1.45, 1.1], "look": [0.87, 2.74, -4.55], "fov": 64.5}
+}
