@@ -189,7 +189,7 @@ export function build() {
         arm = on(places[i], c.waves && a ? armBone : root),
         hand = on(places[i], busy),
         way = new T.Vector3(...wrist).sub(new T.Vector3(...elbow)).normalize().toArray()
-      arm('cloth', tube([[e * 0.135, SHOULDER + 0.02, 0], [e * 0.178, SHOULDER - 0.012, 0.004], elbow, wrist], t => 0.05 + 0.012 * Math.sin(PI * Math.min(1, t * 1.3)) - 0.008 * t, {n: 10, steps: 9}), WOOL, NAVY)
+      arm('cloth', tube([[e * 0.135, SHOULDER + 0.02, 0], [e * 0.178, SHOULDER - 0.012, 0.004], elbow, wrist], t => 0.05 + 0.012 * Math.sin(PI * Math.min(1, t * 1.3)) - 0.008 * t, {n: 9, steps: 7}), WOOL, NAVY)
       const cuff = frame(wrist, way, [0.01, 1, 0.3])
       hand('cloth', turned([[0.04, -0.056], [0.054, -0.052], [0.056, 0.0], [0.05, 0.006], [0.03, 0.002]], 12), WOOL, '#1b1c38', cuff)
       for (const y of [-0.05, -0.006]) hand('enamel', ring(0.0545, 0.0042, {n: 12, m: 3}).rotateX(PI / 2), GOLD, undefined, cuff.clone().multiply(move(0, y, 0)))
@@ -319,6 +319,9 @@ export function build() {
   })
   const group = s.finish(),
     home = CREW.map((_, i) => bones[4 * i + 3].position.toArray()),
+    waver = CREW.findIndex(c => c.waves),
+    [side, , front] = [0, 1, 2].map(k => new T.Vector3().setFromMatrixColumn(places[waver], k)),
+    lean = new T.Quaternion(),
     ease = x => x * x * (3 - 2 * x)
   return {
     group,
@@ -336,8 +339,7 @@ export function build() {
           // up in the air, a quick stamp, up again
           const q = (t % 4.2) / 4.2,
             down = q > 0.55 && q < 0.8 ? ease(1 - Math.abs((q - 0.675) / 0.125)) : 0
-          arm.rotation.x = -0.75 * down
-          arm.rotation.z = 0.04 * sway(1.7, 0)
+          arm.quaternion.setFromAxisAngle(side, 0.95 * down).multiply(lean.setFromAxisAngle(front, -0.28 * down + 0.04 * sway(1.7, 0))) // forward and a little outward, past the face
           root.scale.y = 1 + 0.008 * Math.abs(Math.sin(t * 5)) * (Math.sin(t * 0.9) > 0 ? 1 : 0)
         }
         if (c.pen) {

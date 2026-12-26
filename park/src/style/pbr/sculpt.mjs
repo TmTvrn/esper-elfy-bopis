@@ -103,6 +103,7 @@ export const lumpy = (a, l, f, seed = 0) => {
 }
 /** The mesh of a body. lo, hi: a box around it. cell: size of a facet. feel: how far it looks around for hollows. */
 export function sculpt(f, {lo, hi, cell, feel = cell * 2.2}) {
+  ;[lo, hi] = [lo.map(v => v - 1.5 * cell), hi.map(v => v + 1.5 * cell)] // air around it, or its sides are cut open
   const [nx, ny, nz] = [0, 1, 2].map(i => Math.ceil((hi[i] - lo[i]) / cell) + 1),
     at = (i, j, k) => i + nx * (j + ny * k),
     F = new Float32Array(nx * ny * nz),
