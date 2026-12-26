@@ -24,7 +24,7 @@ export default b => {
   ], 0, 0, 0, {n: 8, c: [VIOLET_FOOT, VIOLET_MID]})
   for (let i = 0; i < 4; i++) {
     const a = (i / 4) * PI * 2 + PI / 4
-    b.box(0.036, 0.025, 0.036, cos(a) * 0.185, 0.075, sin(a) * 0.185, {c: SILVER})
+    b.box(0.036, 0.025, 0.036, cos(a) * 0.228, 0.0625, sin(a) * 0.228, {c: SILVER})
   }
   b.cyl(0.135, 0.04, 0, 0.68, 0, {n: 6, c: SILVER})
 

@@ -95,8 +95,11 @@ export default b => {
   // 2. Striped vaulted roof with ribs & gutters
   vaultedRoof(b)
 
-  // 3. Warm overhead lamp bar inside the front bay
+  // 3. Warm overhead lamp bar suspended from the vaulted roof underside by 2 silver hanger rods
   b.box(1.9, 0.06, 0.1, 0, 2.24, -1.85, {c: LAMP_WARM, glow: true})
+  for (const sx of [-0.6, 0.6]) {
+    b.box(0.036, 0.36, 0.036, sx, 2.44, -1.85, {c: SILVER_DARK})
+  }
 
   // 4. Front sign frame perched above the vault entrance (reaches y = 3.12m!)
   const sz = -2.36
