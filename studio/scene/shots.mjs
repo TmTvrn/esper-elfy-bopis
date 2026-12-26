@@ -13,7 +13,7 @@ try {
   await inPark('/?still&seed=1#' + view, async page => {
     page.on('console', m => /error|warn/i.test(m.type()) && !/404|GPU stall|ReadPixels|defined twice/.test(m.text()) && console.log(m.text().slice(0, 700)))
     const start = Date.now()
-    await page.waitForFunction(() => window.study?.work, null, {timeout: 200e3, polling: 300})
+    await page.waitForFunction(() => window.study?.work, null, {timeout: 480e3, polling: 300})
     await page.evaluate(() => window.study.ready)
     console.log(`the park stood after ${((Date.now() - start) / 1000).toFixed(0)} s`)
     mkdirSync(folder, {recursive: true})

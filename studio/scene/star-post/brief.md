@@ -42,7 +42,7 @@ Nothing may come from Earth: no animal, no sea, no fossil, no building, no known
 - **Capsule wall** (`capsule-wall.mjs`): its back wall is warm wood instead of glowing white. The frozen room of the workbench has the same colors.
 - **Sign 4** hangs closest to the sun and has a darker brass of its own.
 - **Night**: towers with round lights stand under the bell roofs. No arched windows.
-- Seen in the running park with the room set in for a trial: it looks as in the workbench. It is not in `finished-rooms.mjs` yet.
+- Seen in the running park with the room set in for a trial: it looks as in the workbench. It is in `finished-rooms.mjs` since round 3.
 
 ## Rules for all pieces
 At most 260,000 triangles and 170 meshes in the whole room. Every new set of options is one more mesh, so vary 3 or 4 tones, not twenty. Round things `smooth: 40` to `80`. Gems use EMERALD's `k`, `smooth: 0`, `wear: 0`. `lamp` has its halo by itself, never use it for thin edges. Faces that lie on each other flicker, so leave 3 mm. Everything is solid from every side a guest can reach, desks and signs from all around. Edges are beveled and a little uneven, brass is worn, nothing is flat plastic. Moving parts: `s.part(name, at)` and `tick(t)`, slow and small, and `tick(0)` is the picture.
@@ -99,7 +99,7 @@ At most 260,000 triangles and 170 meshes in the whole room. Every new set of opt
 - **Sun** at SUN (2.95, 3.66, 2.97), radius 0.48, picture middle (.45,.12), lowest point (.45,.215). Panes of amber glass, five- and six-sided, each a little different and brighter toward the middle, brass seams 1.5 cm between them, small brass knob below. Material `lamp` for the panes, but at least 3 tones so the panes can be read and it does not burn out to white.
 - Twelve **rays**, long and short, four-sided with a ridge, gold, warm and bright at the foot, tips to y 4.1 and radius 1.0. Largest tips at (.35,.02), (.56,.05).
 - **Post Moon** at TEAL (1.26, 3.7, 4.22), radius 0.42, picture (.66,.11): teal glass panels in 3 tones, thin brass ribs, light inside. Flat brass ring 0.57 to 0.76 round it, tilted, with rivets and engraved strokes, picture from (.585,.12) to (.735,.05).
-- **Moons** from MOONS: rose (.195,.045), pearl (.333,.145), blush (.553,.14). Faceted glass with fine brass ribs and a rod up to their track. They swing to and fro by at most 0.35 radians along the track. The old park machine `post orrery` in the land is switched off by the lead at the end.
+- **Moons** from MOONS: rose (.195,.045), pearl (.333,.145), blush (.553,.14). Faceted glass with fine brass ribs and a rod up to their track. They swing to and fro by at most 0.35 radians along the track. The old moons (`post orrery`) are gone from `star-post-machines.mjs`.
 
 ## drum (18,000 triangles, 12 meshes)
 - Middle x 9.88, z 2.56. Upper drum: ring radius 1.66 to 1.95, y 3.86 to 4.35, GREEN fields between eight broad brass straps with bolts, brass rims, lower rim radius 2.08 at y 3.78 to 3.9. Picture: left edge (.03,.25), lowest rim (.15,.26), right edge (.29,.23). Four lanterns on brackets at its outside, bulbs above y 3.9.
@@ -155,4 +155,4 @@ Five, half figures from the counter up, at (desk x, 1.13, 4.43), looking toward 
 - The wall beside desk 1 (`west.mjs`, part of `walls`) replaces the old flat one: piers with lanterns, two letter racks, a sun and a dial behind the park's mended star. The clock, star, bin and stool there are the park's.
 - Guests wear woven cloth with stitched seams. `LENS.dress` in `light.mjs` turns it on; other rooms stay as they were.
 - The windows always show evening. Rugs are darker and the brass is older than in round 1, so that the lamps and the sun stay the brightest things.
-- Still open: more than 260,000 triangles, no cart of presents (nothing new may stand on the floor), guests without bags, and the room is not yet listed in `park/src/assembly/finished-rooms.mjs`.
+- Still open: more than 260,000 triangles, no cart of presents (nothing new may stand on the floor), and guests without bags.
