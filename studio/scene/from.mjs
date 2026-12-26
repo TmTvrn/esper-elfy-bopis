@@ -16,7 +16,7 @@ try {
     mkdirSync(folder, {recursive: true})
     for (const [i, c] of ['', ...cameras].entries()) {
       const [at, look, fov] = c.split('>').map(v => v.split(',').map(Number))
-      const url = await page.evaluate(([a, l, f]) => window.shot(a, l, f), c ? [at, look, fov?.[0]] : [])
+      const url = await page.evaluate(([a, l, f]) => (a ? window.snap(a, l, f) : window.sheet.view), c ? [at, look, fov?.[0]] : [])
       writeFileSync(join(folder, `${i}.webp`), Buffer.from(url.split(',')[1], 'base64'))
     }
   }, {viewport: {width: 1672, height: 941}})

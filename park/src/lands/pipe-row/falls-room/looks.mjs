@@ -1,0 +1,26 @@
+// The colors every piece of Goo Falls shares, so that all copper is one copper. Use: s.add('brass', shape, {at: […], ...COPPER}). The material stands behind each line. Only the lead changes this.
+export const GOO = {a: '#86dc18', b: '#1a5209', c: '#eaff86', k: [1, 0.7, 0], smooth: 60} // goo: strings, drips, drool, puddles
+export const GOO_TANK = {a: '#93e81e', b: '#164a08', c: '#f0ff96', k: [1.15, 1, 1], smooth: 60} // goo: behind the tank windows, with rising bubbles
+export const SILK = {k: [0.8, 1, 0.4], smooth: 60} // silk: wave, trough and drops of Nightsilk
+export const HIDE = {a: '#5a1fa6', b: '#270a52', c: '#c070ff', rough: 0.36, coat: 0.7} // skin: the monster, light planes, facets with cut edges
+export const HIDE_DEEP = {a: '#35106c', b: '#170533', c: '#8a3cd0', rough: 0.4, coat: 0.7} // skin: its shaded planes, sockets, palm
+export const CLAW = {a: '#dc9a38', b: '#5a3210', c: '#8a6a30', wear: 0.6, rough: 0.36} // brass: claws and teeth, pitted old gold
+export const GUM = {a: '#7a1024', b: '#3a0410', c: '#c8303c', wear: 0} // enamel: wet gums
+export const IRON = {a: '#1d3f3a', b: '#5a3018', c: '#15302e', wear: 0.6} // enamel: green paint on cast iron, peeled at the edges
+export const DARK_IRON = {a: '#3b3a3c', b: '#17161a', c: '#6a3a20', wear: 0.45, rough: 0.42} // steel: frames, straps, grating
+export const COPPER = {a: '#b8682c', b: '#36190c', c: '#4f8f78', wear: 0.45} // brass: pipes and window frames
+export const GOLD = {a: '#e8a44a', b: '#4a2810', c: '#6a7a50', wear: 0.5} // brass: rings, bolts, rims
+export const CLARET = {a: '#7c1536', b: '#2c0a14', c: '#a02a5c', wear: 0.4} // enamel: beams, vat, cabinet
+export const PLUM = {a: '#4a1766', b: '#1d0a2c', c: '#7a2c96', wear: 0.35} // enamel: violet pipes, sign, chest
+export const YELLOW = {a: '#eda51c', b: '#3a2010', c: '#c87a12', wear: 0.5} // enamel: lamp shades, hatch frames
+export const AMBER = {a: '#e08a1e', b: '#5a2c10', c: '#b8640e', wear: 0.55} // enamel: arrows on the grating, warning stripes
+export const SOOT = {a: '#1b191c', b: '#4a2a18', c: '#0e0d10', wear: 0.4} // enamel: black stripes, dial rims, seams
+export const ROCK = {a: '#39424a', b: '#14181d', c: '#4d5a52', wear: 0.35} // stone: the cave, wet
+export const TIMBER = {a: '#5e3524', b: '#24120b', c: '#80604a', wear: 0.45} // wood: bench, board, vat staves inside
+export const CARD = {a: '#ecdcc0', b: '#a58a68', c: '#fff4de', wear: 0.4} // paper: cups, dial faces, prints
+export const STRIPE = {a: '#b3242c', b: '#5a1418', c: '#d8473f', wear: 0.4} // paper: red stripes on the cups
+export const BANNER = {a: '#5a1c86', b: '#220a38', c: '#d08a34', k: [220]} // cloth: banners and flag
+export const BULB = {a: '#ffac38', c: '#fff0c0', k: [1.6]} // lamp: every warm bulb
+export const SLOT = {a: '#ff9a28', c: '#ffd98a', k: [1.2]} // lamp: port lamps of the tank and light bars of the floor, dimmer
+export const TEAL_LAMP = {a: '#25d6c2', b: '#0a5a58', c: '#c8fff4', k: [1.2]} // lamp: ports of the Nightsilk trough
+export const PANE = {a: '#cfe8c0', b: '#4f7a50', c: '#ffffff', k: [0.07]} // glass: tank windows and cabinet

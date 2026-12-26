@@ -1,8 +1,7 @@
 // Grin Theatre — dark polished stone hall floor (mirrors the stage lights),
-// enclosing dark timber walls & ceiling on every side (sealing all daylight),
 // spilled red paper popcorn cone with gold star & 26 popped-tooth popcorn pieces,
 // ticket stub, gold confetti drifts, kintsugi gold crack, and cart-wheel scuff marks.
-import {Set3, T, block, tube, PI, TAU} from '../../../style/pbr/kit.mjs'
+import {Set3, T, block, tube, ball, join, turned, PI, TAU} from '../../../style/pbr/kit.mjs'
 import {GOLD, LACQUER, TOOTH, WOOD, PLEAT} from './looks.mjs'
 
 export const ready = true
@@ -10,7 +9,7 @@ export const ready = true
 const FLOOR_DARK = {a: '#2a1a1c', b: '#120a0e', c: '#6a4842', rough: 0.14, wear: 0.25}
 const FLOOR_BAND = {a: '#422a30', b: '#1d1016', c: '#946c64', rough: 0.20, wear: 0.38}
 const GROUT_DARK = {a: '#140c0e', b: '#070406', c: '#24161a', wear: 0.5}
-const POP_TOOTH = {...TOOTH, a: '#f5e2b8', c: '#fff8e4'}
+const POP_TOOTH = {...TOOTH, a: '#ffe2a4', b: '#c88a3c', c: '#fff6dc', k: [0, 0.2], rough: 0.5}
 
 /** Distance from (x, z) to the sweeping curved floor band from left-front to stage-center. */
 function distToCurvedBand(x, z) {
@@ -89,33 +88,14 @@ function makePopcornConeGeo() {
   return g
 }
 
-/**
- * Build one tiny popped-tooth popcorn piece (< 4 cm high, flat and small):
- * a plump popped ivory crown with bumpy kernel lobes and miniature twin root nubs.
- */
+/** One piece of popped tooth: four or five plump lobes round a small crown, 5 cm across. It lies on y = 0. */
 function makePoppedToothGeo(seed = 0) {
-  const g = new T.IcosahedronGeometry(0.032, 1)
-  const p = g.attributes.position
-  for (let i = 0; i < p.count; i++) {
-    let x = p.getX(i), y = p.getY(i), z = p.getZ(i)
-    const ang = Math.atan2(z, x)
-    if (y > 0) {
-      // Popped tooth crown: 3-4 bumpy ivory popcorn lobes, kept flat (< 3.8 cm total height)
-      const lobe = 1 + 0.28 * Math.sin(ang * 3 + seed) + 0.16 * Math.cos(ang * 5 - seed * 1.7)
-      x *= 1.18 * lobe
-      z *= 1.08 * lobe
-      y *= 0.62 * (1 + 0.14 * Math.sin(ang * 4 + seed))
-    } else {
-      // Twin miniature tooth-root nubs underneath
-      const root = 0.65 + 0.35 * Math.abs(Math.cos(ang + seed * 0.5))
-      x *= 0.85 * root
-      z *= 0.72 * root
-      y *= 0.52
-    }
-    p.setXYZ(i, x, y, z)
-  }
-  g.computeVertexNormals()
-  return g
+  const lobes = Array.from({length: 5}, (_, i) => {
+    const a = seed + i * 1.27,
+      r = 0.0135 + 0.0045 * Math.sin(seed * 3 + i * 2.1)
+    return ball(r, 2).translate(Math.cos(a) * 0.014, 0.015 + 0.007 * Math.sin(i * 2.3 + seed), Math.sin(a) * 0.014)
+  })
+  return join([...lobes, ball(0.016, 2).translate(0, 0.022, 0), turned([[0.001, 0.05], [0.004, 0.044], [0.008, 0.034], [0.001, 0.03]].reverse(), 7)])
 }
 
 /** Add a crisp 5-pointed antique gold star motif flush on the popcorn cone. */
@@ -133,24 +113,24 @@ export function build() {
   const s = new Set3('shell')
 
   // 1. Dull dark subfloor & grout bed extending under the entire theatre + wings (y = -0.008)
-  s.add('wood', block(19.6, 0.12, 18.4, 0.004), {at: [-1.1, -0.068, -8.2], ...GROUT_DARK})
+  s.add('wood', block(20, 0.12, 14.4, 0.004), {at: [-1, -0.068, -2.4], ...GROUT_DARK})
 
   // 2. Large dark polished stone floor tiles (resin: mirrors stage lamps!) in 2-3 sizes
-  //    Covers x = -10.2..8.2, z = 0.4..-9.2 with fine dull joints (0.024 m gap) and a sweeping curved tone band
+  //    Covers x = -10.95..8.95, z = 4.65..-9.2 with fine dull joints (0.024 m gap) and a sweeping curved tone band
   const gap = 0.024
   const tileH = 0.016
-  let rowZ = 0.4
+  let rowZ = 4.65
   let rowIdx = 0
-  const rowDepths = [1.15, 0.85, 1.15, 0.95, 1.15, 0.85, 1.15, 1.15, 1.2]
+  const rowDepths = [1.1, 1.15, 0.95, 1.05, 1.15, 0.85, 1.15, 0.95, 1.15, 0.85, 1.15, 1.15, 1.2]
   while (rowZ > -9.2 && rowIdx < rowDepths.length) {
     const dz = Math.min(rowDepths[rowIdx], rowZ - -9.2)
     const cz = rowZ - dz * 0.5
-    let colX = -10.2
+    let colX = -10.95
     let colIdx = 0
     // Stagger running bond across rows & mix 2-3 tile widths (0.85, 1.15, 1.45)
     const widths = rowIdx % 2 === 0 ? [1.15, 1.45, 0.85, 1.15] : [0.85, 1.15, 1.45, 1.15]
-    while (colX < 8.2) {
-      const dx = Math.min(widths[(colIdx + rowIdx) % widths.length], 8.2 - colX)
+    while (colX < 8.95) {
+      const dx = Math.min(widths[(colIdx + rowIdx) % widths.length], 8.95 - colX)
       const cx = colX + dx * 0.5
       // Wide curved band of slightly warmer/paler plum stone swinging left-front to stage + worn aisle tiles
       const inBand = distToCurvedBand(cx, cz) < 1.38
@@ -183,28 +163,6 @@ export function build() {
       [-2.5 + offset * 0.4, 0.001, -4.1 + offset],
     ]
     s.add('wood', tube(scuff, 0.015, {n: 4, steps: 6}), {...GROUT_DARK})
-  }
-
-  // 3. Enclosing dark timber walls & ceiling on EVERY side (closes blue daylight in B1/C1 and every view!)
-  // Left wall (x = -10.5), Right wall (x = 8.2), Back wall (z = -16.8), Entrance wall behind camera (z = 0.85)
-  s.add('wood', block(0.24, 8.3, 18.2, 0.01), {at: [-10.55, 4.1, -8.1], ...WOOD})
-  s.add('wood', block(0.24, 8.3, 18.2, 0.01), {at: [8.25, 4.1, -8.1], ...WOOD})
-  s.add('wood', block(19.2, 8.3, 0.24, 0.01), {at: [-1.15, 4.1, -16.9], ...WOOD})
-  s.add('wood', block(19.2, 8.3, 0.24, 0.01), {at: [-1.15, 4.1, 0.92], ...WOOD})
-
-  // Simple tall wall panel pilasters & continuous gold wainscoting strip at y = 1.1 m
-  for (const zPil of [-14.0, -10.5, -7.0, -3.5, -0.5]) {
-    s.add('wood', block(0.14, 8.1, 0.24, 0.01), {at: [-10.38, 4.05, zPil], ...WOOD})
-    s.add('wood', block(0.14, 8.1, 0.24, 0.01), {at: [8.08, 4.05, zPil], ...WOOD})
-  }
-  s.add('brass', block(0.06, 0.075, 17.8, 0.006), {at: [-10.40, 1.10, -8.0], ...GOLD})
-  s.add('brass', block(0.06, 0.075, 17.8, 0.006), {at: [8.10, 1.10, -8.0], ...GOLD})
-  s.add('brass', block(18.6, 0.075, 0.06, 0.006), {at: [-1.15, 1.10, 0.78], ...GOLD})
-
-  // Dark timber ceiling/roof above y = 7.9 + simple dark crossbeams
-  s.add('wood', block(19.4, 0.24, 18.4, 0.01), {at: [-1.15, 8.05, -8.1], ...WOOD})
-  for (const zBeam of [-13.5, -9.8, -6.2, -2.6]) {
-    s.add('wood', block(18.8, 0.22, 0.26, 0.01), {at: [-1.15, 7.82, zBeam], ...WOOD})
   }
 
   // 4. Spilled red paper popcorn cone at [-2.6, 0.2, -6.6], 1.0 m long, mouth opening to the right
@@ -265,7 +223,7 @@ export function build() {
   ]
   for (let i = 0; i < spillPieces.length; i++) {
     const [px, py, pz, tilt, rot] = spillPieces[i]
-    s.add('ivory', toothGeos[i % toothGeos.length], {at: [px, py, pz], turn: [tilt, rot, tilt * 0.7], smooth: 50, ...POP_TOOTH})
+    s.add('ivory', toothGeos[i % toothGeos.length], {at: [px - (px < -2.3 ? 0 : 0.1), 0.002, pz], turn: [tilt, rot, tilt * 0.7], size: 2.1, smooth: 50, ...POP_TOOTH})
   }
 
   // 5. Small traces (< 4 cm high): crumpled cream ticket stub + two gold confetti drifts at the foot of the stage
