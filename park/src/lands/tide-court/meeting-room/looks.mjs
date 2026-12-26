@@ -1,0 +1,24 @@
+// Procedural PBR palette for Scene 45 — Tide Court · Meeting Star (Ollo's Ring Seat).
+export const PLAZA_CREAM = {a: '#e8dec8', b: '#9c8c74', c: '#fffaf0', rough: 0.36, metal: 0.04}
+export const WALL_SANDSTONE = {a: '#dfd0b8', b: '#947e64', c: '#fcf4e4', rough: 0.68}
+export const BRASS_GOLD = {a: '#ecc058', b: '#8c5e14', c: '#fff2b4', rough: 0.22, metal: 0.85}
+export const OPAL_MINT = {a: '#7ee6cc', b: '#248676', c: '#e8fff8', rough: 0.18, metal: 0.18}
+export const OPAL_PEACH = {a: '#ffc4a0', b: '#b86844', c: '#fff0e4', rough: 0.2, metal: 0.16}
+export const OPAL_LILAC = {a: '#c6aef4', b: '#6c52a8', c: '#f4ecff', rough: 0.22, metal: 0.16}
+export const VELVET_PLUM = {a: '#643c88', b: '#2e1648', c: '#b086dc', rough: 0.88}
+export const VELVET_TEAL = {a: '#2c868e', b: '#10444c', c: '#7ce0e4', rough: 0.84}
+export const VELVET_CORAL = {a: '#e26e7c', b: '#822838', c: '#ffb8c2', rough: 0.84}
+export const WOOD_TEAK = {a: '#6c442c', b: '#341c10', c: '#b07e58', rough: 0.46}
+export const CANOPY_TEAL = {a: '#1e646c', b: '#0c323a', c: '#62bcc4', rough: 0.32, metal: 0.4}
+export const OLLO_AMBER = {a: '#ffb452', b: '#b86012', c: '#ffe898', rough: 0.24, metal: 0.08}
+export const EYE_CREAM = {a: '#fffaf0', b: '#c4b8a4', c: '#ffffff', rough: 0.14}
+export const EYE_INK = {a: '#1c2434', b: '#080c14', c: '#4c5c74', rough: 0.12}
+export const STEM_MINT = {a: '#5cc47c', b: '#1e6c3c', c: '#b8f8c8', rough: 0.45}
+export const GEM_CYAN = {a: '#a8fff2', b: '#28c4b8', c: '#ffffff', rough: 0.12, k: [0.95, 0.16, 0, 0]}
+export const WATER_AQUA = {a: '#5ce0e8', b: '#187c90', c: '#e8ffff', rough: 0.08, metal: 0.14, k: [0.32, 0.06, 0, 0]}
+export const FIRSTAID_GREEN = {a: '#147242', b: '#083a20', c: '#5cc88c', rough: 0.36}
+export const CALM_INDIGO = {a: '#382664', b: '#180e34', c: '#866cc0', rough: 0.42}
+export const LAMP_WARM = {a: '#ffefc0', b: '#f2b858', c: '#ffffff', rough: 0.18, k: [0.96, 0.15, 0, 0]}
+export const LAMP_MINT = {a: '#d8fff0', b: '#68d4b0', c: '#ffffff', rough: 0.18, k: [0.9, 0.12, 0, 0]}
+export const LAMP_PEACH = {a: '#ffe0b8', b: '#e09858', c: '#ffffff', rough: 0.2, k: [0.9, 0.12, 0, 0]}
+export const LEAF_FERN = {a: '#34946e', b: '#124a3a', c: '#86e2b4', rough: 0.78}

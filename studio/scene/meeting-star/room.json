@@ -1,0 +1,9 @@
+{
+  "title": "Tide Court · Meeting Star",
+  "view": "frontMeet",
+  "module": "/src/lands/tide-court/meeting-room/index.mjs",
+  "origin": [19.0, 0, 9.0],
+  "box": [-10, -0.4, -10, 10, 7, 10],
+  "packs": false,
+  "camera": {"at": [-5.0, 1.62, 5.9], "look": [3.0, 2.0, -5.0], "fov": 62}
+}
