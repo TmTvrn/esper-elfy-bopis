@@ -6,9 +6,12 @@ import {lightRoom, shadeRoom, mirrorRoom, darkMirror, halos, beam, openRoom} fro
 import {reflect} from './materials.mjs'
 import {light as park} from '../../render/light.mjs'
 
-/** origin: 0 of the room in the world. shade: the box [x0,y0,z0,x1,y1,z1] of the room for which shade is worked out. eye: from where reflections look around. */
-export function finishedRoom({name, origin, shade, eye, pieces, light}) {
-  let mine
+const evening = new T.Color()
+
+/** origin: 0 of the room in the world. shade: the box [x0,y0,z0,x1,y1,z1] of the room for which shade is worked out. step: the size of its cubes, for large places. eye: from where reflections look around. */
+export function finishedRoom({name, origin, shade, step, eye, pieces, light}) {
+  let mine,
+    sun // the color of an outdoor room's sun by day
   /** Builds every piece that is `ready` into one group. */
   function build(only) {
     mine = openRoom(mine)
@@ -27,6 +30,7 @@ export function finishedRoom({name, origin, shade, eye, pieces, light}) {
     group.userData.tick = t => {
       mine.uTime.value = t
       for (const f of ticks) f(t)
+      if (sun) mine.uDomeC.value.copy(sun).multiply(evening.fromArray(park.uPkPaint.value.toArray?.() ?? park.uPkPaint.value)) // it goes down with the park's own daylight
     }
     return group
   }
@@ -45,10 +49,11 @@ export function finishedRoom({name, origin, shade, eye, pieces, light}) {
   function lit(renderer, world, group, around = []) {
     openRoom(mine)
     lightRoom(group, light)
+    if (light.dome?.sun) sun = mine.uDomeC.value.clone()
     const meshes = [...around]
     group.updateMatrixWorld(true)
     group.traverse(m => m.isMesh && !m.material.transparent && !m.userData.moving && meshes.push(m))
-    shadeRoom(meshes, shade.map((v, i) => v + origin[i % 3]))
+    shadeRoom(meshes, shade.map((v, i) => v + origin[i % 3]), step)
     // only the room itself stands in its reflections, not the whole park
     const others = world.children.filter(c => c !== group && !c.isLight && c.visible && !around.some(m => m === c || m.parent === c))
     for (const c of others) c.visible = false

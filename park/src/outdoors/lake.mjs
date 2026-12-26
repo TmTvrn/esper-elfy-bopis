@@ -927,7 +927,7 @@ function edges() {
   for (let i = 0; i < 7; i++) place('guard_out', 'out', -6.42 + i * 2.14, 0.02, -35.72, 0)
   for (const [n, x, z, a] of [
     ['scope_out', -1.5, -35, 0],
-    ['scope_out', 1.5, -35, 0],
+    ['scope_out', 3.1, -35, 0],
     ['bench_out', -4.6, -34.3, SOUTH],
     ['bench_out', 4.4, -34.3, SOUTH],
     ['bin1_out', -6.6, -34.4, EAST],
