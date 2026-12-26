@@ -1,7 +1,8 @@
 // The cave around the hall: strata of broken rock that all lean the same way, stone teeth, wet seams, old conduit and the goo that gets in everywhere.
 import {Set3} from '../../../style/pbr/kit.mjs'
-import {ROCK, ROCK_PALE, ROCK_DEEP, CABLE, GOO, GOLD, DARK_IRON, COPPER} from './looks.mjs'
+import {ROCK, ROCK_NEAR, ROCK_PALE, ROCK_DEEP, CABLE, GOO, GOLD, DARK_IRON, COPPER} from './looks.mjs'
 import {T, V, PI, dice, boulder, tooth, drip, sagging, smear, tube, ring, turned, rounded, ball} from './parts.mjs'
+import {melt} from './sculpt.mjs'
 export const ready = true
 const rnd = (i, j) => Math.abs(Math.sin(i * 127.1 + j * 311.7) * 43758.5) % 1
 /** A broken rock face: a grid from corner o along u and v (meters), every point pushed out by up to `deep` along the side u x v. */
@@ -35,7 +36,7 @@ export function build() {
   let n = 0
   const slabs = (list, k = 0) => { for (let [at, size, turn = [0, 0, 0]] of list) {
     if (at[1] > 5.05 && at[1] < 5.35 && at[0] < -3.9 && at[0] > -6.7 && at[2] < -2.9 && at[2] > -5.9) (at = [at[0], 5.36, at[2]]), (size = [size[0], 0.2, size[2]]), (turn = [0, turn[1], 0]) // room for the monster's crown
-    s.add('crag', boulder(...size, 40 + ++n), {at, turn, ...(at[1] > 5.5 || (at[2] < -9 && at[0] > -4) ? ROCK_DEEP : k || n % 5 === 0 ? ROCK_PALE : ROCK)})
+    s.add('crag', boulder(...size, 40 + ++n), {at, turn, ...(at[1] < 5.5 && at[0] < -4.2 && at[2] > -6.5 ? ROCK_NEAR : at[1] > 5.5 || (at[2] < -9 && at[0] > -4) ? ROCK_DEEP : k || n % 5 === 0 ? ROCK_PALE : ROCK)})
   } }
   const row = (from, to, count, size, turn, wobble = 0.12, k) => {
     for (let i = 0; i < count; i++) {
@@ -93,7 +94,11 @@ export function build() {
   for (const [x, y, z, l, q] of [[-3.9, 5.75, -4.0, 0.72, 0.045], [-3.78, 5.72, -4.02, 0.36, 0.03], [-5.02, 5.06, -2.95, 0.34, 0.036], [-1.7, 4.77, -9.8, 0.42, 0.04], [-2.6, 4.72, -9.75, 0.3, 0.034], [0.35, 4.72, -10.1, 0.36, 0.036], [-1.4, 4.62, -12.5, 0.45, 0.05], [0.1, 4.75, -12.55, 0.3, 0.04], [1.32, 5.05, -8.6, 0.55, 0.045], [2.3, 5.08, -7.2, 0.36, 0.036], [3.62, 4.98, -6.9, 0.5, 0.042], [-4.5, 5.0, -8.2, 0.6, 0.05]])
     goo(drip(l, q, {n: 8, wide: 1.9}), {at: [x, y, z]})
   goo(sagging(near([-6.44, 5.2, -3.42]), near([-5.95, 4.88, -3.43]), 0.03, 0.05, {thin: 0.7}))
-  goo(sagging(near([-6.02, 4.88, -3.42]), near([-5.36, 5.16, -3.42]), 0.09, 0.085, {thin: 0.8, n: 10}))
+  goo(melt([ // a tongue that hangs over the conduit from hook to hook, thick only where it gathers
+    [[-6.02, 4.9, -3.42, 0.026], [-5.92, 4.85, -3.42, 0.05], [-5.8, 4.86, -3.42, 0.04], [-5.62, 4.93, -3.42, 0.024], [-5.45, 5.06, -3.42, 0.024], [-5.36, 5.2, -3.42, 0.044]],
+    [[-5.93, 4.86, -3.42, 0.05], [-5.93, 4.72, -3.42, 0.026], [-5.93, 4.62, -3.42, 0.018]],
+    [[-5.36, 5.2, -3.42, 0.044], [-5.38, 5.04, -3.42, 0.018], [-5.38, 4.92, -3.42, 0.03]],
+  ].map(q => q.map(([x, y, z, r]) => [near([x, y, z]), r])), {cell: 0.022, blend: 0.03}))
   // the wide skin of goo behind the crown, held between two slabs
   goo(smear(1.5, 1.5, 0.12, 4, {gap: 0.42, drop: 0.05}), {at: [-5.35, 5.26, -5.0], turn: [-0.1, 0.2, 0], side: 'both'})
   // wet seams down the walls

@@ -163,11 +163,21 @@ export function build() {
 
   // ---- pipes: one climbs the front of the first bay, two come out of the rock above the boiler
   pipe(s, rounded([[-3.74, 0.1, -1.98], [-3.74, 1.42, -1.98], [-3.84, 1.72, -1.98], [-4.25, 1.98, -1.98]], 0.1), 0.055, COPPER, {material: 'brass', bands: [0.3], flanges: [0.08, 0.6], n: 12, wide: 0.08})
-  pipe(s, rounded([[-7.3, 3.42, -2.42], [-4.95, 3.42, -2.42], [-4.62, 3.42, -2.42], [-4.62, 2.44, -2.42]], 0.26, 5), 0.12, COPPER, {material: 'brass', bands: [0.42, 0.72], flanges: [0.6, 0.97], n: 14, wide: 0.12})
-  pipe(s, rounded([[-7.3, 3.04, -2.1], [-5.2, 3.04, -2.1], [-5.2, 2.42, -2.1]], 0.24, 5), 0.1, DARK_IRON, {material: 'steel', bands: [0.5, 0.74], flanges: [0.96], n: 12, wide: 0.1})
+  const OLD_COPPER = {...COPPER, a: '#6e4630'}
+  pipe(s, rounded([[-7.3, 3.74, -1.2], [-4.6, 3.7, -2.3], [-4.6, 2.95, -2.48], [-7.3, 2.9, -1.5]], 0.2, 5), 0.1, OLD_COPPER, {material: 'brass', bands: [0.36, 0.63], flanges: [0.41, 0.58], n: 14, wide: 0.1})
+  pipe(s, rounded([[-4.62, 2.4, -2.66], [-4.62, 2.84, -2.66], [-5.02, 2.84, -2.0], [-5.02, 2.4, -2.0]], 0.17, 5), 0.075, COPPER, {material: 'brass', bands: [0.24, 0.5], flanges: [0.06, 0.94], n: 14, wide: 0.09})
   pipe(s, rounded([[-4.45, 2.42, -0.75], [-4.45, 2.86, -0.75], [-4.45, 2.86, -1.5], [-4.45, 2.42, -1.5]], 0.2, 5), 0.075, COPPER, {material: 'brass', bands: [0.5], flanges: [0.08, 0.92], n: 12, wide: 0.08})
-  s.add('ooze', drip(0.4, 0.04, {wide: 2}), {at: [-5.3, 2.95, -2.1], ...GOO})
+  s.add('ooze', drip(0.34, 0.036, {wide: 2}), {at: [-4.95, 2.88, -2.35], ...GOO})
   s.add('ooze', smear(0.5, 0.42, 0.05, 11, {gap: 0.17}), {at: [-4.02, 2.42, -2.15], turn: EAST, ...GOO})
+  // ---- high on the rock behind the boiler: two more tanks in copper frames, and the long lamp of the night crew over them
+  for (const z of [-2.5, -3.62]) {
+    copper(slab(roundRect(1.02, 1.5, 0.16, 3), 0.12, 0.02, {holes: [roundRect(0.84, 1.32, 0.1, 3).reverse()]}), {at: [-6.86, 3.0, z], turn: EAST})
+    s.add('ooze', slab(roundRect(0.9, 1.38, 0.12, 3), 0.05, 0.01), {at: [-6.84, 3.0, z], turn: EAST, ...GOO_TANK})
+    for (const u of [-0.45, 0.45]) for (const y of [-0.62, 0, 0.62]) gold(bolt(0.024), {matrix: aim([-6.73, 3.0 + y, z + u], [1, 0, 0])})
+  }
+  dark(block(0.12, 0.2, 3.3, 0.03), {at: [-6.86, 4.08, -2.95]})
+  s.add('lamp', block(0.06, 0.075, 3.1, 0.02), {at: [-6.78, 4.08, -2.95], a: '#d8e020', c: '#f8ff9a', k: [1.7, 0, 0, 1], smooth: 40})
+  for (const z of [-1.5, -2.95, -4.4]) copper(block(0.16, 0.26, 0.1, 0.02), {at: [-6.83, 4.08, z]})
   // ---- the dial on its bracket
   dark(block(0.14, 0.34, 0.12, 0.025), {at: [-4.16, 1.76, -5.3], turn: [0, 0.6, 0]})
   dial(s, 0.21, [-4.02, 2.12, -5.18], [0, 0.6, 0], {name: 'tank hand', angle: 0.7, deep: 0.2})
