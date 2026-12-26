@@ -12,7 +12,7 @@ const LOOKS = {gloss: ['vinyl', GLOSS], matte: ['vinyl', MATTE], eye: ['eye', WE
 
 /** Gives put() for a figure at `at`, `size` times as large as on the gallery. `more` goes to every part: into. crush: for tiny ones, corners closer than this many meters become one, and parts smaller than `least` are left out. Other materials than gloss, matte, eye take a look instead of a tint. */
 /** How coarse the seven on the gallery are. 1 is finer than anybody can see from down there. */
-export const STAR = 1.25
+export const STAR = 1.5
 export function stage(s, {at, turn = [0, 0, 0], size = 1, crush, least = 0, ...more}) {
   const matrix = new T.Matrix4().compose(new T.Vector3(...at), new T.Quaternion().setFromEuler(new T.Euler(...turn, 'YXZ')), Array.isArray(size) ? new T.Vector3(...size) : new T.Vector3(size, size, size)),
     make = matrix => {
@@ -205,14 +205,16 @@ export function eye(put, at, r, {iris = '#1c9a5c', white = '#fff6e2', gaze = [0,
   const o = {at, turn: [-gaze[1], gaze[0], 0]},
     c = new T.Color(iris),
     tone = k => '#' + c.clone().multiplyScalar(k).getHexString(),
-    n = sides(22, q)
-  if (ball) put('eye', turned(Array.from({length: 8}, (_, i) => [r * Math.sin((i / 7) * PI), -r * Math.cos((i / 7) * PI)]).map(([x, y]) => [Math.max(0, x), y]), n).rotateX(PI / 2), white, o)
+    n = Math.max(8, sides(22, q)),
+    m = q < 2 ? 3 : 2, // rings: those in the boxes are as small as a pea
+    b = q < 2 ? 7 : 5
+  if (ball) put('eye', turned(Array.from({length: b + 1}, (_, i) => [r * Math.sin((i / b) * PI), -r * Math.cos((i / b) * PI)]).map(([x, y]) => [Math.max(0, x), y]), n).rotateX(PI / 2), white, o)
   if (wide) {
-    put('eye', cap(r * 1.012, wide, n), tone(0.28), o)
-    put('eye', cap(r * 1.022, wide * 0.88, n), tone(1), o)
+    put('eye', cap(r * 1.012, wide, n, m), tone(0.28), o)
+    put('eye', cap(r * 1.022, wide * 0.88, n, m), tone(1), o)
     if (q < 2) put('eye', cap(r * 1.029, wide * 0.66, n), '#' + c.clone().lerp(new T.Color('#f2ffb0'), 0.4).getHexString(), o)
   }
-  put('eye', cap(r * 1.038, black, n), '#0c0810', o)
+  put('eye', cap(r * 1.038, black, n, m), '#0c0810', o)
   const light = (x, y, a) => put('eye', cap(r * 1.05, a, sides(8, q), 1), '#ffffff', {at, turn: [-gaze[1] - y, gaze[0] + x, 0]})
   light(-black * 0.75, black * 0.75, black * 0.36)
   if (q < 2) light(black * 0.6, -black * 0.6, black * 0.17)

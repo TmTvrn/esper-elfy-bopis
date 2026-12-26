@@ -25,7 +25,7 @@ export const {warm, light} = room
 /** apart: leave the pieces whole, for the workbench. */
 export function build(only, apart) {
   const group = dropUnseen(room.build(only))
-  return apart ? group : joined(group)
+  return apart ? group : joined(group, {tones: true})
 }
 
 // What the park takes away here, in the room's own frame, and where the camera has to stand for the room's own lens.

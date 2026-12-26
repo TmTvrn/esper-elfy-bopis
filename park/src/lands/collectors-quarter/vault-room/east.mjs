@@ -23,6 +23,27 @@ function column(s, z) {
   s.add('brass', turned([[0.11, 4.18], [0.13, 4.185], [0.132, 4.21], [0.12, 4.22], [0.12, 4.28], [0.15, 4.34], [0.172, 4.38], [0.172, 4.41], [0, 4.41]], 14), {at: [X, 0, z], ...BRASS})
   s.add('brass', block(0.24, 0.2, 0.37, 0.016), {at: [X - 0.02, 4.51, z], ...OLD_BRASS})
 }
+/** Closes the joint between the last column and the house next door (it begins at x 7.31): a narrow pilaster before the end of the outer wall. */
+function pier(s) {
+  const x = 7.155,
+    z = -2.905,
+    lie = (y, out = 0.032) => ({at: [x, y, z + out]}),
+    band = (y, h, wide, deep) => s.add('brass', block(wide, h, deep, Math.min(0.012, h * 0.35)), {at: [x, y, z + (deep - 0.08) / 2], ...OLD_BRASS})
+  s.add('enamel', block(0.31, 4.62, 0.08, 0.008), {at: [x, 2.4, z], along: 'y', ...GREEN})
+  s.add('enamel', block(0.33, 0.3, 0.13, 0.014), {at: [x, 0.235, z + 0.02], ...GREEN})
+  s.add('enamel', block(0.36, 4.62, 0.12, 0.008), {at: [7.47, 2.4, -2.88], along: 'y', ...GREEN}) // a plain return behind the corner of the house next door
+  band(0.4, 0.05, 0.33, 0.135)
+  band(2.715, 0.035, 0.32, 0.11)
+  band(2.82, 0.07, 0.335, 0.14)
+  band(4.2, 0.035, 0.32, 0.11)
+  band(4.36, 0.1, 0.335, 0.14)
+  for (const [y0, y1] of [[0.52, 2.62], [2.93, 4.12]]) {
+    const line = e => [[-0.115 + e, e], [0.115 - e, e], [0.115 - e, y1 - y0 - e - 0.04], [0.075 - e * 0.6, y1 - y0 - e], [-0.075 + e * 0.6, y1 - y0 - e], [-0.115 + e, y1 - y0 - e - 0.04]]
+    s.add('brass', slab(line(0), 0.02, 0.006, {holes: [line(0.016).reverse()]}), {...lie(y0, 0.042), ...OLD_BRASS})
+    s.add('enamel', slab(line(0.012), 0.008, 0.002), {...lie(y0, 0.04), ...WINE, smooth: 35})
+    s.add('brass', spark(0.08, 0.018), {...lie((y0 + y1) / 2, 0.05), ...BRASS})
+  }
+}
 /** An arch of green and brass between two columns. */
 function bow(s, z0, z1, y, ry) {
   const m = [X - 0.02, y, (z0 + z1) / 2],
@@ -164,6 +185,7 @@ function ladle(s, [x, y, z]) {
 export function build() {
   const s = new Set3('east')
   for (const z of COLUMNS) column(s, z)
+  pier(s)
   // hangings in dark folds behind everything
   s.add('velvet', folds(0, 4.5, 0.1, 4.62, {seed: 21, rows: 7, wide: [0.14, 0.24], deep: 0.06}), {at: [6.985, 0, -7.55], turn: [0, -PI / 2, 0], smooth: 170, along: 'y', ...PLUM, a: '#200b20', c: '#40203c'})
   s.add('brass', tube([[6.9, 4.4, -3.2], [6.9, 4.4, -7.4]], 0.018, {n: 7, straight: true}), BRASS)
