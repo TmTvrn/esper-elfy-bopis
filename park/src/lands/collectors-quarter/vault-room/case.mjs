@@ -1,4 +1,4 @@
-// The long cabinet: two rows of fifteen windows. The boxes in them are the piece `editions`. Its back is a stocked shelf and stays.
+// The long cabinet: two rows of fifteen windows. The boxes in them are the piece `editions`. Its back is a stocked shelf (shelves.mjs).
 // On top of it stand the vault wheel, a forgotten glove, and what the tiny collectors need: a rope and a ladder.
 import {Set3, block, turned, tube, rope, ring, slab, ball, T, PI, TAU} from '../../../style/pbr/kit.mjs'
 import * as looks from './looks.mjs'
@@ -52,7 +52,6 @@ function body(s) {
     s.add('brass', block(0.17, 0.012, 0.05, 0.004), {at: [x, y + h - 0.008, z - 0.03], ...OLD_BRASS})
     s.add('lamp', block(0.17, 0.016, 0.03, 0.005), {at: [x, y + h - 0.016, z - 0.03], ...BULB, k: [0.7]})
   }
-  s.add('wood', block(0.02, 1.4, 0.59, 0.004), {at: [1.5, 0.91, -3.765], along: 'y', ...TIMBER}) // the partition of the shelf behind
 }
 /** One end: a cheek that leans out toward the foot, a cast shoulder over the top corner, a foot, and a panel with a keyhole. */
 function end(s, q) {

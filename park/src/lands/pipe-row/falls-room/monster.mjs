@@ -1,5 +1,5 @@
 // Gloxnor, the goo monster behind the tank: a head cut like a gem, traced from the finished picture, a jaw that opens by the hour, and the shoulder that comes out of the wall.
-import {Set3, tube, hull, V} from '../../../style/pbr/kit.mjs'
+import {Set3, tube, hull, T, V} from '../../../style/pbr/kit.mjs'
 import {HIDE, HIDE_DEEP, CLAW, GUM, GOO, BULB} from './looks.mjs'
 import {board, facing, gem, melt, string} from './sculpt.mjs'
 export const ready = true
@@ -130,8 +130,13 @@ export function build() {
     [[-4.4, 2.8, -4.95], [-4.2, 2.5, -5.2], [-4.35, 2.0, -5.7], [-5.1, 1.9, -5.8], [-4.8, 1.9, -5.0], [-5.4, 2.6, -5.3]],
   ]) s.add('hide', gem(p, 0.035), HIDE_DEEP)
   const jawPart = s.group.getObjectByName('jaw')
+  const HINGE = V(JAW.axis).normalize()
   return {
     group: s.finish(),
-    tick: t => { const f = 0.93 + 0.07 * Math.sin(t * 0.9); for (const m of eyes.children) if (m.material.name === 'pbr lamp') m.material.userData.uniforms.uK.value.x = EYE.k[0] * f; jawPart.rotation.x = 0.012 * Math.sin(t * 0.6) },
+    tick: t => { const f = 0.93 + 0.07 * Math.sin(t * 0.9); for (const m of eyes.children) if (m.material.name === 'pbr lamp') m.material.userData.uniforms.uK.value.x = EYE.k[0] * f; 
+      // every 40 seconds he remembers that he is hungry: three slow bites
+      const u = (t % 40) - 26, bite = u > 0 && u < 12.6 ? T.MathUtils.smoothstep(u % 4.2, 0, 0.7) * (1 - T.MathUtils.smoothstep(u % 4.2, 1.75, 2.05)) : 0
+      jawPart.quaternion.setFromAxisAngle(HINGE, 0.012 * Math.sin(t * 0.6) + 0.28 * bite), jawPart.position.y = JAW.at[1] - 0.13 * bite
+    },
   }
 }
