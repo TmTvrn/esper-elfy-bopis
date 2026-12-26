@@ -346,6 +346,24 @@ window.deep = (u, v, z) => {
     d = new T.Vector3(2 * u - 1, 1 - 2 * v, 0.5).unproject(cam).sub(cam.position)
   return cam.position.clone().sub(o).addScaledVector(d, (z - cam.position.z + o.z) / d.z).toArray().map(x => +x.toFixed(2))
 }
+/** One more picture for peek.mjs: a part of the finished picture's own view, enlarged ([left, top, right, bottom], 0..1), or a camera of its own. */
+window.shot = (crop, from, to, fov = 60) => {
+  home()
+  cam.fov = from ? fov : info.camera.fov
+  cam.clearViewOffset()
+  if (crop) cam.setViewOffset(1672, 941, crop[0] * 1672, crop[1] * 941, (crop[2] - crop[0]) * 1672, (crop[3] - crop[1]) * 941)
+  if (from) {
+    cam.position.set(...from).add(new T.Vector3(...ORIGIN))
+    cam.lookAt(new T.Vector3(...to).add(new T.Vector3(...ORIGIN)))
+  }
+  const wide = crop ? ((crop[2] - crop[0]) * 1672) / ((crop[3] - crop[1]) * 941) : 1672 / 941
+  renderer.setSize(1400, Math.round(1400 / wide))
+  cam.aspect = from ? wide : 1672 / 941
+  cam.updateProjectionMatrix()
+  cam.updateMatrixWorld()
+  draw()
+  return canvas.toDataURL('image/jpeg', 0.9)
+}
 /** The room from any other place: at and look in the room's frame. Returns a picture. For checks from a script. */
 window.snap = (at, look, fov = info.camera.fov) => {
   const o = new T.Vector3(...ORIGIN),
@@ -362,7 +380,7 @@ window.snap = (at, look, fov = info.camera.fov) => {
   home()
   return d
 }
-if (save) window.sheet = piece === 'materials' ? await materials() : await sheet()
+if (save) window.sheet = q.has('peek') ? {} : piece === 'materials' ? await materials() : await sheet()
 else {
   // ---------------------------------------------------------------- by hand
   const keys = {},

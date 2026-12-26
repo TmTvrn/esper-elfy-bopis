@@ -26,12 +26,12 @@ Only **FIGURE VAULT**, once, on the drum. Labels of boxes, dials and plaques get
 | In the picture | In the room |
 | --- | --- |
 | Octopus of a chandelier with sucker lamps | **The crown**: a lacquered clockwork. Three round plates with cogged rims, a faceted lamp, seven jointed brass pipes with collars, clamps and a valve each |
-| Spiral tentacles in the ceiling | **Unrolling vault springs**: flat green lacquered watch springs with brass edges and rivets, ending in a square hook on an arbor. The opals are set jewels (a watch has jewels), each in a brass ring with six claws. Never cups in pairs, never tapering to a tip like a limb |
+| Spiral tentacles in the ceiling | **Unrolling vault springs**: flat green lacquered watch springs with brass edges and rivets, ending in a square hook on an arbor. The opals are set jewels (a watch has jewels), each in a plain brass ring (claws cut the round lamps into flowers). Never cups in pairs, never tapering to a tip like a limb |
 | Pink sucker tentacle in the big flask | **Corkroot**: a pink glassy seedling wound like a corkscrew, with a square stem, seed ribs and a glowing bud at the end |
 | Statue with a dinosaur's jaw | **First Mould 1**: a giant raw casting of Zippermaw: one eye, five horns, mold seams, casting plugs. Violet stone |
 | Rabbit statue | **First Mould 2**: a giant raw casting of Thumbsquish: three eye stalks, two square teeth |
 | Horned urn behind them | a covered casting ladle with a glowing slit |
-| Magenta house plant in a pot | **Ribbon fern of this world**: nine folded strap leaves with a bead at each tip, in a wall pot on a bracket at y 0.95, not on the floor |
+| Magenta house plant in a pot | **Ribbon fern of this world**: nine folded strap leaves with a bead at each tip, in a pot on the counter of the west wall, not on the floor |
 | Honeyknuckle | keep round amber robot, goggles, ear caps, brass key held like an instrument. No wings, no feelers, no stripes, no honeycomb: not an insect |
 | Spiral Reef's coral | crown of open **lace loops** and petals with a hole each. No coral branches, no feelers |
 | Glove with five fingers | collector's glove with three fingers and a thumb, a spark stitched on it |
@@ -44,9 +44,12 @@ Only **FIGURE VAULT**, once, on the drum. Labels of boxes, dials and plaques get
 ## Shared
 
 Colors: `looks.mjs`, never a brass of your own. Options go straight in: `...BRASS`. Boards and brushing run `along` the long side; tubes `along: 'uv'`. Round: `smooth: 40` to `50`.
-Mood: warm in the windows and under the hoods, green gloom above, violet in the corners. The picture's middle brightness is 66 of 255; the rough room has 69. What it lacks is **black between things**: gaps, undercuts and deep moldings bring it, no darker colors. Large enamel fields turn gray at a flat angle, so break them into panels, ribs and moldings no wider than 0.5.
+Mood: warm in the windows and under the hoods, green gloom above, violet in the corners. The picture's middle brightness is 66 of 255; the rough room has 69. What it lacks is **black between things**: gaps, undercuts and deep moldings bring it, no darker colors. Large enamel fields turn gray at a flat angle, so break them into panels, ribs and moldings no wider than 0.5, or give them `gloss` below 1.
+The room lives from its own lamps. In `light.mjs`, `park` 0.22 takes away most of the park's soft light, `behind` is the dark color that stands in the mirror at the open sides, `mirror` lets brass reflect the room (0.8) and lacquer and stone hardly (0.16), `glint` puts long bright windows into metal. `coat` does nothing on `enamel` and `resin`; use `gloss` there. New colors in `looks.mjs`: TIMBER for dark wood.
+`parts.mjs` holds shapes for all pieces: `sweep`, `mold`, `arch`, `folds`, `banner`, `lantern`, `spark`, `keyhole`, `stud`. Give all brass `smooth: 35`, then it is one mesh.
+A piece that is not ready is left out and the old thing of the park stands there. To see the rough boxes, set `ready = true` for a while and set it back before you commit.
 The lamps are fixed in `light.mjs` (16, all used). Bulbs: crown (1.5, 3.95, -4.15); hoods at bay x, y 3.8 (hero 4.2), z -6.5; light strips over the windows (-0.5 / 1.5 / 3.5, 1.5, -3.12) and (1.5, 0.92, -3.1); west lanterns (-3.45, 3.45, -4.1) and (-3.62, 2.7, -5.16); violet over the giants (6.55, 3.75, -3.75); way out (6.4, 3.3, -6.6).
-Whole room at most 260,000 triangles, 170 meshes. The budgets below add up to 242,000 and 163.
+Whole room at most 260,000 triangles, 170 meshes. The first five pieces are built and use 137,700 triangles and 86 meshes. That leaves about 122,000 and 84 for `crown` to `editions`: stay a little under the budgets below.
 
 ## The pieces
 
@@ -62,7 +65,7 @@ Points are x, y, z in the room. "Spot" is where they lie in the picture, 0 to 1.
 ### 2 `ceiling` · springs, jewels, beams (30,000 tris, 14 meshes)
 - Fields of LACQUER at y 4.68 to 4.76, seamed into panels, slightly domed. `BEAMS` x -2.5, 0.5, 3.5, 6.5, z 0.1 to -7.35, 0.40 wide, underside y 4.52: four-step brass and dark wood molding, a warm jewel every 0.55 m. Spots: (.12,0) (.30,.35) for the first, (.50,.03), (.90,0) (.73,.25), (1,.20) (.76,.42).
 - Springs: `COILS` and `ROWS` give the middles. Two arms per coil (`arm()`), 23 steps, 1.22 turns, raised 5 cm, SPIRAL with a rolled brass edge 1.2 cm, deep dark groove beside it. Neighbors in a row are joined by a strap so that they read as one mechanism. Spots of three middles: (.13,.17) (.34,.13) (.83,.23).
-- Jewels: 14 per arm would be too many; 9 per arm, from 11 cm to 3 cm, `lamp` OPAL with 8 facets, claw ring in BRASS. Far coils (row z -6.2) may be simpler. At the west and east wall a brass angle closes the joint.
+- Jewels: 14 per arm would be too many; 9 per arm, from 11 cm to 3 cm, `lamp` OPAL with 12 facets, ring in BRASS. Far coils (row z -6.2) may be simpler. At the west and east wall a brass angle closes the joint.
 - Moves: the arbors in the middle of the coils of field 2 turn 20 degrees forth and back in 12 s. Smallest part only.
 - Free: everything above y 4.45 except the crown (x -1.4 to 4.4, z -2.6 to -5.6), which hangs below y 4.62.
 
@@ -71,7 +74,7 @@ Points are x, y, z in the room. "Spot" is where they lie in the picture, 0 to 1.
 - From below: kick plate y 0.09 to 0.41 in OLD_BRASS with scuffs at shoe height; rails y 0.93 to 1.02 and 1.53 to 1.61; top board NIGHT with a rolled brass nose. End cheeks 0.14 thick, leaning out 0.03, with a cast shoulder cap at the top corner like in the picture, solid from outside and from behind.
 - Windows: `cell(column, row)`, 0.36 x 0.5 x 0.24, dividers 4 cm, lining NIGHT, back at z -3.44. A light strip under each rail (thin `lamp`, k 0.7).
 - Key medals (round, r 0.075, keyhole) on the rails: 7 above at x 1.5 + 0.823 n, 6 in the middle rail between them. Scratches around the holes.
-- **Vault wheel** on the top: middle (1.6, 2.1, -3.55), rim r 0.40, eight turned handles to r 0.52, eight red spokes, dial ring with 32 strokes, brass boss with keyhole, on a low bearing block (axle along z, 0.25 long). Solid from behind. Spot (.59,.59). Turns 3 degrees and settles, once in 20 s.
+- **Vault wheel** on the top: middle (1.6, 2.15, -3.55), rim r 0.38, eight turned handles to r 0.47, eight red spokes, dial ring with 32 strokes, brass boss with keyhole, on a low bearing block (axle along z, 0.25 long). Solid from behind. Spot (.59,.59). Turns 3 degrees and settles, once in 20 s.
 - Stories: glove over the edge at (2.9, 1.70, -3.2), spot (.73,.66), hangs at most 0.2 into the rail and not over a face in a window; sticker of a comet on the kick plate at (3.0, 0.27, -3.15); tiny ladder at (4.15, 1.70, -3.6), 0.5 high, three steps with worn red pads, on casters; the tiny rope along z -3.35 from x -1.2 to 0.6.
 
 ### 4 `west` · green arcade with the bottle collection (22,000 tris, 18 meshes)
@@ -79,11 +82,11 @@ Points are x, y, z in the room. "Spot" is where they lie in the picture, 0 to 1.
 - Three round arches between them, springing at y 2.8, top y 3.6, double brass edge. Above them a band of dark panes in slanted brass frames up to y 4.6 (spots .07,.13 and .15,.22).
 - Counter y 1.2 to 1.26, 0.38 deep, WINE panels with brass stiles below, 0.24 deep. Behind the glass line a dark back at x -3.98 with a small round-topped cabinet and two shelves at y 1.75 and 2.2.
 - Big flask: foot (-3.78, 1.24, -4.95), 0.8 wide, 1.25 high, flat from front to back (0.34). Green water to a third, the corkroot in it, brass stopper. Spots (.10,.70) (.11,.50). Globe with violet crystals at (-3.78, 1.24, -5.75), r 0.24, on a brass-and-steel box; spot (.15,.60). Six small bottles on the shelves, two of them faintly glowing (`crystal`, no lamp).
-- Lanterns at the two places in `light.mjs`; the first hangs on a bracket of the column. Banner with the eye: x -3.7, z -5.95 to -7.05, y 4.5 down to 3.15 with a point, fringe, two tassels; spot (.19,.37). Rope swags at y 0.95 on hooks of the columns. Ribbon fern at (-3.72, 0.95, -3.75).
+- Lanterns at the two places in `light.mjs`; the first hangs on a bracket of the column. Banner with the eye: turned toward the guest at (-3.66, 4.5, -6.4), 1.0 wide, 1.42 high, with a point, fringe, two tassels; spot (.19,.37). Rope swags at y 0.95 on hooks of the columns. Ribbon fern in a pot on the counter at (-3.8, 1.27, -3.58).
 - Moves: bubbles or a slow turn of the corkroot, a breath in the banner.
 
 ### 5 `east` · the first moulds (20,000 tris, 14 meshes)
-- `COLUMNS` z -3.12, -5.3, -7.45 at x 6.88, up to y 4.5, second ring at y 2.75; spot of the middle one (.86,.52). Back x 6.97, PLUM hangings in dark folds, arch over each bay.
+- `COLUMNS` z -3.12, -5.3, -7.45 at x 6.88, up to y 4.5, second ring at y 2.75; spot of the middle one (.86,.52). Back x 6.98, PLUM hangings in dark folds, arch over each bay.
 - Plinth y 0.08 to 2.15, 0.25 deep at the floor, z -3.2 to -5.2: two drums cut flat by the wall, WINE with brass bands, ledge 0.5 deep on top. Spots (.90,.60) (.97,.60).
 - Mould 1 at (6.75, 2.17, -4.72), 1.3 high, 0.95 wide; mould 2 at (6.75, 2.17, -3.75), 1.15 high. Seated, half in the wall, `stone` MOULD, second tone bluish for number 2. Large eyes and mouths that read in shadow. Expression: one roars, one is embarrassed about it.
 - Bay two: plinth to y 1.5 with the ladle at (6.75, 1.5, -6.3), spot (.82,.55). Banner with three sparks at x 6.66, z -5.5 to -6.05, y 4.5 to 3.35, spot (.83,.42).
