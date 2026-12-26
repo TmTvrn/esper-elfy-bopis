@@ -22,7 +22,7 @@ const LETTERS = {
   G: [0.92, [...brush([[0.8, 0.68, 0.05], [0.74, 0.88, 0.08], [0.5, 0.935, 0.065], [0.22, 0.78, 0.12], [0.13, 0.5, 0.135], [0.22, 0.2, 0.12], [0.48, 0.065, 0.065], [0.72, 0.14, 0.09], [0.74, 0.44, 0.115]])]],
 }
 function word(s, text, wide, high, at) {
-  const gap = 0.11, all = [...text].reduce((a, c) => a + LETTERS[c][0] + gap, -gap), k = wide / all, face = new T.Color('#fff2cc'), mid = new T.Color('#8fe0cc'), low = new T.Color('#0a9a92'), melt = y => (y > 0.5 ? mid.clone().lerp(face, Math.min(1, (y - 0.5) * 2.6)) : low.clone().lerp(mid, Math.max(0, y) * 2))
+  const gap = 0.11, all = [...text].reduce((a, c) => a + LETTERS[c][0] + gap, -gap), k = wide / all, face = new T.Color('#fff6dc').multiplyScalar(1.7), mid = new T.Color('#b8f0dc').multiplyScalar(1.4), low = new T.Color('#0cb4a8').multiplyScalar(1.5), melt = y => (y > 0.5 ? mid.clone().lerp(face, Math.min(1, (y - 0.5) * 2.6)) : low.clone().lerp(mid, Math.max(0, y) * 2))
   let x = -wide / 2
   ;[...text].forEach((c, i) => {
     const [w, o] = LETTERS[c], bend = u => 0.05 * (1 - ((x + u * k) / (wide / 2)) ** 2), lay = (dx, dy, dz) => ({matrix: at.clone().multiply(new T.Matrix4().makeTranslation(x + dx, bend(w / 2) - high / 2 + dy, dz)).multiply(new T.Matrix4().makeScale(k, high, 1))})
