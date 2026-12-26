@@ -80,10 +80,10 @@ export function build() {
         wide = row.knots[b + 1] - row.knots[b],
         n = Math.round(5 + wide * 2.1),
         moving = r === 5 && b === 1 ? {into: 'billow'} : {}
-      s.add('cloth', sheet((u, v) => cloth(r, b, u, v), n, r < 3 ? 16 : 24), {...look, side: 'both', smooth: 62, wear: 0.2, ...moving})
+      s.add('cloth', sheet((u, v) => cloth(r, b, u, v), n, r < 3 ? 12 : 17), {...look, side: 'both', smooth: 62, wear: 0.2, ...moving})
       // the rolled hem and its seam
       const hem = Array.from({length: n + 1}, (_, i) => cloth(r, b, i / n, 1))
-      s.add('cloth', tube(hem, 0.017, {n: 5, straight: true}), {...look, smooth: 62, wear: 0.2, ...moving})
+      s.add('cloth', tube(hem, 0.017, {n: 4, straight: true}), {...look, smooth: 62, wear: 0.2, ...moving})
       if (row.seam) {
         const count = Math.round(wide / 0.105)
         for (let i = 1; i < count - 1; i++) {

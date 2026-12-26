@@ -136,7 +136,7 @@ export function keybot(put, q = 1, {ring: turning} = {}) {
   const fine = q < 1.6,
     c = 0.044 * q ** 0.75
   // the kettle: spun brass, a rolled rim, a band with rivets, a drain
-  put('brass', turned([[0, 0.2], [0.1, 0.205], [0.26, 0.26], [0.37, 0.36], [0.405, 0.44]], sides(28, q)), OLD_BRASS, {size: [1, 1, 0.86]})
+  put('brass', turned([[0, 0.2], [0.1, 0.205], [0.26, 0.26], [0.37, 0.36], [0.405, 0.44]], sides(28, q)), BRASS, {size: [1, 1, 0.86]})
   put('brass', turned([[0.405, 0.43], [0.418, 0.44], [0.418, 0.5], [0.4, 0.51], [0.395, 0.55], [0.415, 0.56], [0.432, 0.575], [0.432, 0.595], [0.415, 0.61], [0.385, 0.605], [0.37, 0.57], [0.3, 0.55]], sides(28, q)), BRASS, {size: [1, 1, 0.86]})
   if (fine) for (let i = 0; i < 14; i++) { const a = (i / 14) * TAU + 0.22; put('brass', stud(0.014, 0.012), OLD_BRASS, {at: [0.418 * Math.sin(a), 0.47, 0.418 * 0.86 * Math.cos(a)], turn: [PI / 2, a, 0]}) }
   put('gloss', turned([[0.375, 0.565], [0.2, 0.585], [0, 0.6]], sides(20, q)), '#4a2070', {size: [1, 1, 0.86]})

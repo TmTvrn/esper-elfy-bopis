@@ -14,7 +14,7 @@ const LAMPS = [
   {at: [-1.2, 4.05, -11.05], R: 0.33, top: 7, n: 18, drops: [], dents: 0.014},
   {at: [-1.6, 3.65, -15.2], R: 0.3, top: 5, n: 16, drops: [], dents: 0.01},
 ]
-const WARM = {a: '#d8e02a', b: '#8a6a10', c: '#fff2a0', k: [0.8, 0.2, 0], smooth: 60}, INSIDE = {a: '#b8841a', b: '#5a380a', c: '#d09a30', wear: 0.15, rough: 0.35, smooth: 46}, STAVE = {...CLARET, a: '#96224c', along: 'y'}
+const WARM = {a: '#d8e02a', b: '#8a6a10', c: '#fff2a0', k: [0.8, 0.2, 0], smooth: 60}, INSIDE = {a: '#4a3408', b: '#1e1202', c: '#543c0a', wear: 0.15, rough: 0.6, coat: 0, smooth: 46}, STAVE = {...CLARET, a: '#96224c', along: 'y'}
 
 function lamp(s, {at: [x, y, z], R, top, n, drops, dents}, i) {
   const o = i ? {at: [x, y, z]} : {into: 'swing', at: [0, y - top, 0]}, put0 = (m, g, look) => s.add(m, g, {...o, ...look})

@@ -13,7 +13,7 @@ export function build() {
     const y = V(-0.52, 0.822, -0.23).normalize(), n = V(0, 0.36, 0.93), z = n.addScaledVector(y, -n.dot(y)).normalize(),
       m = new T.Matrix4().makeBasis(y.clone().cross(z), y, z).setPosition(0.5, 1.86, -3.02), put = o => ({matrix: m, ...o})
     // the bezel in three steps, with a milled middle
-    s.add('brass', loop([[0.196, -0.022], [0.236, -0.026], [0.243, -0.018], [0.243, -0.012], [0.254, -0.008], [0.256, 0], [0.254, 0.008], [0.243, 0.012], [0.243, 0.018], [0.236, 0.028], [0.222, 0.032], [0.214, 0.026], [0.204, 0.024], [0.196, 0.016]], 48).rotateX(PI / 2), put({smooth: 32, ...GOLD}))
+    s.add('brass', loop([[0.196, -0.022], [0.236, -0.026], [0.243, -0.018], [0.243, -0.012], [0.254, -0.008], [0.256, 0], [0.254, 0.008], [0.243, 0.012], [0.243, 0.018], [0.236, 0.028], [0.222, 0.032], [0.214, 0.026], [0.204, 0.024], [0.196, 0.016]], 36).rotateX(PI / 2), put({smooth: 32, ...GOLD}))
     for (let i = 0; i < 28; i++) { const a = (i / 28) * TAU; if (Math.abs(a - 1.5 * PI) < 0.2) continue; brass(block(0.008, 0.012, 0.02, 0.002), put({at: [0.2545 * Math.cos(a), 0.2545 * Math.sin(a), 0], turn: [0, 0, a]})) }
     s.add('glass', turned([[0, -0.03], [0.07, -0.027], [0.14, -0.018], [0.2, 0], [0.14, 0.018], [0.07, 0.027], [0, 0.03]], 32).rotateX(PI / 2), put({smooth: 70, a: '#7cc4e4', b: '#3a7a94', c: '#d8f4ff', k: [0.26], wear: 0.1}))
     // neck, collar, fluted wood, end
@@ -48,7 +48,7 @@ export function build() {
       for (let k = 0; k < 4; k++) brass(block(0.022, 0.03, 0.022, 0.006), {at: [x + 0.078 * Math.cos((k + 0.5) * PI / 2), y + 0.02, z + 0.078 * Math.sin((k + 0.5) * PI / 2)], turn: [0, -(k + 0.5) * PI / 2, 0]})
       s.add('goo', turned([[0, 0.045], [0.056, 0.045], [0.058, h * 0.4], [0.056, h * 0.8], [0.057, h - 0.01], [0, h - 0.012]], 22), {at: [x, y, z], smooth: 60, ...GOO[i]})
       // pale curls and flakes that never settle
-      for (let k = 0; k < 3; k++) { const a0 = k * 2.1 + i, y0 = 0.07 + 0.09 * k, up = 0.1 + 0.05 * r(); s.add('crystal', tube(Array.from({length: 6}, (_, q) => { const a = a0 + q * 0.42, w = 0.0545 + 0.002 * Math.sin(q * 2); return [w * Math.sin(a), y0 + (up * q) / 5 + 0.012 * Math.sin(q * 2.2 + i), w * Math.cos(a)] }), h => 0.0015 + 0.0075 * Math.sin(h * PI), {n: 5, steps: 12}), {at: [x, y, z], smooth: 70, ...CURL}) }
+      for (let k = 0; k < 3; k++) { const a0 = k * 2.1 + i, y0 = 0.07 + 0.09 * k, up = 0.1 + 0.05 * r(); s.add('crystal', tube(Array.from({length: 6}, (_, q) => { const a = a0 + q * 0.42, w = 0.0545 + 0.002 * Math.sin(q * 2); return [w * Math.sin(a), y0 + (up * q) / 5 + 0.012 * Math.sin(q * 2.2 + i), w * Math.cos(a)] }), h => 0.0015 + 0.0075 * Math.sin(h * PI), {n: 4, steps: 9}), {at: [x, y, z], smooth: 70, ...CURL}) }
       for (let k = 0; k < 9; k++) { const a = r() * TAU; s.add('crystal', block(0.012 + 0.012 * r(), 0.014 + 0.014 * r(), 0.008, 0.003), {at: [x + 0.055 * Math.sin(a), y + 0.07 + r() * (h - 0.1), z + 0.055 * Math.cos(a)], turn: [r(), a, r() * 3], smooth: 0, ...CURL}) }
       s.add('glass', turned([[0.063, 0.04], [0.064, h * 0.5], [0.063, h + 0.01]], 22), {at: [x, y, z], smooth: 60, a: '#f0fbff', b: '#90c0d0', k: [0.05], wear: 0.1})
       s.add('brass', turned([[0.062, 0], [0.074, 0.004], [0.076, 0.014], [0.07, 0.022], [0.07, 0.034], [0.074, 0.04], [0.072, 0.05], [0.05, 0.058], [0.042, 0.062], [0.042, 0.082], [0.054, 0.086], [0.056, 0.098], [0.054, 0.112], [0.046, 0.118], [0, 0.118]], 20), {at: [x, y + h, z], smooth: 35, ...GOLD})

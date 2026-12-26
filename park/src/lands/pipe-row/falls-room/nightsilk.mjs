@@ -47,6 +47,7 @@ function pool(x0, x1, z0, z1, y) {
   return new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3)).setAttribute('uv', new T.Float32BufferAttribute(uv, 2))
 }
 
+const WET = {a: '#34302f', b: '#141214', c: '#5a3420', rough: 0.36, coat: 0.3, wet: true}
 export function build() {
   const s = new Set3('nightsilk'), FILM = {...SILK, k: [0.8, 1, 0.4, 1]}
   const iron = (g, o) => s.add('steel', g, {...DARK_IRON, smooth: 40, ...o}), copper = (g, o) => s.add('brass', g, {...BRONZE, smooth: 40, ...o})
@@ -61,7 +62,7 @@ export function build() {
   const shape = new T.SplineCurve([[0, -long], [R * 0.6, -long + R * 0.18], [R, -long + R * 0.95], [R * 0.72, -long + R * 1.9], [R * 0.34, -long + R * 2.8], [0.026, -long * 0.18], [0.034, 0.03]].map(p => new T.Vector2(...p))).getPoints(26).map(p => [Math.max(0, p.x), p.y])
   const drop = turned(shape, 30)
   drop.setAttribute('uv', new T.Float32BufferAttribute(Array.from({length: drop.attributes.position.count}, (_, i) => [0.24 + 0.1 * Math.sin(Math.atan2(drop.attributes.position.getX(i), drop.attributes.position.getZ(i)) + 4 * drop.attributes.position.getY(i)), drop.attributes.position.getY(i)]).flat(), 2))
-  s.add('silk', drop, {into: 'drop', ...SILK, k: [1, 0.9, 0.4]})
+  s.add('silk', drop, {into: 'drop', ...SILK, k: [1, 0.9, 0.4, 0.9]})
   // the lamp that looks out of the wave
   {
     const p = seen([450, 388], -4.62), z = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => at(PI / 2 - 0.5 + i * 0.2, 0.36)).reduce((a, b) => (Math.abs(a.x - p.x) < Math.abs(b.x - p.x) ? a : b)).z, m = aim([p.x, p.y, z - 0.03], [-0.26, 0.02, 1], [0, 1, 0])
@@ -95,11 +96,11 @@ export function build() {
   for (const z of [Z0, Z1]) iron(block(1.1, 0.37, 0.09, 0.02), {at: [1.35, 0.2, z]}), copper(block(1.1, 0.075, 0.13, 0.026), {at: [1.35, 0.418, z]})
   // ---- crossing plates: worn tread, copper edges. They carry guests, so the top stays flat
   for (const z of [-2.7, -8.3, -12.0]) {
-    iron(block(1.72, 0.045, 0.84, 0.012), {at: [1.35, 0.445, z]})
+    iron(block(1.72, 0.045, 0.84, 0.012), {at: [1.35, 0.445, z], ...WET})
     for (const e of [-1, 1]) copper(block(1.8, 0.052, 0.05, 0.012), {at: [1.35, 0.444, z + e * 0.425]}), copper(block(0.05, 0.05, 0.86, 0.012), {at: [1.35 + e * 0.875, 0.444, z]})
     const tread = []
     for (let i = 0; i < 13; i++) for (let j = 0; j < 6; j++) tread.push(put(hull([[-0.045, 0, 0], [0.045, 0, 0], [0, 0, 0.012], [0, 0, -0.012], [-0.025, 0.004, 0], [0.025, 0.004, 0]]), [1.35 + (i - 6) * 0.128, 0.467, z + (j - 2.5) * 0.128], [0, (i + j) % 2 ? 0.8 : -0.8, 0]))
-    iron(join(tread), {})
+    iron(join(tread), {...WET, a: '#6e6964'})
   }
   const group = s.finish(), bead = group.getObjectByName('drop')
   return {group, tick: t => { const k = 0.5 - 0.5 * Math.cos(t * 0.7); bead.scale.set(1 + 0.035 * k, 1 + 0.07 * k, 1 + 0.035 * k) }}
