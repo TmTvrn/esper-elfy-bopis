@@ -42,11 +42,13 @@ export const RECIPES = {
   },
   // Cast brass: bright where hands touch it, brown in the hollows, a breath of green where water stood.
   // uK.x (0 to 1): old gold that was cast rough, with pits, cracks and warm light of its own.
+  // uK.y (0 to 1): clouds of brown tarnish between polished places, for large smooth pieces. uK.z (0 to 1): spun and polished instead of cast.
   brass: {
     a: '#eda052', b: '#5a3016', c: '#4f9a86', k: [0, 0, 0, 0], rough: 0.24, wear: 0.5, coat: 0, metal: 1,
-    high: 'return (fbm(q*38.)-.5)*.0012+(n3(q*9.)-.5)*.0012-(uK.x>0.?uK.x*(.004*smoothstep(.8,.87,n3(q*31.+7.))+.004*smoothstep(.88,.97,1.-abs(2.*fbm(q*5.)-1.))*smoothstep(.45,.6,n3(q*6.))-.010*n3(q*5.)):0.);',
-    paint: `float old=smoothstep(.22,.8,(1.-open)*.7+nook*.7+fbm(p*7.)*.62-.1);
+    high: 'return ((fbm(q*38.)-.5)*.0012+(n3(q*9.)-.5)*.0012)*(1.-uK.z)-(uK.x>0.?uK.x*(.004*smoothstep(.8,.87,n3(q*31.+7.))+.004*smoothstep(.88,.97,1.-abs(2.*fbm(q*5.)-1.))*smoothstep(.45,.6,n3(q*6.))-.010*n3(q*5.)):0.);',
+    paint: `float old=smoothstep(.22,.8,(1.-open)*.7+nook*.7+fbm(p*7.)*.62-.1-.22*uK.z);
       col=mix(uA*(.86+.28*mid),uB,old*.85);col=mix(col,uA*1.25+.03,rim*.8);
+      col*=mix(vec3(1.),mix(vec3(.34,.24,.16),vec3(1.15,1.12,1.),smoothstep(.3,.62,fbm(p*vec3(2.9,1.1,2.9)+7.)*.75+.25*mid)),uK.y*(1.-.6*rim));
       float green=smoothstep(.62,.9,old*.7+fbm(p*13.+3.)*.62)*(1.-rim)*wear;col=mix(col,uC,green*.7);
       metal=1.-.75*green;rough=uRough+.34*old-.12*rim+.16*(fine-.5)+.3*green;
       if(uK.x>0.){float pit=smoothstep(.8,.87,n3(q*31.+7.))*.8,crack=smoothstep(.88,.97,1.-abs(2.*fbm(q*5.)-1.))*smoothstep(.45,.6,n3(q*6.));col=mix(uB,uA,clamp(.5+.8*(fbm(p*6.)-.3)+.3*n.y,0.,1.));col=mix(col,uB*.45,uK.x*max(pit,crack*.6));col*=mix(1.,.62+.5*n.y+.3*sin(n.x*9.+n.y*5.+n.z*4.)+.55,uK.x);col=mix(col,uA*1.7+.1,rim*.8);metal=mix(1.,.4,uK.x);rough=uRough+.22*mid+.25*pit;}`,
@@ -81,6 +83,22 @@ export const RECIPES = {
     high: 'float g=fbm(q*22.);return (g-.5)*.0042-.0022*smoothstep(.76,.92,n3(q*46.))+(n3(q*6.)-.5)*.004;',
     paint: `float g=fbm(q*22.);col=mix(uA,uC,smoothstep(.35,.7,big))*(.80+.36*g);col=mix(col,uB,smoothstep(.45,1.,nook*.6+(1.-open)*.7+.25*mid)*.75);
       col=mix(col,uC*1.06,rim*.5);col*=1.-.22*smoothstep(.76,.92,n3(q*46.));rough=uRough+.2*(g-.5);`,
+  },
+  // Fossil bone: porous, stained brown in its hollows, rubbed pale on its bulges, with cracks and veins of mineral that grew in them.
+  // uA bone, uB the brown of hollows, uC the mineral. uK.x how cracked, uK.y how many veins, uK.z long grain (ribs, tusks), uK.w 1 for shapes from sculpt.mjs.
+  bone: {
+    a: '#c99f6c', b: '#4a2816', c: '#4fd6cf', k: [0.6, 0, 0, 0], rough: 0.56, wear: 0.4, coat: 0,
+    high: `float c=abs(fbm(q*2.7+9.)-.5);return (fbm(q*17.)-.5)*.007-.0035*smoothstep(.70,.80,n3(q*41.))-.004*smoothstep(.66,.8,n3(q*15.+3.))-.006*uK.x*(1.-smoothstep(.001,.009,c))*smoothstep(.5,.7,n3(q*2.3+5.));`,
+    paint: `float cav=vUvS.x*uK.w,bul=vUvS.y*uK.w,g=fbm(q*15.),c=abs(fbm(q*2.7+9.)-.5),in_=smoothstep(.5,.7,n3(q*2.3+5.));
+      float run=fbm(vec3(q.x*2.2,q.y*24.,q.z*24.));col=mix(uA*.74,uA*1.12,smoothstep(.28,.72,mix(g,run,.6*uK.z)*.6+big*.4));
+      col=mix(col,col*vec3(.84,.64,.48),smoothstep(.5,.75,fbm(p*3.4+2.))*.45);
+      col=mix(col,uB,clamp(smoothstep(.22,1.05,cav+(1.-open)*.2+.4*(mid-.5))*.85,0.,.85));
+      col=mix(col,mix(uA,vec3(1.,.90,.72),.42),clamp(rim*.35+smoothstep(.35,.95,bul+.35*(mid-.5))*.5,0.,.6));
+      col*=1.-(1.-.75*uK.z)*(.5*smoothstep(.70,.80,n3(q*41.))*(.4+.6*uNear)+.26*smoothstep(.66,.8,n3(q*15.+3.)));
+      col*=mix(vec3(.50,.40,.36)+.24*uK.z,vec3(1.06),smoothstep(-1.05,.45,n.y)); // dust has made its upper side pale, damp its lower side brown
+      col=mix(col,uB*.55,uK.x*in_*(1.-smoothstep(.001,.007,c))*(.4+.6*mid)*1.1);
+      float v=uK.y*(1.-smoothstep(.004,.008+.03*mid*mid,abs(fbm(q*2.4+21.)-.5)))*smoothstep(.5,.62,n3(q*2.6+11.));col=mix(col,uC*(.6+.8*g),v);glow=uC*v*.22;
+      rough=uRough+.24*(g-.5)-.35*v-.12*bul;`,
   },
   // Glazed ceramic: the glaze pools dark in the hollows and breaks pale over the edges; a fine crackle shows up close.
   ceramic: {
@@ -202,10 +220,18 @@ export const RECIPES = {
       glow=uC*.10*open;rough=uRough+.2*(mid-.5);`,
   },
   // Printed card and paper: boxes, tins with a paper label.
+  // uK.x above 0: wrapping paper, so many little stars and dots to the meter, in slanting bands, where the shape has uv. uB is then the shade, uC the print.
   paper: {
     a: '#d9b56f', b: '#8a6a3a', c: '#f6ead0', k: [0, 0, 0, 0], rough: 0.8, wear: 0.4, coat: 0,
     high: 'return (fbm(q*120.)-.5)*.0003*uNear+(n3(q*6.)-.5)*.0015;',
-    paint: 'col=uA*(.9+.2*mid)*(.95+.1*fine);col=mix(col,uC,rim*.6*smoothstep(.3,.7,mid));col=mix(col,uB,smoothstep(.55,1.,nook*.6+(1.-open)*.6)*.5);',
+    paint: `vec3 tip=uC;if(uK.x>0.&&dot(vUvS,vUvS)>0.){vec3 ink=uC;
+      #ifdef USE_COLOR
+      ink/=max(vColor.rgb,.05);
+      #endif
+      vec2 u=mat2(.82,.57,-.57,.82)*vUvS*uK.x,i=floor(u),f=abs(fract(u)-.5);float px=length(fwidth(u)),row=mod(i.y,4.),near=1.-smoothstep(.35,.9,px);
+      float star=smoothstep(.02+px,-px,min(f.x+2.6*f.y,f.y+2.6*f.x)-.42)*step(row,.5),dot_=smoothstep(.02+px,-px,length(f)-.13)*step(1.5,row)*step(row,2.5),edge=abs(fract(u.y*.25+.125)-.25),line=smoothstep(.012+px*.25,.004,abs(edge-.17));
+      col=uA*(.9+.2*mid)*mix(1.,.72,smoothstep(.17,.18,edge));col=mix(col,ink*(.8+.3*mid),max(star,max(dot_,line*.8))*mix(.25,1.,near));tip=uA*1.3;}
+      else col=uA*(.9+.2*mid)*(.95+.1*fine);col=mix(col,tip,rim*.6*smoothstep(.3,.7,mid));col=mix(col,uB,smoothstep(.55,1.,nook*.6+(1.-open)*.6)*.5);`,
   },
   // Clear glass: portholes, bulbs, floats, bubbles. uA the tint, uK.x how much of it you see. Needs {transparent: true}, which mat() sets.
   glass: {

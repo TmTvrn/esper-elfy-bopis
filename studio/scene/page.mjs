@@ -122,7 +122,7 @@ const all = Object.keys(PIECES).filter(p => PIECES[p].ready),
 if (unknown) throw Error(`no piece ${piece}. There are: ${Object.keys(REGIONS).join(', ')}`)
 const old = q.has('bare') ? new T.Group() : await oldRoom(q.has('gone') ? Object.keys(REGIONS) : all)
 world.add(old)
-const ours = build()
+const ours = build(undefined, !!piece && piece !== 'all') // the second: keep the pieces apart, for rooms that join equal materials
 world.add(ours)
 wireLight(world)
 const lens = makeLens(renderer),
@@ -346,6 +346,26 @@ window.deep = (u, v, z) => {
     d = new T.Vector3(2 * u - 1, 1 - 2 * v, 0.5).unproject(cam).sub(cam.position)
   return cam.position.clone().sub(o).addScaledVector(d, (z - cam.position.z + o.z) / d.z).toArray().map(x => +x.toFixed(2))
 }
+/** The room from places of your own, two pictures in a row. q cam: 'x,y,z>x,y,z>fov' in the room, more of them behind |. */
+function views(list) {
+  const [w, h] = [900, 506],
+    [out, o] = page(2 * w, h * Math.ceil(list.length / 2)),
+    eye = new T.PerspectiveCamera(60, w / h, 0.05, 200)
+  renderer.setSize(w, h)
+  list.forEach((c, i) => {
+    const [from, to, fov] = c.split('>')
+    eye.fov = +fov || 60
+    eye.updateProjectionMatrix()
+    eye.position.set(...from.split(',').map(Number)).add(ours.position)
+    eye.lookAt(new T.Vector3(...to.split(',').map(Number)).add(ours.position))
+    eye.updateMatrixWorld()
+    lens.draw(() => renderer.render(world, eye), eye)
+    o.drawImage(canvas, (i % 2) * w, h * (i >> 1))
+  })
+  renderer.setSize(...size)
+  return out.toDataURL('image/webp', 0.9)
+}
+if (save && q.has('cam')) window.views = views(q.get('cam').split('|'))
 /** One more picture for peek.mjs: a part of the finished picture's own view, enlarged ([left, top, right, bottom], 0..1), or a camera of its own. */
 window.shot = (crop, from, to, fov = 60) => {
   home()

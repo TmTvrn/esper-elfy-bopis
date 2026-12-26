@@ -46,18 +46,35 @@ export function gear(R, {teeth = 24, thick = 0.05, arms = 5, tooth = 0.13} = {})
   return slab(edge, thick, Math.min(0.008, thick * 0.25), {holes}).translate(0, 0, -thick / 2).rotateX(PI / 2)
 }
 
-/** One letter fin: a thick folded blade of brass that grows along +x, sweeps up and ends in a point, like the flap of an envelope. The ridge lies on both sides. */
-export function fin(long, high, {thick = 0.05, lift = 0.32, n = 6} = {}) {
+/** Small round bulbs that glow without a halo, for rows of them. even: a band of light that is as bright from the side. */
+export function bulbs(list, even = false) {
+  const m = new T.Mesh(join(list), new T.ShaderMaterial({
+    name: 'post bulbs',
+    vertexShader: 'varying vec3 vN,vE;void main(){vN=normalize(normalMatrix*normal);vec4 v=modelViewMatrix*vec4(position,1.);vE=normalize(-v.xyz);gl_Position=projectionMatrix*v;}',
+    fragmentShader: `varying vec3 vN,vE;void main(){float k=max(0.,dot(normalize(vN),vE));gl_FragColor=vec4(${even ? 'vec3(2.,1.35,.52)' : 'mix(vec3(1.4,.55,.05),vec3(2.3,1.75,.72),smoothstep(.3,.8,k))'},1.);}`,
+  }))
+  m.geometry.computeVertexNormals()
+  m.name = 'post bulbs'
+  return m
+}
+/** Lets everything in a set take the same smooth value, which saves meshes. */
+export function smoothly(s) {
+  const add = s.add.bind(s)
+  s.add = (material, shape, o) => add(material, shape, {smooth: 40, ...o})
+  return s
+}
+/** One letter fin: a thick folded blade of brass that grows along +x, sweeps up and ends in a blunt tip, like the flap of an envelope. The ridge lies on both sides. */
+export function fin(long, high, {thick = 0.05, lift = 0.18, n = 6} = {}) {
   const rows = Array.from({length: n + 1}, (_, i) => {
       const t = i / n,
-        up = lift * long * t ** 1.9,
-        body = high * (1 - 0.1 * t) * (1 - Math.max(0, (t - 0.5) / 0.5) ** 1.9),
+        up = lift * long * t ** 1.3,
+        body = high * (1 - 0.08 * t) * (1 - 0.72 * Math.max(0, (t - 0.6) / 0.4) ** 1.5),
         top = up + high * 0.5 + 0.03 * long * Math.sin(PI * t),
         low = top - Math.max(body, 0.004),
-        d = (thick / 2) * (1 - 0.72 * t),
+        d = (thick / 2) * (1 - 0.6 * t * t),
         x = t * long
       // seen from the end: a broad upper bevel, the ridge, a hollow lower face
-      return [[x, top, -d * 0.34], [x, top, d * 0.34], [x, top - (top - low) * 0.22, d * 0.86], [x, top - (top - low) * 0.42, d], [x, low, d * 0.22], [x, low, -d * 0.22], [x, top - (top - low) * 0.42, -d], [x, top - (top - low) * 0.22, -d * 0.86]]
+      return [[x, top, -d * 0.34], [x, top, d * 0.34], [x, top - (top - low) * 0.22, d * 0.86], [x, top - (top - low) * 0.58, d], [x, low, d * 0.45], [x, low, -d * 0.45], [x, top - (top - low) * 0.58, -d], [x, top - (top - low) * 0.22, -d * 0.86]]
     }),
     pos = [],
     m = 8
@@ -135,7 +152,7 @@ export function glassAlight({a, b, hot, core = [0, 0, 0], k = [1, 0.2, 1]}) {
         float marble=fbm(vL*8.+vT*20.+.8*vec3(n3(vL*5.))),vein=smoothstep(.42,.5,marble)*smoothstep(.6,.5,marble),face=abs(dot(e,n));
         vec3 c=mix(uB,uA,clamp(.12+.66*vT+mix(.25,.8,uK.w)*(marble-.4)+.3*(face-.5),0.,1.));
         c=mix(c,mix(uA,uHot,.5),vein*.35*uK.w);
-        c*=(.55+.55*face)*(1.-.35*vF);c+=mix(uA,uHot,clamp(core*1.25,0.,1.))*core*1.35*(1.-.8*vF);c+=uHot*uA*vF*exp(-vF*5.)*1.6;
+        c*=(.55+.55*face)*(1.-.35*vF);c+=mix(uA,uHot,clamp(core*1.25,0.,1.))*core*1.6*(1.-.8*vF);c+=uHot*uA*vF*exp(-vF*5.)*1.6;
         vec3 r=reflect(e,n);float pane=smoothstep(.5,.56,r.y)*smoothstep(.92,.86,r.y)*smoothstep(.62,.7,sin(atan(r.x,r.z)*3.+.6)),rim=pow(1.-face,3.);
         c+=(vec3(1.,.9,.8)*pane*.5+vec3(.9,.7,1.)*rim*.28)*uK.z;
         gl_FragColor=vec4(c*uK.x,1.);}`,
@@ -161,4 +178,46 @@ export function screens(g) {
   }))
   m.name = 'post screen'
   return m
+}
+
+/** A raised line with a ridge, for drawings of gold on a flat field. path: [[x, y], …] in the plane, it stands on z 0 and faces +z. */
+export function ridge(path, wide, high, closed = false) {
+  const n = path.length,
+    pos = [],
+    row = path.map((b, i) => {
+      const a = path[i ? i - 1 : closed ? n - 1 : 0],
+        c = path[i < n - 1 ? i + 1 : closed ? 0 : n - 1],
+        dir = ([p, q], [r, s]) => {
+          const l = Math.hypot(r - p, s - q) || 1
+          return [(r - p) / l, (s - q) / l]
+        },
+        u = a === b ? dir(b, c) : dir(a, b),
+        v = c === b ? u : dir(b, c),
+        l = Math.hypot(u[0] + v[0], u[1] + v[1]) || 1,
+        m = [(u[0] + v[0]) / l, (u[1] + v[1]) / l],
+        k = wide / 2 / Math.max(0.35, m[0] * u[0] + m[1] * u[1])
+      return [[b[0] - m[1] * k, b[1] + m[0] * k, 0], [b[0], b[1], high], [b[0] + m[1] * k, b[1] - m[0] * k, 0]]
+    })
+  for (let i = 0; i < n - (closed ? 0 : 1); i++) {
+    const [p, q] = [row[i], row[(i + 1) % n]]
+    for (const j of [0, 1]) pos.push(...p[j], ...p[j + 1], ...q[j + 1], ...p[j], ...q[j + 1], ...q[j])
+  }
+  return geo(pos)
+}
+/** A bar that lies on a wall: w wide, h high, d deep, front edges cut. Its back at z 0 stays open. */
+export function bar(w, h, d, cut = 0.006) {
+  const pos = [],
+    [x, y] = [w / 2, h / 2],
+    at = (u, v, z) => [u, v, z],
+    A = [at(-x, -y, 0), at(x, -y, 0), at(x, y, 0), at(-x, y, 0)],
+    B = [at(-x, -y, d - cut), at(x, -y, d - cut), at(x, y, d - cut), at(-x, y, d - cut)],
+    C = [at(cut - x, cut - y, d), at(x - cut, cut - y, d), at(x - cut, y - cut, d), at(cut - x, y - cut, d)],
+    quad = (a, b, c, e) => pos.push(...a, ...b, ...c, ...a, ...c, ...e)
+  for (let i = 0; i < 4; i++) {
+    const j = (i + 1) % 4
+    quad(A[i], A[j], B[j], B[i])
+    quad(B[i], B[j], C[j], C[i])
+  }
+  quad(...C)
+  return geo(pos)
 }
