@@ -7,6 +7,7 @@ export const LIGHT = {
     {from: [-2.5, 5.25, -4.9], to: [-2.9, 0.6, -7.2], wide: [0.2, 0.9], color: '#ffb866', power: 0.36, near: 6},
     {from: [1.6, 5.3, -8.6], to: [0.4, 0.6, -6.2], wide: [0.2, 0.9], color: '#ffc27a', power: 0.32, near: 6},
   ],
+  glint: {color: '#ffe0a8', power: 1.1}, // a window for brass and steel to mirror
   fill: {above: '#b87e84', below: '#c87a5c', power: 3.3},
   front: {from: [-0.35, 0.45, 1], color: '#ffd6b0', power: 2.9},
   lamps: [
