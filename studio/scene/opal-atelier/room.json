@@ -1,0 +1,9 @@
+{
+  "title": "Opal Atelier",
+  "view": "artAtelierCounter",
+  "module": "/src/lands/cloud-garden/atelier-room/index.mjs",
+  "origin": [37.6, 12.08, 31.2],
+  "box": [-3.0, -0.4, -4.5, 5.5, 4.8, 4.5],
+  "packs": false,
+  "camera": {"at": [0, 1.62, 0], "look": [2.0, 1.42, -0.2], "fov": 74}
+}
