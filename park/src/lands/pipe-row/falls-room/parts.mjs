@@ -158,20 +158,20 @@ export function dial(s, r, at, turn, {name, angle = 0.8, deep = 0.16, seed = 1} 
 }
 
 /** Steam that rises from a loose joint at `at`: one soft sheet that always turns toward the guest. It lights nothing. */
-export function steam(at, wide = 0.9, high = 1.4, power = 0.2) {
+export function steam(at, wide = 0.9, high = 1.4, power = 0.2, tint = '#9ea899') {
   const m = new T.Mesh(
     new T.PlaneGeometry(1, 1).translate(0, 0.5, 0),
     new T.ShaderMaterial({
       name: 'steam', transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending,
-      uniforms: {uTime: {value: 0}, uSize: {value: new T.Vector3(wide, high, power)}},
+      uniforms: {uTime: {value: 0}, uSize: {value: new T.Vector3(wide, high, power)}, uTint: {value: new T.Color(tint)}},
       vertexShader: `uniform vec3 uSize;varying vec2 vU;
         void main(){vU=uv;vec4 c=modelMatrix*vec4(0.,0.,0.,1.);vec3 e=cameraPosition-c.xyz;vec3 side=normalize(vec3(e.z,0.,-e.x));c.xyz+=side*position.x*uSize.x+vec3(0.,position.y*uSize.y,0.);gl_Position=projectionMatrix*viewMatrix*c;}`,
-      fragmentShader: `uniform float uTime;uniform vec3 uSize;varying vec2 vU;
+      fragmentShader: `uniform float uTime;uniform vec3 uSize,uTint;varying vec2 vU;
         float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}
         float n(vec2 p){vec2 i=floor(p),f=fract(p);f*=f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
         float fb(vec2 p){return .5*n(p)+.27*n(p*2.1+3.)+.15*n(p*4.3+7.)+.08*n(p*8.7);}
         void main(){float y=vU.y,x=(vU.x-.5)*2.;vec2 q=vec2(x*1.6,y*3.-uTime*.35);x+=(fb(q*.8+9.)-.5)*1.1*y;float body=1.-smoothstep(.0,.14+.62*sqrt(y),abs(x));
-          float a=body*smoothstep(.28,.72,fb(q*1.7+fb(q*2.)*1.2))*smoothstep(0.,.08,y)*pow(1.-y,1.3);gl_FragColor=vec4(vec3(.62,.66,.6)*a*uSize.z,1.);}`,
+          float a=body*smoothstep(.28,.72,fb(q*1.7+fb(q*2.)*1.2))*smoothstep(0.,.08,y)*pow(1.-y,1.3);gl_FragColor=vec4(uTint*1.65*a*uSize.z,1.);}`,
     }),
   )
   m.name = 'steam'
