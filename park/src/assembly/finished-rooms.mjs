@@ -8,9 +8,12 @@ import * as lagoon from '../lands/tide-court/lagoon/index.mjs'
 import * as theatre from '../lands/grin/theatre-room/index.mjs'
 import * as band from '../lands/midway/band-room/index.mjs'
 import * as choir from '../lands/cloud-garden/choir-room/index.mjs'
+import * as den from '../lands/cloud-garden/den-room/index.mjs'
 import * as vault from '../lands/collectors-quarter/vault-room/index.mjs'
+import * as checkouts from '../lands/star-post/checkouts/index.mjs'
+import * as falls from '../lands/pipe-row/falls-room/index.mjs'
 
-const ROOMS = [lagoon, theatre, band, choir, vault]
+const ROOMS = [lagoon, theatre, band, choir, den, vault, checkouts, falls]
 const inside = new T.Vector3()
 
 /** Builds the rooms and lets their materials get ready, then swaps them in. Call light() when the park's own light stands, before the pictures are dropped from memory. */

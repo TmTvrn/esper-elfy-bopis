@@ -8,8 +8,8 @@ export const ready = true
 export const CABLE = [[8.6, 3.95, 3.7], [8, 3.62, 3.9], [7.1, 3.34, 4.12], [5.76, 3.24, 4.28], [2.95, 3.16, 4.3], [0.14, 3.24, 4.3], [-2, 3.2, 4.2], [-4.2, 3.3, 3.6], [-5.5, 3.45, 2.3]]
 /** Leaf lamps: x, z, which of LEAVES. The heights are 3.62 (cap) down to 2.62 (foot of the trunk: lower ones hide the words STAR POST). */
 export const TREES = [[6.7, 1.13, 0], [6.7, 2.3, 1], [6.7, 3.5, 2], [6.7, 5.9, 0], [6.7, 7.2, 1], [6.7, 8.4, 0], ...[-4.9, -3.5, -2.2, -0.9, 0.4, 1.7, 3, 4.3, 5.6].map((x, i) => [x, -0.38, i % 3])]
-/** The light of each lantern and its height. The first three are lamps of light.mjs. */
-export const LANTERNS = [[5.7, 2.62, 0.6, 0.32], [5.6, 3.12, 3.3, 0.36], [5.25, 3.62, 1, 0.56], [5.9, 3.3, 0.42, 0.34], [6.3, 2.5, 3.95, 0.3], [4.95, 3.3, 3.75, 0.34]]
+/** The light of each lantern and its height. The first three are lamps of light.mjs, the last two hang where the park had its bells. */
+export const LANTERNS = [[5.7, 2.62, 0.6, 0.32], [5.6, 3.12, 3.3, 0.36], [5.25, 3.62, 1, 0.56], [5.9, 3.3, 0.42, 0.34], [6.3, 2.5, 3.95, 0.3], [4.95, 3.3, 3.75, 0.34], [13.8, 3.4, -0.42, 0.62], [19, 3.4, -0.42, 0.62]]
 const ROOF = 4.52,
   POLE = {...DARK_GOLD, a: '#6a4a26', b: '#24170c'} // rods, dark so that they step back
 // The ways of the park's flying parcels (post-office.mjs, TUBES), here in the room's frame: radius, then points.

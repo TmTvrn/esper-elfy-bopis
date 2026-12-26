@@ -163,7 +163,7 @@ function shelf(s, z0, z1, y) {
   for (const z of [z0 - 0.08, z1 + 0.08]) s.add('brass', slab([[0, 0], [0.16, 0], [0.15, -0.02], [0.05, -0.035], [0.02, -0.12], [0, -0.13]], 0.02, 0.005), {at: [-3.975, y - 0.035, z + 0.01], ...OLD_BRASS})
 }
 /** A ribbon fern in a pot on the wall: nine folded straps with a bead at each tip. */
-function fern(s, [x, y, z]) {
+export function fern(s, [x, y, z]) {
   const look = FERN
   s.add('enamel', turned([[0.05, -0.02], [0.08, 0], [0.12, 0.12], [0.14, 0.24], [0.145, 0.3]], 12), {at: [x, y, z], ...NIGHT})
   s.add('brass', turned([[0.14, 0.27], [0.155, 0.28], [0.165, 0.3], [0.16, 0.325], [0.145, 0.33], [0.13, 0.32], [0.128, 0.28]], 12), {at: [x, y, z], ...BRASS})
@@ -251,11 +251,11 @@ export function build() {
   s.add('brass', tube([[-3.86, 3.55, mid], [-3.72, 3.56, mid], [-3.62, 3.5, mid]], 0.014, {n: 6}), BRASS)
   lantern(s, [-3.62, 2.7, mid], {size: 0.78, chain: 0.56})
   // banner
-  const flag = s.part('banner', [-3.66, 4.5, -6.4]),
-    o = banner(s, {at: [0, 0, 0], turn: [0, 1.05, 0], wide: 1.0, high: 1.42, into: 'banner', look: PLUM, thread: THREAD})
-  eye(s, o, -0.52, 0.95)
+  const flag = s.part('banner', [-3.6, 4.5, -6.36]),
+    o = banner(s, {at: [0, 0, 0], turn: [0, 0.78, 0], wide: 1.04, high: 1.46, into: 'banner', look: PLUM, thread: THREAD})
+  eye(s, o, -0.54, 1.3)
   for (const [u, v, r] of [[-0.28, -0.24, 0.075], [0.27, -0.3, 0.07], [-0.27, -0.72, 0.06], [0.22, -0.82, 0.065]]) s.add('brass', spark(r, 0.012), {...o, at: [u, v, 0.03], ...BRASS})
-  s.add('brass', tube([[-3.86, 4.36, -6.4], [-3.78, 4.36, -6.4], [-3.7, 4.42, -6.4], [-3.66, 4.5, -6.4]], 0.014, {n: 6}), BRASS)
+  s.add('brass', tube([[-3.86, 4.36, -6.4], [-3.78, 4.36, -6.4], [-3.68, 4.42, -6.38], [-3.6, 4.5, -6.36]], 0.014, {n: 6}), BRASS)
   for (const [y0, y1] of [[1.34, 2.72], [0.3, 1.08]]) onWall(s, 'brass', slab([[-0.4, y0], [0.4, y0], [0.4, y1], [-0.4, y1]], 0.012, 0.004, {holes: [[[-0.385, y0 + 0.015], [-0.385, y1 - 0.015], [0.385, y1 - 0.015], [0.385, y0 + 0.015]]]}), -3.932, 0, -6.88, OLD_BRASS)
   // velvet ropes in the two bays that hold glass, on hooks of the columns
   const X = -3.758,

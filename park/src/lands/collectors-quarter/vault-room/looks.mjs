@@ -1,5 +1,5 @@
 // The colors every piece of the vault shares, so that all brass is one brass. Use: s.add('brass', shape, {at: […], ...BRASS}).
-export const BRASS = {a: '#f3b552', b: '#3a200e', c: '#6a6a4a', wear: 0.3, k: [0, 0.45, 0.9], rough: 0.12} // brass: rims, frames, letters' edges
+export const BRASS = {a: '#f4ae3a', b: '#3a200e', c: '#6a6a4a', wear: 0.3, k: [0, 0.45, 0.9], rough: 0.12} // brass: rims, frames, letters' edges
 export const OLD_BRASS = {a: '#74491f', b: '#170b05', c: '#5e4a2a', wear: 0.4, k: [0, 0.6, 0.75], rough: 0.18} // brass: beams, pipes, backs, kick plates
 export const BRONZE = {a: '#54341a', b: '#120805', c: '#4a3a26', wear: 0.4, k: [0, 0.85, 0.5], rough: 0.22} // brass: the long rails and the foot of the cabinet, darkest of the three
 export const STEEL = {a: '#a9a4b0', b: '#3c3844', c: '#6a4a30', wear: 0.35} // steel: collars, axles, casters

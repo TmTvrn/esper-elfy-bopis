@@ -25,7 +25,7 @@ export function build() {
     const over = v < 0.045 ? -0.34 * (1 - v / 0.045) : 0 // it comes over the back of the gutter
     return [-4.66 + x * soft(0, 0.12, v) + over + 0.16 * soft(0.86, 1, v) - k * (0.12 + 1.02 * soft(0.0, 0.16, v)), y - 0.07 * (v < 0.045 ? (1 - v / 0.045) ** 2 : 0), z]
   }
-  const N = 210, rows = [0, 0.02, 0.045, 0.075, 0.115, 0.17, 0.25, 0.34, 0.44, 0.54, 0.64, 0.74, 0.83, 0.9, 0.96, 1], pos = []
+  const N = 170, rows = [0, 0.02, 0.045, 0.075, 0.115, 0.17, 0.25, 0.34, 0.44, 0.54, 0.64, 0.74, 0.83, 0.9, 0.96, 1], pos = []
   for (let i = 0; i < N; i++) for (let j = 0; j < rows.length - 1; j++) {
     const z = k => NEAR + ((FAR - NEAR) * k) / N, [a, b, c, e] = [skin(z(i), rows[j]), skin(z(i), rows[j + 1]), skin(z(i + 1), rows[j + 1]), skin(z(i + 1), rows[j])]
     pos.push(...a, ...c, ...b, ...a, ...e, ...c)
@@ -47,7 +47,7 @@ export function build() {
       m.push([[[p[0] - 0.1, p[1] + 0.12, z], 0.1], [[p[0], p[1] - 0.05, z], 0.085], [[p[0] + 0.02, p[1] - 0.24, z], r]], string([p[0] + 0.02, p[1] - 0.2, z], long, r * 1.15, {neck: r * 0.6}))
       if (i) m.push([[lip(z + 0.3, 0.0), 0.09], [[p[0] - 0.01, p[1] - 0.07, z + 0.15], 0.075], [lip(z, 0.0), 0.09]])
     }
-    s.add('ooze', melt(m, {cell: 0.058, blend: 0.08}), GOO)
+    s.add('ooze', melt(m, {cell: 0.068, blend: 0.085}), GOO)
   }
   // foam rings and bubbles where it lands behind the rail, a bubble or two that ride down
   const foam = [], ride = []
