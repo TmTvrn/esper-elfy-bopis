@@ -4,7 +4,7 @@ import {DARK_IRON, AMBER, SLOT, GOO, GOO_TANK, COPPER, GOLD} from './looks.mjs'
 import {T, PI, dice, block, slab, roundRect, bolt, rivet, puddle, put, ball, join, turned} from './parts.mjs'
 export const ready = true
 const FLAT = [-PI / 2, 0, 0], // lays a shape of the xy plane on the floor, its +y away from the guest
-  BAR = {...DARK_IRON, a: '#7c6656', b: '#20160f', c: '#6a3a20', wear: 0.6, rough: 0.3, coat: 0.55, wet: true} // rubbed bright by a thousand carts
+  BAR = {...DARK_IRON, a: '#927a68', b: '#2a1d14', c: '#6a3a20', wear: 0.6, rough: 0.3, coat: 0.55, wet: true} // rubbed bright by a thousand carts
 /** A flat bar that lies along x, its lower side left out because nobody ever sees it. */
 function flat(w, h, d, b) {
   const [x, y, z] = [w / 2, h / 2, d / 2], rim = [[-y, z], [y - b, z], [y, z - b], [y, b - z], [y - b, -z], [-y, -z]], pos = []
@@ -28,7 +28,7 @@ export function build() {
   // ---- grating in eight frames of 2 m: flat bars along, twisted bars across, worn at the crossings
   for (let i = 0; i < 115; i++) {
     const z = -0.45 - i * 0.14
-    s.add('steel', flat(3.46, 0.018, i % 2 ? 0.03 : 0.036, 0.006), {at: [-1.6, 0.031, z], ...BAR, ...(i % 3 ? {} : {a: '#977c66'})})
+    s.add('steel', flat(3.46, 0.018, i % 2 ? 0.03 : 0.036, 0.006), {at: [-1.6, 0.031, z], ...BAR, ...(i % 3 ? {} : {a: '#ae9078'})})
   }
   for (let i = 0; i < 25; i++) s.add('steel', flatZ(0.036, 0.026, 16, 0.008), {at: [-3.3 + i * 0.1417, 0.034, -8.4], ...BAR})
   for (let i = 0; i <= 8; i++) {
