@@ -61,13 +61,16 @@ export const RECIPES = {
       float rust=smoothstep(.66,.9,nook*.55+fbm(p*9.)*.6+(1.-open)*.25)*wear;col=mix(col,uC*(.6+.7*fine),rust);metal=1.-.85*rust;rough=uRough+.2*(hair-.5)+.45*rust;`,
   },
   // Thick glossy enamel on metal, chipped at the edges down to dark primer and steel. uA enamel, uB primer.
+  // uK.x (0 to 1): old lacquer, cloudy where hands polished it, with hairline scratches and small flecks of gold leaf that are left over.
   enamel: {
     a: '#c8202e', b: '#3a2320', c: '#8f1220', k: [0, 0, 0, 0], rough: 0.24, wear: 0.4, coat: 1,
     high: 'return (n3(q*5.)-.5)*.0022+(n3(q*60.)-.5)*.00012;',
     paint: `col=mix(uA,uC,smoothstep(.35,.95,(1.-open)*.7+big*.5))*(.92+.16*mid);
       float chip=smoothstep(.0,.05,rim*.55+wear*.42+fbm(p*17.)*.72-1.03),deep=smoothstep(.10,.16,rim*.55+wear*.42+fbm(p*17.)*.72-1.03);
       col=mix(col,uB,chip);col=mix(col,vec3(.55,.52,.5),deep);metal=deep;rough=mix(uRough+.1*(mid-.5),.5,chip);coat=1.-chip;
-      float scuff=smoothstep(.66,.8,n3(q*vec3(5.,70.,70.))*n3(p*3.)*1.6)*wear;coat*=1.-.5*scuff;rough+=.18*scuff;col=mix(col,col*1.18+.02,scuff*.5);`,
+      float scuff=smoothstep(.66,.8,n3(q*vec3(5.,70.,70.))*n3(p*3.)*1.6)*wear;coat*=1.-.5*scuff;rough+=.18*scuff;col=mix(col,col*1.18+.02,scuff*.5);
+      if(uK.x>0.){float age=fbm(p*vec3(3.4,4.6,3.4)+5.),fleck=smoothstep(.77,.82,n3(p*64.+3.))*smoothstep(.5,.66,fbm(p*5.+9.)),hair=smoothstep(.8,.9,n3(p*vec3(21.,150.,21.)+p.yzx*60.))*smoothstep(.5,.7,fbm(p*4.));
+        col=mix(col,uA*1.7+vec3(.012,.016,.022),uK.x*.65*smoothstep(.42,.72,age));col=mix(col,col*2.+.02,uK.x*hair*.5);col=mix(col,vec3(.62,.36,.11),uK.x*fleck);metal=max(metal,uK.x*fleck*.7);rough+=uK.x*(.16*age-.03);}`,
   },
   // Poured resin: deep, glassy, with slow swirls and lines of light in it. For the floor.
   resin: {

@@ -6,6 +6,7 @@ import {light, wireLight, mood} from '/src/render/light.mjs'
 import {makeLens} from '/src/render/lens.mjs'
 import {dayAt, setSky, HOURS} from '/src/render/sky.mjs'
 import {mat} from '/src/style/pbr/materials.mjs'
+import {dress, seams} from '/src/people/dress.mjs'
 import {RECIPES} from '/src/style/pbr/recipes.mjs'
 import {room} from '/src/style/pbr/room-light.mjs'
 
@@ -57,19 +58,24 @@ async function oldRoom(gone) {
       U = s.uv ? take(Float32Array, 2 * s.points) : null,
       p = [],
       c = [],
-      u = []
+      u = [],
+      w = [] // who is a guest
     for (let t = 0; t < s.points / 3; t++) {
       const v = Array.from({length: 9}, (_, i) => P[9 * t + i] * k)
       if (rules.length && hidden((v[0] + v[3] + v[6]) / 3, (v[1] + v[4] + v[7]) / 3, (v[2] + v[5] + v[8]) / 3, head.names[N[t]])) continue
       p.push(...v)
       for (let i = 0; i < 9; i++) c.push((C[9 * t + i] / 255) ** 2)
       if (U) for (let i = 0; i < 6; i++) u.push(U[6 * t + i])
+      const guest = +/guest_/.test(head.names[N[t]])
+      w.push(guest, guest, guest)
     }
     if (!p.length) continue
     const g = new T.BufferGeometry()
     g.setAttribute('position', new T.Float32BufferAttribute(p, 3)).setAttribute('color', new T.Float32BufferAttribute(c, 3))
     if (U) g.setAttribute('uv', new T.Float32BufferAttribute(u, 2))
     g.computeVertexNormals()
+    const crowd = s.lit && s.opacity === 1 && w.includes(1)
+    if (crowd) (g.setAttribute('aCrowd', new T.Float32BufferAttribute(w, 1)), seams(g))
     const o = {
       vertexColors: true,
       side: T.DoubleSide,
@@ -81,6 +87,7 @@ async function oldRoom(gone) {
       alphaTest: s.cut ? 0.5 : 0,
     }
     const m = new T.Mesh(g, s.lit ? new T.MeshStandardMaterial({...o, roughness: 0.8}) : new T.MeshBasicMaterial(o))
+    if (crowd) m.material.onBeforeCompile = s => ((s.vertexShader = 'attribute float aCrowd;\n' + s.vertexShader), dress(s, 'aCrowd'))
     m.name = 'old'
     group.add(m)
   }

@@ -4,6 +4,7 @@
 import * as T from 'three'
 import {solid} from '../core/prop-kit.mjs'
 import {time} from '../core/clock.mjs'
+import {dress} from './dress.mjs'
 
 // aPerson = (keep colour, 0 or 1 + head pivot z, is a person); aLimb = signed (side) leg stride and arm swing in metres.
 const KEEP =
@@ -62,6 +63,7 @@ function patch(mat, key, decl, body, uniforms) {
       'attribute vec3 aPerson;\nuniform vec2 uClear;\n' +
       decl +
       s.vertexShader.replace('#include <color_vertex>', KEEP).replace('#include <begin_vertex>', body + CLEAR)
+    dress(s, 'aPerson.z')
   }
   mat.customProgramCacheKey = () => key
   return mat

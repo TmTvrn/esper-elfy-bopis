@@ -175,7 +175,7 @@ const plain = g => {
 const FAR = 9,
   BONES = ' bones'
 /** Distance of every corner to the sharp edges of its own face: rim3 to outer edges, nook3 to inner ones. */
-function measure(g, sharp = 24) {
+export function measure(g, sharp = 24) {
   const P = g.attributes.position.array,
     n = P.length / 9,
     id = new Map(),
