@@ -183,7 +183,7 @@ export function halos(group, isLamp, {size = 3, power = 0.24, tint: [low, by] = 
     home = group.matrixWorld.clone().invert(),
     M = new T.Matrix4()
   group.traverse(m => {
-    if (!m.isMesh || m.isInstancedMesh || !isLamp(m.material)) return
+    if (!m.isMesh || m.isInstancedMesh || !isLamp(m.material) || m.material.userData.uniforms?.uK.value.w === 1) return // the fourth number k of a lamp at 1: no halo, for thin lines of light
     const P = m.geometry.attributes.position
     M.multiplyMatrices(home, m.matrixWorld)
     for (let i = 0; i < P.count; i++) {

@@ -1,0 +1,31 @@
+{
+  "title": "Midway Band",
+  "view": "artMidwayFront",
+  "module": "/src/lands/midway/band-room/index.mjs",
+  "origin": [
+    31.04,
+    6.05,
+    -36.67
+  ],
+  "box": [
+    -8,
+    -0.4,
+    -8,
+    10,
+    8,
+    6
+  ],
+  "camera": {
+    "at": [
+      0,
+      1.53,
+      0
+    ],
+    "look": [
+      0.56,
+      2.34,
+      -4.43
+    ],
+    "fov": 72
+  }
+}
