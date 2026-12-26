@@ -260,12 +260,11 @@ export const RECIPES = {
         skin+=k*step(1.-.45*uK.y,h)*(smoothstep(R*.72,R*.94,d)*smoothstep(R*1.04,R*.96,d)+.7*smoothstep(R*.3,R*.1,length(fract(c)-.5-(vec3(h31(j+1.),h31(j+2.),h31(j+3.))-.5)*.3-vec3(-.3,.4,0.)*R)));k*=.66;}
       // like thick glass: a dark heart, light gathered along the far lower side, a thin bright skin, and long sharp windows that follow its shape
       body*=.5;float edge=smoothstep(.35,.92,f),pool=smoothstep(-.25,.75,dot(n,normalize(beside*.45-vec3(0.,.8,0.)))),vein=pow(1.-abs(2.*fbm((p+r*.09)*vec3(4.2,1.1,4.2)+vec3(0.,uTime*.06*uK.z,0.))-1.),7.);
-      float lit=clamp(body*.42+edge*.32+pool*.5-.10,0.,1.);
-      col=mix(uB*.7,uA,lit)*(.5+.5*open);col=mix(col,uC,clamp(edge*edge*.25+skin*.35,0.,.8));
-      vec3 back=reflect(e,n);float torn=.35+.65*smoothstep(.38,.6,n3(p*vec3(7.,3.5,7.)+4.)),wob=.12*(n3(p*vec3(5.,8.,5.))-.5),
-        line=(smoothstep(.075,.0,abs(sx+.46+wob))+.55*smoothstep(.04,.0,abs(sx-.62-wob)))*smoothstep(.96,.55,abs(n.y))*torn,
+      float rimmed=smoothstep(.86,1.,f),bent=smoothstep(3.,11.,length(fwidth(n))/max(pixel,1e-5)),lit=clamp(.02+body*.34+edge*.2+pool*mix(.45,.8,bent),0.,1.);
+      col=mix(uB*.7,uA,lit)*(.5+.5*open);col=mix(col,uC,clamp(skin*.35,0.,.8));col*=1.-.6*rimmed;coat=1.-.75*rimmed;
+      vec3 back=reflect(e,n);float torn=.35+.65*smoothstep(.38,.6,n3(p*vec3(7.,3.5,7.)+4.)),wob=.05*(n3(p*vec3(3.,5.,3.))-.5),l1=abs(sx+.44+wob),line=(smoothstep(.07,.0,l1)*.8+.16*smoothstep(.22,.0,l1)+.45*smoothstep(.05,.0,abs(sx-.60-wob)))*smoothstep(.96,.55,abs(n.y))*torn*bent,
         pane=line*.8+smoothstep(.955,.972,dot(back,normalize(vec3(.35,.72,.6))))+.6*smoothstep(.984,.99,dot(back,normalize(vec3(-.55,.35,.75))));
-      glow=(mix(uB,uA,lit)*(.05+.62*lit*lit+.35*vein)+uC*(edge*edge*pool*.42+vein*.12+skin*.22))*uK.x*(.35+.65*open)+vec3(1.,1.,.72)*pane*.8*uK.w;rough=uRough+.03*mid;`,
+      glow=(mix(uB,uA,lit)*(.05+.9*lit*lit+.3*vein)+uC*(edge*pool*.3+vein*.08+skin*.16))*(1.-.7*rimmed)*uK.x*(.5+.5*open)+vec3(1.,1.,.72)*pane*.8*uK.w;rough=uRough+.03*mid;`,
   },
   // Nightsilk: black goo like liquid night with a film of oil on it, whose colors wander over the folds. Use smooth: 60 or more.
   // uA the black, uB and uC two colors that the film leans to. uK.x how much film (0 to 1), uK.y how tight its bands lie, uK.z how fast they wander.
@@ -279,10 +278,11 @@ export const RECIPES = {
       if(uK.w>0.){float l=vUvS.y,q=vUvS.x*6.2832+.25*sin(l*1.1);vec2 w=vec2(cos(q),sin(q));float s=n3(vec3(w*4.6,l*.42-uTime*.05*uK.z)),t=n3(vec3(w*13.,l*.6+5.)),hollow=max(smoothstep(.3,.85,-w.x),smoothstep(.72,.97,cos(q-2.38)));
         // blue and cyan on its back, violet and magenta on its side, fire in the hollow: thin bright threads on black
         float m=n3(vec3(w*3.,l*.34+9.)),c2=n3(vec3(w*5.,l*.5+20.)),fine2=n3(vec3(w*27.,l*.5+2.));vec3 oil=mix(vec3(.03,.16,1.),uB*1.5,smoothstep(1.,.35,w.x+.8*(m-.5)));
-        oil=mix(oil,vec3(.85,.04,.75),smoothstep(.5,.72,m)*.85);oil=mix(oil,vec3(.05,.75,.85),smoothstep(.6,.76,c2)*.9);oil=mix(oil,mix(uC,vec3(1.,.12,.45),smoothstep(.55,.8,c2)*.7),hollow*(.5+.5*smoothstep(.3,.6,s)));
-        float line=smoothstep(.47,.74,s*.72+t*.34+hollow*.08),thread=smoothstep(.56,.8,fine2*.6+s*.5+.06*hollow);
-        vec3 beside=normalize(cross(e,vec3(0.,1.,0.)));float sx=dot(n,beside),win=(smoothstep(.055,.0,abs(sx+.5+.2*(s-.5)))+.7*smoothstep(.03,.0,abs(sx-.3-.2*(t-.5)))+.5*smoothstep(.03,.0,abs(n.y-.72)))*smoothstep(.3,.62,t*.5+m*.5);
-        float power=line*line*.55+thread*.75;col=mix(uA,oil,.6*line*uK.w);metal=.8*line*uK.w;glow=(oil*power*(.75+.45*hollow)+mix(vec3(.7,.8,1.),oil+.3,.4)*win*.75)*uK.w*(.35+.65*open);}`,
+        oil=mix(oil,vec3(.85,.04,.75),smoothstep(.5,.72,m)*.85);oil=mix(oil,vec3(.05,.75,.85),smoothstep(.6,.76,c2)*.9);oil=mix(oil,mix(uC*vec3(1.,.72,.4),vec3(1.,.08,.35),smoothstep(.6,.85,c2)*.5),hollow*(.5+.5*smoothstep(.3,.6,s)));
+        float line=smoothstep(.52,.76,s*.72+t*.34+hollow*.10),thread=smoothstep(.56,.8,fine2*.6+s*.5+.06*hollow);
+        float a1=abs(q-1.02-.16*sin(l*1.7)),a2=abs(q-2.0-.12*sin(l*2.3+1.)),win=(smoothstep(.06,.0,a1)+.18*smoothstep(.2,.0,a1)+.6*smoothstep(.035,.0,a2))*smoothstep(.36,.66,n3(vec3(l*2.1,q*.7,3.))); // long windows that run with the flow
+        
+        float power=line*line*1.15+thread*.8;col=mix(uA,oil,.6*line*uK.w);metal=.8*line*uK.w;glow=(oil*power*(.8-.15*hollow)+mix(vec3(.7,.8,1.),oil+.3,.4)*win*.75)*uK.w*(.35+.65*open);}`,
   },
   // Anything that shines by itself: bulbs, star lamps. uA the rim, uC the hot middle, uK.x how strong.
   lamp: {
