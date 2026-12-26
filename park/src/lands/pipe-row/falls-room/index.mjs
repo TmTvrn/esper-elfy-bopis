@@ -31,6 +31,7 @@ export const CLEAR = [
   {box: [-7.7, 1.2, -16.9, 4.4, 10.9, 0.5], only: /sluice0|water/, not: STAYS}, // pipes, lamps, slot
   {box: [0.4, -0.05, -14.3, 3.2, 6.6, -0.4], only: /Nightsilk|goo0|moves0/, not: STAYS}, // trough, wave, vat
   {box: [2.9, -0.05, -5.95, 4.3, 3.75, -2.4], only: /Nightsilk/, not: STAYS}, // cabinet
+  {box: [-3.76, -0.05, -16.4, 0.3, 0.1, 0.5], only: /Mondomold/}, // its painted arrow would shine up through our grating
   {only: /goo jaw|Goo Sluice · lump/},
 ]
 export const INSIDE = [-7.4, 0, -17.5, 4.2, 5.6, 0.2]

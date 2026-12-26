@@ -3,9 +3,9 @@ export const LIGHT = {
   // the sun behind the thin place of the tent, upper left
   dome: {at: [-3.3, 5.1, -2.2], radius: 1.2, color: '#ffc47a', power: 15},
   beams: [
-    {from: [-3.6, 5.25, -3.1], to: [-5.4, 0.4, -6.4], wide: [0.35, 1.5], color: '#ffb866', power: 0.34},
-    {from: [-2.6, 5.25, -3.4], to: [-2.2, 0.6, -6.6], wide: [0.2, 0.9], color: '#ffb866', power: 0.16},
-    {from: [1.6, 5.3, -8.6], to: [0.4, 0.6, -6.2], wide: [0.2, 0.9], color: '#ffc27a', power: 0.2},
+    {from: [-3.6, 5.25, -3.1], to: [-5.4, 0.4, -6.4], wide: [0.35, 1.5], color: '#ffb866', power: 0.75, near: 6},
+    {from: [-2.6, 5.25, -3.4], to: [-2.2, 0.6, -6.6], wide: [0.2, 0.9], color: '#ffb866', power: 0.4, near: 6},
+    {from: [1.6, 5.3, -8.6], to: [0.4, 0.6, -6.2], wide: [0.2, 0.9], color: '#ffc27a', power: 0.32, near: 6},
   ],
   fill: {above: '#b87e84', below: '#c87a5c', power: 4.4},
   front: {from: [-0.35, 0.45, 1], color: '#ffd6b0', power: 2.7},

@@ -8,6 +8,7 @@
 //          rough   0 mirror to 1 chalk        wear   0 new to 1 battered; stay between 0.2 and 0.6, and take 0 for anything thinner than 3 cm
 //          coat    0 to 1 clear lacquer       along  which way grain and boards run: 'x', 'y', 'z', or 'uv' for the kit's turned shapes
 //          scale   1 is true size             stuck  true for a thing that moves, so the pattern moves with it
+//          wet     true for a polished floor (with coat): lamps draw tall streaks on it and the lens mirrors the room in it, as resin always does
 import * as T from 'three'
 import {RECIPES, NOISE} from './recipes.mjs'
 import {LAMPS, room} from './room-light.mjs'
@@ -56,7 +57,7 @@ export function mat(name, o = {}) {
     uScale: {value: 1 / (o.scale ?? 1)},
   }
   m.userData.uniforms = own
-  if (name === 'resin') m.defines = {...m.defines, PARK_GLOSS: '', STREAKS: ''} // the lens mirrors the room in it
+  if (name === 'resin' || o.wet) m.defines = {...m.defines, PARK_GLOSS: '', STREAKS: ''} // the lens mirrors the room in it
   if (o.stuck) m.defines = {...m.defines, STUCK: ''}
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, own, home)
@@ -196,7 +197,7 @@ float lee=max(0.,dot(normalize(vN),uFrontAt)*.8+.2);reflectedLight.indirectDiffu
           }`,
         )
   }
-  m.customProgramCacheKey = () => 'pbr ' + name
+  m.customProgramCacheKey = () => 'pbr ' + name + (o.wet ? ' wet' : '')
   room.made.set(key, m)
   return m
 }

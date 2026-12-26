@@ -2,8 +2,8 @@
 export const BRASS = {a: '#e8a045', b: '#4a2712', c: '#6a6a48', wear: 0.35} // brass: rims, corners, rivets, buckles
 export const IRON = {a: '#5a5560', b: '#1d1820', c: '#6a3a20', wear: 0.4} // steel: cable clamps, chains, lamp hoods
 export const SLIDE = {a: '#b2b8c4', b: '#34343f', c: '#8a5a3c', rough: 0.2, wear: 0.45} // steel: where children slide
-export const BLUE = {a: '#2c4488', b: '#30202a', c: '#1d2c62', wear: 0.25, coat: 0.5, rough: 0.34} // enamel: all beams and curbs
-export const HAZARD = {a: '#eaa82c', b: '#3a2320', c: '#c07a1c', wear: 0.5, coat: 0.4} // enamel: stripes, helmets
+export const BLUE = {a: '#2450a0', b: '#30202a', c: '#1a3274', wear: 0.25, coat: 0.5, rough: 0.34} // enamel: all beams and curbs
+export const HAZARD = {a: '#ffc21a', b: '#3a2320', c: '#e09a10', wear: 0.5, coat: 0.4} // enamel: stripes, helmets
 export const TRUSS = {a: '#1f7f8c', b: '#1c2c38', c: '#125a66', wear: 0.4, coat: 0.4} // enamel: the thin teal truss
 export const BONE = {a: '#e2bf90', b: '#7a4a2c', c: '#f7e3bc', rough: 0.55} // stone: every bone of the giant, pale
 export const MARROW_BONE = {a: '#b8703c', b: '#5a2c18', c: '#e0a468', rough: 0.55} // stone: the hanging ribs, red-brown
@@ -20,17 +20,17 @@ export const ROCK = {
   plum: {a: '#6c3c7a', b: '#2c1638', c: '#a070a8', rough: 0.64},
   violet: {a: '#54379a', b: '#22144a', c: '#8a6cc8', rough: 0.62},
 } // stone
-export const CANVAS = {a: '#c81e36', b: '#5a0c20', c: '#f06a40', k: [150]} // cloth: the tent
-export const CANVAS_DEEP = {a: '#92164a', b: '#3c0a28', c: '#c03050', k: [150]} // cloth: its back swags
-export const CANVAS_SUN = {a: '#f07a38', b: '#a02418', c: '#ffd080', k: [150]} // cloth: worn thin, where the sun comes through
-export const PATCH = {a: '#5a2a78', b: '#2a1238', c: '#8a5ab0', k: [150]} // cloth
+export const CANVAS = {a: '#ac1c30', b: '#4a0a1c', c: '#ff8a48', k: [70, 0, 0.9]} // cloth: the tent. The third number is the sun that comes through
+export const CANVAS_DEEP = {a: '#84184a', b: '#34082a', c: '#ff7050', k: [70, 0, 0.7]} // cloth: its back swags
+export const CANVAS_SUN = {a: '#f07a38', b: '#a02418', c: '#ffd890', k: [70, 0, 5]} // cloth: worn thin, where the sun comes through
+export const PATCH = {a: '#5a2a78', b: '#2a1238', c: '#8a5ab0', k: [120, 0, 0.35]} // cloth
 export const FIXTURE = {a: '#5c1c3e', b: '#7a4a2c', c: '#481430', k: [0.3], wear: 0.5, coat: 0.5} // paintedWood: shelf unit and counter
 export const TIMBER = {a: '#94502c', b: '#401c10', c: '#c08a5c', wear: 0.35, coat: 0.3} // wood: tray frame, tool handles
 export const BOARD = {a: '#cf9a5a', b: '#7a4a24', c: '#e8cc98', wear: 0.35} // wood: shelf boards, pale
 export const LEATHER = {a: '#3a2530', b: '#1a1018', c: '#7a4a38', wear: 0.4, coat: 0.3} // vinyl: belts around the spine
 export const SAND = {a: '#c98f50', b: '#7a4a26', c: '#eec488', rough: 0.95} // stone
-export const FLOOR = {a: '#8c5c58', b: '#4a2a38', c: '#c89484', rough: 0.24, coat: 0.45} // stone: burnished slabs
-export const FLOOR_B = {a: '#7c4e50', b: '#40222f', c: '#b88074', rough: 0.28, coat: 0.45} // stone: every third slab
+export const FLOOR = {a: '#80505a', b: '#3c2030', c: '#b47c78', rough: 0.3, coat: 0.7, scale: 1.8, wet: true} // stone: burnished slabs
+export const FLOOR_B = {a: '#6c424c', b: '#341a28', c: '#9c6a68', rough: 0.34, coat: 0.7, scale: 1.8, wet: true} // stone: every third slab
 export const ROPE = {a: '#c9a36a', b: '#6f4a28', c: '#efd9ab'} // rope
 export const BULB = {a: '#ffb23c', c: '#ffe9b0', k: [1.4]} // lamp
 export const SUN = {a: '#ffa63a', c: '#ffe9a8', k: [1.1]} // lamp: daylight in the gaps of the tent

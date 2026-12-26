@@ -43,10 +43,10 @@ export function build() {
         if (lit) {
           for (const q of [[a, b, a + m, d], [c - m, b, c, d], [a + m, b, c - m, b + m], [a + m, d - m, c - m, d]]) s.add('enamel', board(...q, 4.532, 0.008), MILK)
           const n = Math.max(2, Math.round((d - b) / 0.62))
-          for (const q of [a + m / 2, c - m / 2]) for (let k = 0; k < n; k++) if ((k * 7 + i * 3 + j) % 5) s.add('lamp', board(q - 0.017, b + ((k + 0.5) * (d - b)) / n - 0.017, q + 0.017, b + ((k + 0.5) * (d - b)) / n + 0.017, 4.524, 0.004), SPARK)
+          for (const q of [a + m / 2, c - m / 2]) for (let k = 0; k < n; k++) if ((k * 7 + i * 3 + j) % 5) s.add('lamp', board(q - 0.017, b + ((k + 0.5) * (d - b)) / n - 0.017, q + 0.017, b + ((k + 0.5) * (d - b)) / n + 0.017, 4.524, 0.004, false), SPARK)
         }
         // boards, and a brass line round the field
-        const n = 4,
+        const n = j % 5 ? 4 : 2,
           w = (c - a - 2 * m) / n
         for (let k = 0; k < n; k++) s.add('enamel', board(a + m + k * w, b + m, a + m + (k + 1) * w, d - m, 4.543, 0.007, false), TONES[(k * 5 + i + 2 * j + side) % 3])
         const l = 0.05 + m

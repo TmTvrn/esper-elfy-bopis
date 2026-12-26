@@ -42,7 +42,7 @@ function flag(ring, cut = 0.012, low = 0.006) {
   return shape(pos)
 }
 /** A flat ring that looks up. */
-const hoop = (r0, r1, y, n = 40) => turned([[r1, y - 0.003], [r1 - 0.001, y], [r0, y]], n)
+const hoop = (r0, r1, y, n = 40) => turned([[r1, y], [r0, y]], n)
 /** A folded star that lies on the ground: [the lit half of every ray, the other half]. rays: the length of each ray in turn. */
 function folded(rays, waist, y, high = 0.005, turn = 0) {
   const n = rays.length,
@@ -157,9 +157,9 @@ export function build() {
     chevron = slab([[0, 0.13], [-0.4, -0.09], [-0.4, -0.2], [0, 0.02], [0.4, -0.2], [0.4, -0.09]], 0.008, 0.003),
     FLAT = [-PI / 2, PI, 0] // lies on the ground and reads from the side the guest comes from
   QUEUES.forEach((x, i) => {
-    s.add('enamel', turned([[0.455, 0.004], [0.452, 0.015], [0.445, 0.017], [0, 0.017]], 48), {at: [x, 0, 0.42], ...INK})
-    s.add('enamel', hoop(0.408, 0.424, 0.02, 48), {at: [x, 0, 0.42], ...CREAM})
-    s.add('enamel', hoop(0.376, 0.383, 0.02, 48), {at: [x, 0, 0.42], ...CREAM})
+    s.add('enamel', turned([[0.455, 0.004], [0.452, 0.015], [0.445, 0.017], [0, 0.017]], 36), {at: [x, 0, 0.42], ...INK})
+    s.add('enamel', hoop(0.408, 0.424, 0.02, 36), {at: [x, 0, 0.42], ...CREAM})
+    s.add('enamel', hoop(0.376, 0.383, 0.02, 36), {at: [x, 0, 0.42], ...CREAM})
     s.add('enamel', word(String(i + 1), {size: 0.46, depth: 0.004, bevel: 0.0012, fat: 1.05}).solid, {at: [x, 0.0165, 0.42], turn: FLAT, ...CREAM})
     for (const e of [-1, 1]) for (const [k, g] of folded([0.05, 0.03, 0.05, 0.03], 0.013, 0.0175, 0.003).entries()) s.add('brass', g, {at: [x + e * 0.29, 0, 0.42], ...(k ? DARK_GOLD : GOLD)})
     s.add('enamel', plate, {at: [x, 0.0095, 1.23], turn: FLAT, ...INK})
@@ -182,7 +182,7 @@ export function build() {
   // ---- stars let into the stone
   for (const [x, z, r, turn] of [[3.72, 1.65, 0.5, 0.2], [0.61, 5.34, 0.5, 0], [9.72, 1.55, 0.6, 0.1], [12.2, -1.2, 0.98, 0], [-3, 5.6, 0.5, 0.15], [16.6, 3.6, 1.1, 0]]) {
     const y = TOP + 0.0025
-    for (const [a, b, look] of [[0.965, 1, CREAM], [0.9, 0.915, CREAM], [0.6, 0.63, CREAM]]) s.add('enamel', hoop(a * r, b * r, y, 48), {at: [x, 0, z], ...look})
+    for (const [a, b, look] of [[0.965, 1, CREAM], [0.9, 0.915, CREAM], [0.6, 0.63, CREAM]]) s.add('enamel', hoop(a * r, b * r, y, 36), {at: [x, 0, z], ...look})
     const [a, b] = folded(EIGHT(0.86 * r, 0.52 * r), 0.2 * r, y + 0.0005, 0.004, turn)
     s.add('enamel', a, {at: [x, 0, z], ...CREAM})
     s.add('brass', b, {at: [x, 0, z], ...DARK_GOLD})
