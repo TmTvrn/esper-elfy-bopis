@@ -20,7 +20,7 @@ export function rockface(o, u, v, n, m, deep, seed = 0) {
   return new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3))
 }
 export function build() {
-  const s = new Set3('cave'), r = (...a) => s.add('stone', rockface(...a), a[0][1] > 5 && a[0][1] < 5.2 || a[0][1] > 9 ? ROCK_DEEP : ROCK), d = dice(5)
+  const s = new Set3('cave'), r = (...a) => s.add('crag', rockface(...a), a[0][1] > 5 && a[0][1] < 5.2 || a[0][1] > 9 ? ROCK_DEEP : ROCK), d = dice(5)
   // the skin that closes everything, behind the slabs
   r([-7.55, 0, 0.4], [0, 0, -16.9], [0, 5.3, 0], 15, 5, 0.28, 1) // west wall
   r([4.24, 3.4, -16.5], [0, 0, 16.9], [0, 1.9, 0], 15, 2, 0.06, 2) // east wall, above the fixtures, flat for the signs
@@ -35,7 +35,7 @@ export function build() {
   let n = 0
   const slabs = (list, k = 0) => { for (let [at, size, turn = [0, 0, 0]] of list) {
     if (at[1] > 5.05 && at[1] < 5.35 && at[0] < -3.9 && at[0] > -6.7 && at[2] < -2.9 && at[2] > -5.9) (at = [at[0], 5.36, at[2]]), (size = [size[0], 0.2, size[2]]), (turn = [0, turn[1], 0]) // room for the monster's crown
-    s.add('stone', boulder(...size, 40 + ++n), {at, turn, ...(at[1] > 5.5 || (at[2] < -9 && at[0] > -4) ? ROCK_DEEP : k || n % 5 === 0 ? ROCK_PALE : ROCK)})
+    s.add('crag', boulder(...size, 40 + ++n), {at, turn, ...(at[1] > 5.5 || (at[2] < -9 && at[0] > -4) ? ROCK_DEEP : k || n % 5 === 0 ? ROCK_PALE : ROCK)})
   } }
   const row = (from, to, count, size, turn, wobble = 0.12, k) => {
     for (let i = 0; i < count; i++) {
@@ -70,7 +70,7 @@ export function build() {
   row([1.7, 5.22, -5.8], [1.7, 5.22, -16], 8, [1.0, 0.45, 1.4], [0.12, 0.5, 0.16], 0.07)
   // stone teeth where water has dripped for a long time
   const teeth = [[-6.9, 5.0, -2.5, 0.22, 0.75], [-6.55, 5.0, -2.25, 0.14, 0.42], [-7.1, 4.9, -3.35, 0.2, 0.9], [-4.45, 5.1, -2.2, 0.17, 0.5], [-4.75, 5.0, -8.9, 0.2, 0.7], [-5.1, 5.0, -9.3, 0.13, 0.4], [1.25, 5.3, -7.6, 0.17, 0.6], [1.5, 5.1, -8.05, 0.11, 0.35], [1.3, 5.2, -10.4, 0.2, 0.75], [3.95, 5.0, -7.7, 0.18, 0.6], [3.7, 5.05, -8.1, 0.12, 0.4], [-1.9, 10.6, -12.6, 0.55, 2.2], [-0.9, 10.6, -13.4, 0.4, 1.5], [-2.8, 10.6, -10.5, 0.46, 1.8]]
-  teeth.forEach(([x, y, z, a, l], i) => s.add('stone', tooth(a, l, 70 + i), {at: [x, y, z], ...(i % 3 ? ROCK : ROCK_PALE)}))
+  teeth.forEach(([x, y, z, a, l], i) => s.add('crag', tooth(a, l, 70 + i), {at: [x, y, z], ...(i % 3 ? ROCK : ROCK_PALE)}))
 
   // everything here stands on the lines of sight of the picture, a tenth nearer than the roof, so that no slab hides it
   const K = 0.9, near = p => [p[0] * K, 1.6 + (p[1] - 1.6) * K, p[2] * K]
@@ -88,7 +88,7 @@ export function build() {
   for (const p of [[-0.6, 5.0, -9.8]]) s.add('brass', ring(0.055, 0.016, {n: 10, m: 6}), {at: p, ...GOLD, smooth: 40})
 
   // goo that finds every crack. The long runs hang where the picture has them
-  const goo = (g, o) => s.add('goo', g, {...GOO, ...o})
+  const goo = (g, o) => s.add('ooze', g, {...GOO, ...o})
   for (const [x, y, z, l, q] of [[-6.4, 5.2, -3.42, 0.62, 0.05], [-6.5, 5.2, -3.36, 0.32, 0.032], [-5.98, 4.87, -3.42, 0.42, 0.045], [-5.84, 4.9, -3.42, 0.17, 0.026]]) goo(drip(l, q, {n: 9, wide: 2.4}), {at: near([x, y, z])})
   for (const [x, y, z, l, q] of [[-3.9, 5.75, -4.0, 0.72, 0.045], [-3.78, 5.72, -4.02, 0.36, 0.03], [-5.02, 5.06, -2.95, 0.34, 0.036], [-1.7, 4.77, -9.8, 0.42, 0.04], [-2.6, 4.72, -9.75, 0.3, 0.034], [0.35, 4.72, -10.1, 0.36, 0.036], [-1.4, 4.62, -12.5, 0.45, 0.05], [0.1, 4.75, -12.55, 0.3, 0.04], [1.32, 5.05, -8.6, 0.55, 0.045], [2.3, 5.08, -7.2, 0.36, 0.036], [3.62, 4.98, -6.9, 0.5, 0.042], [-4.5, 5.0, -8.2, 0.6, 0.05]])
     goo(drip(l, q, {n: 8, wide: 1.9}), {at: [x, y, z]})
@@ -102,7 +102,7 @@ export function build() {
   // two drops that swell, let go and fall into the tank
   const falling = [[-5.38, 4.165, -3.08, 2.4, 0], [-5.76, 4.27, -3.08, 2.5, 0.55]].map(([x, y, z, deep, late], i) => {
     const p = s.part('cave drop ' + i, [x, y, z])
-    s.add('goo', warp1(ball(0.032, 2)), {into: p.name, ...GOO})
+    s.add('ooze', warp1(ball(0.032, 2)), {into: p.name, ...GOO})
     return [p, y, deep, late]
   })
   return {

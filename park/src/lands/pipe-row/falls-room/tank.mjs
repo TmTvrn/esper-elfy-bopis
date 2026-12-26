@@ -26,7 +26,7 @@ export function build() {
     dark(block(0.16, 0.12, L, 0.02), {at: [-3.8, 0.06, mid]})
     copper(tube([[-3.735, 0.135, a], [-3.735, 0.135, b]], 0.02, {n: 6, straight: true}))
     dark(slab([[-3.92, 0.7], [-3.7, 0.7], [-3.685, 0.715], [-3.685, 0.775], [-3.74, 0.835], [-3.92, 0.835]].reverse(), L, 0.008), {at: [0, 0, b]})
-    studs(-3.683, 0.745, a - 0.07, b + 0.07, 9)
+    studs(-3.683, 0.745, a - 0.07, b + 0.07, 7)
     if (glop) {
       // Quiver Glop stands here: a low bay with a slatted air grille instead of a window
       iron(slab([[-3.86, 0.8], [-3.8, 0.8], [-3.8, 1.0], [-3.9, 1.1], [-7.4, 1.1], [-7.4, 0.8]].reverse(), L, 0.01), {at: [0, 0, b]})
@@ -41,13 +41,13 @@ export function build() {
       copper(slab(roundRect(w, h, 0.15), 0.07, 0.016, {holes: [hole(w - 0.15, h - 0.15, 0.1)]}), {...f, smooth: 40})
       s.add('enamel', slab(roundRect(w - 0.12, h - 0.12, 0.11), 0.05, 0.01, {holes: [hole(w - 0.21, h - 0.21, 0.08)]}), {at: [0, 0, 0.012], ...f, ...SOOT})
       s.add('glass', slab(roundRect(w - 0.18, h - 0.18, 0.08), 0.014, 0.004), {at: [0, 0, 0.03], ...f, ...PANE})
-      const g = new T.PlaneGeometry(w - 0.1, h - 0.1, 18, 6), P = g.attributes.position
+      const g = new T.PlaneGeometry(w - 0.1, h - 0.1, 14, 5), P = g.attributes.position
       for (let k = 0; k < P.count; k++) { const [x, y] = [P.getX(k), P.getY(k)]; P.setZ(k, -0.05 + 0.028 * Math.sin(x * 9 + i * 3 + y * 5) + 0.02 * Math.sin(y * 17 + x * 4 + i) - 0.03 * (y / h)) }
-      s.add('goo', g, {...f, ...GOO_TANK})
+      s.add('ooze', g, {...f, ...GOO_TANK})
       const foam = []
-      for (let k = 0; k < 17; k++) { const q = d(0.014, 0.052) * (k < 4 ? 1.25 : 1), low = d() ** 2.2; foam.push(put(bubble(q), [d(-0.46, 0.46) * (w - 0.25), -h / 2 + 0.1 + q * 0.6 + low * 0.3, -0.02 - q * 0.2])) }
+      for (let k = 0; k < 13; k++) { const q = d(0.014, 0.052) * (k < 4 ? 1.25 : 1), low = d() ** 2.2; foam.push(put(bubble(q), [d(-0.46, 0.46) * (w - 0.25), -h / 2 + 0.1 + q * 0.6 + low * 0.3, -0.02 - q * 0.2])) }
       for (const x of [d(-0.6, -0.3), d(0.2, 0.6)]) foam.push(put(drip(d(0.16, 0.34), d(0.022, 0.034), {n: 7, wide: 2.6}), [x, h / 2 - 0.08, -0.015]))
-      s.add('goo', join(foam), {...f, ...FOAM})
+      s.add('ooze', join(foam), {...f, ...FOAM})
       for (const sx of [-1, 1]) for (const sy of [-1, 1]) gold(bolt(0.016), {matrix: tip.clone().multiply(aim([sx * (w / 2 - 0.055), sy * (h / 2 - 0.055), 0.07], [0, 0, 1]))})
       // a lip under the roof, rounded, so that the top never shows a bare edge
       iron(slab([[-3.98, 1.4], [-3.87, 1.42], [-3.9, 1.52], [-4.0, 1.6], [-4.14, 1.64], [-4.3, 1.64], [-4.3, 1.5]].reverse(), L, 0.012), {at: [0, 0, b], smooth: 40})
@@ -76,7 +76,7 @@ export function build() {
     }
   }
   // goo jammed in the vents and over a ledge
-  for (const [z, w, l, k, y] of [[-3.05, 0.3, 0.42, 5, 0.66], [-6.0, 0.55, 0.6, 7, 0.84], [-7.95, 0.4, 0.5, 9, 0.84], [-13.7, 0.5, 0.6, 3, 0.84]]) s.add('goo', smear(w, l, 0.035, k, {gap: 0.16, drop: 0.024}), {...east(-3.7, y, z), ...GOO})
+  for (const [z, w, l, k, y] of [[-3.05, 0.3, 0.42, 5, 0.66], [-6.0, 0.55, 0.6, 7, 0.84], [-7.95, 0.4, 0.5, 9, 0.84], [-13.7, 0.5, 0.6, 3, 0.84]]) s.add('ooze', smear(w, l, 0.035, k, {gap: 0.16, drop: 0.024}), {...east(-3.7, y, z), ...GOO})
 
   // ---- hoops: a broad copper band with an iron one on top, following the outline
   HOOPS.forEach((z, i) => {
@@ -88,9 +88,9 @@ export function build() {
   })
   // open channel behind the roof lip, where falls and drool land
   for (const [a, b, y] of [[-2.7, -10.3, 1.5], [-12.3, -16.2, 1.5]]) {
-    const g = new T.PlaneGeometry(2.6, a - b, 8, Math.round((a - b) * 4)), P = g.attributes.position
+    const g = new T.PlaneGeometry(2.6, a - b, 6, Math.round((a - b) * 2.5)), P = g.attributes.position
     for (let k = 0; k < P.count; k++) P.setZ(k, 0.03 * Math.sin(P.getX(k) * 7) * Math.cos(P.getY(k) * 5) + 0.02 * Math.sin(P.getY(k) * 11))
-    s.add('goo', g, {at: [-5.6, y, (a + b) / 2], turn: [-PI / 2, 0, 0], ...GOO_TANK})
+    s.add('ooze', g, {at: [-5.6, y, (a + b) / 2], turn: [-PI / 2, 0, 0], ...GOO_TANK})
     iron(block(0.5, 0.14, a - b, 0.03), {at: [-7.1, 1.58, (a + b) / 2]})
   }
   // ---- on the roof, one thing for each bay
@@ -134,17 +134,22 @@ export function build() {
   for (const [z, w] of [[-0.98, 0.94], [-2.06, 0.62]]) {
     const f = east(-4.075, 2.03, z)
     copper(slab(roundRect(w, 0.46, 0.13), 0.05, 0.014, {holes: [roundRect(w - 0.12, 0.34, 0.09).reverse()]}), {...f, smooth: 40})
-    s.add('goo', slab(roundRect(w - 0.06, 0.4, 0.1), 0.02, 0.005), {...f, ...GOO_TANK})
+    s.add('ooze', slab(roundRect(w - 0.06, 0.4, 0.1), 0.02, 0.005), {...f, ...GOO_TANK})
     s.add('glass', slab(roundRect(w - 0.1, 0.36, 0.09), 0.012, 0.003), {...f, at: [-4.045, 2.03, z], ...PANE})
     const foam = []
     for (let k = 0; k < 9; k++) { const q = d(0.014, 0.05); foam.push(put(bubble(q), [d(-0.4, 0.4) * w, -0.15 + q + d(0, 0.09), 0.012])) }
     foam.push(put(drip(0.24, 0.032, {n: 7, wide: 2.4}), [0.1 * w, 0.18, 0.012]))
-    s.add('goo', join(foam), {...f, ...FOAM})
+    s.add('ooze', join(foam), {...f, ...FOAM})
   }
   for (const z of [-0.62, -0.98, -1.34]) { // three lamps in the shoulder of the boiler
     const m = aim([-4.17, 2.38, z], [0.75, 0.66, 0])
     copper(turned([[0.07, -0.02], [0.082, 0.0], [0.08, 0.028], [0.058, 0.034], [0.054, 0.015]], 14), {matrix: m})
     s.add('lamp', turned([[0.056, 0.014], [0.04, 0.03], [0, 0.038]], 12), {matrix: m, ...SLOT, smooth: 60})
+  }
+  for (const z of [-2.68, -2.85, -3.02]) { // and three more by the wheel
+    const m = aim([-4.13, 2.36, z], [0.75, 0.66, 0])
+    copper(turned([[0.05, -0.02], [0.06, 0.0], [0.058, 0.024], [0.042, 0.03], [0.038, 0.012]], 12), {matrix: m})
+    s.add('lamp', turned([[0.04, 0.012], [0.028, 0.026], [0, 0.032]], 10), {matrix: m, ...SLOT, smooth: 60})
   }
   // domed end with the hand wheel
   iron(turned([[0.4, 0], [0.4, 0.06], [0.34, 0.12], [0.2, 0.17], [0, 0.19]], 22), {matrix: aim([B[0], B[1], -3.19], [0, 0, -1]), smooth: 40})
@@ -153,7 +158,7 @@ export function build() {
   copper(flange(0.075, {n: 16, bolts: 6, wide: 0.05, out: 0.05}), {matrix: aim(back.map((v, k) => v + look[k] * 0.2), look)})
   const wheel = s.part('tank wheel', hub), W = {into: 'tank wheel'}, RED = {a: '#a8301c', b: '#3a1410', c: '#7a1c12', wear: 0.6}
   wheel.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), new T.Vector3(...look).normalize())
-  s.add('enamel', join([put(ring(0.18, 0.02, {n: 28, m: 9}), [0, 0, 0.05]), ...Array.from({length: 5}, (_, k) => put(tube([[0, 0.03, 0.03], [0, 0.1, 0.036], [0, 0.175, 0.05]], t => 0.015 - 0.004 * t, {n: 7, steps: 4}), [0, 0, 0], [0, 0, (k / 5) * TAU])), put(turned([[0.045, 0], [0.045, 0.05], [0.03, 0.062]], 12), [0, 0, 0], [PI / 2, 0, 0])]), {...W, ...RED, smooth: 40})
+  s.add('enamel', join([put(ring(0.18, 0.02, {n: 24, m: 7}), [0, 0, 0.05]), ...Array.from({length: 5}, (_, k) => put(tube([[0, 0.03, 0.03], [0, 0.1, 0.036], [0, 0.175, 0.05]], t => 0.015 - 0.004 * t, {n: 7, steps: 4}), [0, 0, 0], [0, 0, (k / 5) * TAU])), put(turned([[0.045, 0], [0.045, 0.05], [0.03, 0.062]], 12), [0, 0, 0], [PI / 2, 0, 0])]), {...W, ...RED, smooth: 40})
   s.add('brass', bolt(0.024), {...W, at: [0, 0, 0.055], turn: [PI / 2, 0, 0], ...GOLD, smooth: 40})
 
   // ---- pipes: one climbs the front of the first bay, two come out of the rock above the boiler
@@ -161,15 +166,15 @@ export function build() {
   pipe(s, rounded([[-7.3, 3.42, -2.42], [-4.95, 3.42, -2.42], [-4.62, 3.42, -2.42], [-4.62, 2.44, -2.42]], 0.26, 5), 0.12, COPPER, {material: 'brass', bands: [0.42, 0.72], flanges: [0.6, 0.97], n: 14, wide: 0.12})
   pipe(s, rounded([[-7.3, 3.04, -2.1], [-5.2, 3.04, -2.1], [-5.2, 2.42, -2.1]], 0.24, 5), 0.1, DARK_IRON, {material: 'steel', bands: [0.5, 0.74], flanges: [0.96], n: 12, wide: 0.1})
   pipe(s, rounded([[-4.45, 2.42, -0.75], [-4.45, 2.86, -0.75], [-4.45, 2.86, -1.5], [-4.45, 2.42, -1.5]], 0.2, 5), 0.075, COPPER, {material: 'brass', bands: [0.5], flanges: [0.08, 0.92], n: 12, wide: 0.08})
-  s.add('goo', drip(0.4, 0.04, {wide: 2}), {at: [-5.3, 2.95, -2.1], ...GOO})
-  s.add('goo', smear(0.5, 0.42, 0.05, 11, {gap: 0.17}), {at: [-4.02, 2.42, -2.15], turn: EAST, ...GOO})
+  s.add('ooze', drip(0.4, 0.04, {wide: 2}), {at: [-5.3, 2.95, -2.1], ...GOO})
+  s.add('ooze', smear(0.5, 0.42, 0.05, 11, {gap: 0.17}), {at: [-4.02, 2.42, -2.15], turn: EAST, ...GOO})
   // ---- the dial on its bracket
   dark(block(0.14, 0.34, 0.12, 0.025), {at: [-4.16, 1.76, -5.3], turn: [0, 0.6, 0]})
   dial(s, 0.21, [-4.02, 2.12, -5.18], [0, 0.6, 0], {name: 'tank hand', angle: 0.7, deep: 0.2})
   gold(tube(rounded([[-4.16, 1.9, -5.36], [-4.3, 2.0, -5.5], [-4.3, 1.62, -5.7]], 0.08), 0.016, {n: 7, straight: true}))
   s.add('steel', join(rivets), {...DARK_IRON, a: '#8a8078', smooth: 40})
   // a sagging string from the rail to the ledge, and a chain with a tag
-  s.add('goo', sagging([-3.78, 1.52, -6.62], [-3.72, 0.84, -7.02], 0.12, 0.022), GOO)
+  s.add('ooze', sagging([-3.78, 1.52, -6.62], [-3.72, 0.84, -7.02], 0.12, 0.022), GOO)
   dark(chain([-4.02, 1.8, -9.0], [-4.02, 1.8, -9.7], 0.12, 0.055))
   // two joints that never closed
   const clouds = [steam([-4.5, 2.62, -2.35], 1.0, 1.7, 0.55), steam([-5.1, 2.5, -2.05], 0.8, 1.3, 0.35)].map(m => s.own(m))

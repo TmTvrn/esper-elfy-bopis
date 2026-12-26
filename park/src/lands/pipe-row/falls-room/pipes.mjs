@@ -15,7 +15,7 @@ function cloth(w, h, inset = 0, lift = 0) {
 }
 export function build() {
   const s = new Set3('pipes'), d = dice(4)
-  const claret = (g, o) => s.add('enamel', g, {...CLARET, smooth: 40, ...o}), gold = (g, o) => s.add('brass', g, {...GOLD, smooth: 40, ...o}), copper = (g, o) => s.add('brass', g, {...COPPER, smooth: 40, ...o}), dark = (g, o) => s.add('steel', g, {...DARK_IRON, smooth: 40, ...o}), goo = (g, o) => s.add('goo', g, {...GOO, ...o})
+  const claret = (g, o) => s.add('enamel', g, {...CLARET, smooth: 40, ...o}), gold = (g, o) => s.add('brass', g, {...GOLD, smooth: 40, ...o}), copper = (g, o) => s.add('brass', g, {...COPPER, smooth: 40, ...o}), dark = (g, o) => s.add('steel', g, {...DARK_IRON, smooth: 40, ...o}), goo = (g, o) => s.add('ooze', g, {...GOO, ...o})
   /** An eight-sided beam from a to b. Straps sit where `at` says, 0..1; under some of them goo has found a way. */
   const beam = (a, b, r, at, look = CLARET, drops = []) => {
     const A = V(a), B = V(b), dir = B.clone().sub(A), on = t => A.clone().addScaledVector(dir, t).toArray(), n = 7, long = dir.length() / n

@@ -2,7 +2,7 @@
 
 Picture: [target.webp](target.webp). Land: `park/src/lands/pipe-row/falls-room/`. All places are `[x, y, z]` in meters in the room's own frame: x right, y up, −z ahead. The camera stands at (0, 1.6, 0) and is the park's own Sluice view, so an outline that lands on the picture is right in the park too. Pixels are those of the 1672 × 941 picture.
 
-`cave`, `tank`, `pipes`, `floor`, `monster`, `hand`, `falls` and `cups` are finished. Every other ready file is a **rough** from the planner: keep its places, replace its shapes. `node studio/scene/peek.mjs goo-falls <folder> 0,.33,.36,.8 "-1.9,1.6,-2.8>-4.2,1.3,-4.9>60"` draws an enlarged part of the view, or any camera, in 20 seconds.
+All fourteen pieces are finished. `node studio/scene/peek.mjs goo-falls <folder> 0,.33,.36,.8 "-1.9,1.6,-2.8>-4.2,1.3,-4.9>60"` draws an enlarged part of the view, or any camera, in 20 seconds.
 
 ## Rules for this room
 
@@ -33,9 +33,11 @@ The monster is **Gloxnor** and stays the park's character: violet planes, pointe
 
 Dark, wet and warm. Three light colors tell the places apart: acid green left, amber above and on the floor, violet with orange right. The rock stays nearly black so that the violet of the monster stands out. Highlights come from wet edges, not from bright paint. Sixteen lamps are in use, none is free. A small bulb that is not in the list only shines by itself (`lamp`), it lights nothing.
 
+The recipes `goo` and `silk` belong to this room alone. `goo` keeps a dark heart and gathers its light at the lower far side and in the ends of drops, so give it round bodies. `silk` is blue on the back of the wave, violet on its side and orange in the hollow. Lamp 12 stands inside the cabinet, lamp 13 under the claws. The hall leans toward gray as soon as `front` is pink or `fill` weak.
+
 ## Pieces
 
-Budget for the room: 260,000 triangles, 170 meshes. With eight pieces finished and the roughs of the others the room has 214,000 and 143. Cups 32,000 and 24, falls 24,000 and 7, monster 18,000 and 13, hand 16,000 and 4. The open pieces (`nightsilk`, `lamps`, `cabinet`, `stories`) should share about 60,000 triangles and 40 meshes. If that is too tight, thin the tank (56,000) first. Give all metal and enamel `smooth: 40`, then it joins into few meshes.
+Plan for the room: 260,000 triangles, 170 meshes. It has 369,000 and 196 meshes on the workbench, a little fewer in the park, where equal materials of all pieces become one mesh (`joined.mjs`). Largest: tank 51,000, cabinet 45,000, stories 33,000, nightsilk, lamps, pipes and cups just under 30,000 each. If the park gets slow, thin the tank and the backs of the cups first. Give all metal and enamel `smooth: 40`, then it joins into few meshes.
 
 **Shapes that flow or are cut:** [sculpt.mjs](../../../park/src/lands/pipe-row/falls-room/sculpt.mjs) has `board` (spots read off an enlarged cut of the picture become places on a slanted plane), `gem` (a body cut from corners, all edges planed off) and `melt` (strands of goo that flow into one skin with webs). Use `melt` for any goo larger than a hand.
 
@@ -89,21 +91,27 @@ Budget for the room: 260,000 triangles, 170 meshes. With eight pieces finished a
 - Parts: a broad folded sheet with bright ridges, single strands in front, gaps that show the wall, thick lips where it leaves the pipe, foam rings and bubbles where it lands, mist low down.
 - Colors: GOO with k [1.2, 0.8, 1], CLARET for the pipe above. Moves: slow run downwards (`k` third value). Free: Quiver Glop.
 
-### nightsilk · 20,000 triangles, 12 meshes
+### nightsilk · done, 30,000 triangles, 10 meshes
+
+- One body swept along its flow (`FLOW`: back, hollow, depth, width). The film runs along the flow through the fourth number `k` of `silk`, which needs `uv` from the shape. A smaller wave stands at z −10.15. The ports have no halo (`k` fourth number 1).
 
 - Trough x 0.7…2.0, z −0.65…−13.65, lip y 0.44. Plates z −2.7, −8.3, −12.0, each x 0.45…2.25, y 0.42…0.47, 0.9 deep. They carry guests and stay flat.
 - Wave in the picture: foot (0.5, 0.76, −5.5), back (1.09, 2.35, −5.0), crest (1.51, 2.5, −5.0), lip (1.9, 1.98, −4.7), inside (1.56, 1.59, −4.7), foot in front (1.53, 0.58, −4.6). Drop tip (1.67, 1.32, −4.6). Lamp eye (0.99, 1.79, −5.3), radius 0.1 with a brass ring.
 - Parts: the wave as one smooth body (section `WAVE`, but swelling and thinning along z, with folds that run up from the foot and over the crest), a near face that is **rounded, never flat**, the drop on a thin neck, ripples where it rises, trough with bolted copper lip, corner caps, teal and amber ports in the side.
 - Colors: SILK, DARK_IRON, COPPER, TEAL_LAMP, SLOT. Moves: film wanders (material), the drop swells. Free: plates, round sump at z −14.7, the edge x 0.45.
 
-### lamps · 14,000 triangles, 14 meshes
+### lamps · done, 30,000 triangles, 27 meshes
+
+- The vat stands 0.19 higher than first measured: bottom ring at y 3.52, so that the return pipe of `pipes` ends in it. A second, ribbed kettle hangs at (3.27, 4.5, −4.75).
 
 - Rims in the picture: (1.73…2.57, 3.27, −3.9), (1.40…2.31, 3.64, −6.4), then (1.65, 3.48, −8.9), (1.53, 3.62, −11.4), (−1.11, 5.24, −8.3), (−1.2, 4.19, −11.05).
 - Vat: bottom ring (0.82, 3.33, −3.18), left rim (0.22, 3.84, −3.18), right rim (1.51, 3.69, −3.18). It fills pixels 1000…1330 at the top edge.
 - Parts: yellow bell shades with chips, dents and a rolled rim, warm white inside, visible bulb, brass neck, rod with joint, goo on the shade that drips from the rim (large one: five drops). Vat with riveted staves in claret, ring of bolts, two port lights, copper foot ring, goo over the rim, cut pipe above at (0.94, 5.12, −4.2).
 - Colors: YELLOW, GOLD, SOOT, BULB, CLARET, COPPER, GOO. Moves: the large lamp swings by 1 degree around its rod (take the bulb along). Free: `goo valve` and `goo drops` of the park work here. The hand wheel is at (0.94, 6.04, −5.4).
 
-### cabinet · 24,000 triangles, 24 meshes
+### cabinet · done, 45,000 triangles, 22 meshes
+
+- Front at x 3.345, strips to x 3.31. The park's empty shelf run (`fit0`) stands inside the case with its edges at x 3.37, so rails, sills and hatches lie in front of them. The sign spans only the far bay (z −5.79…−4.19), so that the whole word shows in the main view and the park's round mark on the wall behind stays visible. The explorers have the park's ten characters (atlas, snorkel, head lamp, spyglass, swimming ring, pilot, headphones, glasses, hat, bundle). Lamp 14 now stands in front of the glass.
 
 - Front x 3.4, z −2.64…−5.77, height 3.0. In the picture: (3.4, 2.98, −4.51) top, (3.4, 2.58, −6.09) and (3.4, 0.79, −6.5) at the far edge. Sign center (3.53, 2.64, −4.83), 2.1 wide. Shelves y 0.84 and 1.49, top 2.18.
 - Parts: claret case with rounded corners and brass edge, sign board in violet with `NIGHTSILK` in thick ivory-to-teal letters that melt into drops, a glass drop below it, a chain of small amber bulbs along the crown, two bays by two rows with lit back, ten goo explorers (round bodies, feelers, big eyes, in pink, teal and amber, each with its own small thing in hand), glass, light bars under each shelf, six amber hatches below with the explorers' faces and a round lock.
@@ -115,7 +123,9 @@ Budget for the room: 260,000 triangles, 170 meshes. With eight pieces finished a
 - Parts: the stand as a banded drum with barred port lamp (lamp 8) under the park's name plate `Geyser`, which stays in its place, two large cups and a crooked tower of small ones, striped paper with splat marks and rolled rims, Geyser on top with crest, face and one lifted cup, goo that runs over one rim.
 - Colors: CARD, STRIPE, IRON, COPPER, GOO. Geyser is a part of its own named `geyser`, so that the park can move it along with `fig_geyser_pipe` when a cart knocks it. Moves: he lifts the cup, the crest bobs. Free: the walkway from x −2.6. Cup and plate must not take the clicks: no new touch area.
 
-### stories · 16,000 triangles, 20 meshes
+### stories · done, 33,000 triangles, 28 meshes
+
+- The chest is left out: the shelf run below its place ends at y 1.55 and holds goods in the game. The bucket is larger than first noted, as in the picture: radius 0.2, height 0.39, center (1.885, −3.6). The tray reaches to x 2.05.
 
 - **Pim the Scout** on a round brass stand: feet (1.76, 0.72, −4.6), head top y 1.19, flag (2.11, 1.19, −4.6), stand 0.28 radius from y 0.44 to 0.7. One arm up, flag in the other.
 - **Mop and bucket** on a steel tray over the trough: bucket (1.96, 0.45, −3.57), 0.3 high, 0.16 radius, mop head (1.55, 0.45, −3.57), top of the handle (1.92, 1.63, −3.5). Tray x 0.75…2.0, z −3.2…−3.9, top y 0.46. Goo runs over the bucket's rim.
@@ -124,7 +134,19 @@ Budget for the room: 260,000 triangles, 170 meshes. With eight pieces finished a
 - **Chest** in violet with brass bands on top of the shelf run only if nothing of `fit0` is there, about (3.2, 2.0, −7.5).
 - Colors: YELLOW and PLUM as `rubber`, TIMBER, GOLD, `steel` with DARK_IRON, CARD for the mop's cords, GOO. Moves: the flag waves, the board swings by 1 degree. Free: walkway, crossing plates, name plates.
 
+### gloop · done, 23,000 triangles, 26 meshes
+
+- **Big Gloop** in his goo press on an eight-sided stand of iron and copper at (−2.4, −0.6), same place, pose, size and colors as the park's figure `fig_big_gloop_pipe`. The name plate of the old stand stays at x −1.18.
+- Also the stands under Wrack (z −7.6) and Plasmo (z −11.8), x −3.14, as large as the old ones, with their old name plates in front.
+
+### aisle · done, 12,000 triangles, 14 meshes
+
+- Iron panels, pipes and a claret post on the east wall, z −6…−13, and a frame with dark violet boards round the shelf run at x 3.24…4.16, z −6.9…−9.9. Boards keep their height and depth: the skins are 2 mm.
+
 ## For the move into the park
+
+- Hide the picture of `fig_big_gloop_pipe`, `podium_pipe` and of the plinths at z −7.6 and −11.8 up to x −2.66, but keep name plates, touch areas and falls.
+- The park's ribbons for the smell of wet stone (`moves0`, `smell`) are hidden on the workbench. One soft ribbon beside the monster's ear (`wisp`) takes their place in the picture.
 
 - `index.mjs` has `CLEAR`, `STAYS` and `INSIDE`. The `water` sheets of `settling-run.mjs` are not in the frozen room, but must go too.
 - `goo jaw` and `Goo Sluice · lump` move by the hour: link the act to the part `jaw`. The old Geyser is an instance of `fig_geyser_pipe`: hide its picture, keep its touch area and its fall.

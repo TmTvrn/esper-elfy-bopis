@@ -47,17 +47,25 @@ function band(s, line) {
     }),
     lay = (outline, y) => sweep(outline, frames.map(({at, n, w}) => ({at: [at[0], y, at[2]], u: n.map(c => c * w), v: DOWN})), {open: true})
   s.add('enamel', lay([[1.32, -0.05], [1.26, 0.012], [-1.26, 0.012], [-1.32, -0.05]], FIELD), {smooth: 30, ...BOTTLE})
-  s.add('enamel', lay([[1, 0], [0.98, 0.03], [0.6, 0.046], [-0.6, 0.046], [-0.98, 0.03], [-1, 0]], FIELD - 0.008), {smooth: 30, ...SPIRAL})
+  s.add('enamel', lay([[1, 0], [0.97, 0.034], [0.72, 0.062], [0.3, 0.072], [-0.3, 0.072], [-0.72, 0.062], [-0.97, 0.034], [-1, 0]], FIELD - 0.008), {smooth: 60, ...SPIRAL})
   for (const q of [-1, 1]) s.add('brass', lay([[q * 0.86, 0.03], [q * 0.93, 0.052], [q * 1.04, 0.02]], FIELD - 0.008), BRASS)
 }
-/** An opal in its setting: a folded glass star of twelve cuts, and a brass ring. */
-function jewel(s, x, z, r, y = FIELD - 0.05) {
+/** An opal in its setting: a pleated dome of glass, low in a rolled brass ring. The small ones are a plain cut stone. */
+function jewel(s, x, z, r, y = FIELD - 0.074) {
   const pos = [],
-    rim = i => [x + r * 0.9 * Math.cos((i / 12) * TAU), y - (i % 2 ? 0.004 : 0.016), z + r * 0.9 * Math.sin((i / 12) * TAU)]
-  for (let i = 0; i < 12; i++) pos.push(x, y - 0.022, z, ...rim(i), ...rim(i + 1))
+    big = r > 0.055,
+    cuts = big ? 12 : 8,
+    at = (k, i, d) => [x + r * k * Math.cos((i / cuts) * TAU), y - d, z + r * k * Math.sin((i / cuts) * TAU)]
+  for (let i = 0; i < cuts; i++) {
+    if (!big) pos.push(x, y - 0.022, z, ...at(0.96, i, 0.004), ...at(0.96, i + 1, 0.004))
+    else {
+      const [a, b] = [at(0.52, i, i % 2 ? 0.034 : 0.024), at(0.52, i + 1, i % 2 ? 0.024 : 0.034)],
+        [c, d] = [at(0.96, i, 0), at(0.96, i + 1, 0)]
+      pos.push(x, y - 0.034, z, ...a, ...b, ...a, ...c, ...b, ...b, ...c, ...d)
+    }
+  }
   s.add('lamp', new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3)), OPAL)
-  const n = r > 0.05 ? 10 : 6
-  s.add('brass', turned([[r * 1.2, 0], [r * 1.08, 0.022], [r * 0.86, 0.012]], n), {at: [x, y + 0.004, z], turn: [PI, 0, 0], ...BRASS})
+  s.add('brass', turned([[r * 1.22, -0.006], [r * 1.08, 0.024], [r * 0.92, 0.012]], r > 0.08 ? 14 : big ? 10 : 5), {at: [x, y + 0.004, z], turn: [PI, 0, 0], ...BRASS})
 }
 /** Jewels along a band, as far apart as they are large. */
 function jewels(s, line) {
@@ -70,7 +78,7 @@ function jewels(s, line) {
     while (at < l) {
       const t = at / l,
         w = w0 + (w1 - w0) * t
-      if (w > 0.042) jewel(s, x0 + (x1 - x0) * t, z0 + (z1 - z0) * t, w * 0.6)
+      if (w > 0.042) jewel(s, x0 + (x1 - x0) * t, z0 + (z1 - z0) * t, w * 0.64)
       at += Math.max(0.135, w * 2.75)
     }
     gap = at - l
@@ -92,8 +100,8 @@ function clamp(s, [x, z, w], [u, v]) {
 }
 /** One lacquered plate, a little hollow like the inside of a lid. */
 function plate(x0, x1, z0, z1) {
-  const n = 8,
-    m = 8,
+  const n = 6,
+    m = 6,
     pos = [],
     at = (i, j) => {
       const [u, v] = [(i / n) * 2 - 1, (j / m) * 2 - 1]
@@ -110,7 +118,7 @@ export function build() {
   // fields
   const cuts = [-4, ...BEAMS.flatMap(x => [x - 0.15, x + 0.15]), 7]
   for (let i = 0; i < cuts.length; i += 2)
-    for (const [z0, z1] of [[0.34, -2.43], [-2.442, -4.94], [-4.952, -7.3]]) s.add('enamel', plate(cuts[i], cuts[i + 1], z0, z1), {smooth: 40, ...LACQUER})
+    for (const [z0, z1] of [[0.34, -2.43], [-2.442, -4.94], [-4.952, -7.3]]) s.add('enamel', plate(cuts[i], cuts[i + 1], z0, z1), {smooth: 40, ...LACQUER, k: [0.45]}) // old lacquer: clouds, hairlines, a few flecks of gold
   s.add('enamel', block(11, 0.03, 7.7, 0.004), {at: [1.5, 4.785, -3.5], ...BOTTLE}) // behind the seams
   for (const z of [-2.436, -4.946]) s.add('brass', mold([[-0.02, 0.03], [-0.02, -0.004], [-0.008, -0.012], [0.008, -0.012], [0.02, -0.004], [0.02, 0.03]], [-4, FIELD, z], [7, FIELD, z], [0, 0, 1]), OLD_BRASS)
   // springs
@@ -130,8 +138,8 @@ export function build() {
   const side = q => [[q * 0.1, 4.8], [q * 0.1, 4.545], [q * 0.115, 4.524], [q * 0.135, 4.524], [q * 0.142, 4.555], [q * 0.158, 4.562], [q * 0.165, 4.59], [q * 0.182, 4.598], [q * 0.19, 4.64], [q * 0.205, 4.655], [q * 0.205, 4.8]]
   for (const x of BEAMS) {
     const ends = [0.33, -7.05].map(z => ({at: [x, 0, z], u: [1, 0, 0], v: [0, 1, 0]}))
-    for (const q of [-1, 1]) s.add('brass', sweep(side(q), ends), OLD_BRASS)
-    s.add('wood', sweep([[-0.11, 4.8], [-0.11, 4.548], [-0.06, 4.548], [-0.052, 4.558], [0.052, 4.558], [0.06, 4.548], [0.11, 4.548], [0.11, 4.8]], ends), {along: 'z', ...TIMBER})
+    for (const q of [-1, 1]) s.add('brass', sweep(side(q), ends), BRASS)
+    s.add('wood', sweep([[-0.11, 4.8], [-0.11, 4.548], [-0.06, 4.548], [-0.052, 4.558], [0.052, 4.558], [0.06, 4.548], [0.11, 4.548], [0.11, 4.8]], ends), {along: 'z', ...TIMBER, gloss: 0.5})
     for (let z = 0.02; z > -6.8; z -= 0.56) jewel(s, x, z, 0.036, 4.552)
     for (const z of [0.16, -2.436, -4.946]) {
       s.add('brass', block(0.44, 0.05, 0.09, 0.014), {at: [x, 4.53, z], ...OLD_BRASS}) // straps with rivets where the beam was joined

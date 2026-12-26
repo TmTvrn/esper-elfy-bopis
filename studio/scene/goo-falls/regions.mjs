@@ -1,6 +1,6 @@
 // Which part of the picture each piece is responsible for, and what it takes away from the old room as soon as it is `ready`. Words: little-lagoon/regions.mjs.
 // Guests of the park who happened to stand here when the room was frozen. They walk on in the game. The four figures on their stands stay.
-export const GUESTS = {only: /fig_|people|Light shafts/, not: /host |fig_(geyser|wrack|plasmo|big_gloop)/}
+export const GUESTS = {only: /fig_|people|Light shafts|^:moves0>smell/, not: /host |fig_(geyser|wrack|plasmo|big_gloop)/}
 // What stays wherever a box reaches it: figures, stands, products, shelves, logos, park signs and things a guest can use.
 export const KEEP = /people|fig_|plinth_|podium_|map_|bin|safety|signs_|perch|fit0|packs|logo|details0|Mondomold|Mothgoo|Quantum|spout_|jelly_|Goo Sluice · end wall|streets|structure|artToys|toys30|curio0|lagoon0/
 const OLD = /sluice0|goo0|moves0|water|glow/ // the old hall, its goo and what drips
@@ -18,5 +18,7 @@ export const REGIONS = {
   nightsilk: {crop: [[0.6, 0.47, 0.88, 1]], focus: [0.5, 0, -7, 2.3, 2.8, -3], from: [[-0.4, 0.2], [0.6, 0.3], [-1.3, 0.2], [2.6, 0.3]], replaces: [{box: [0.45, -0.05, -14.3, 2.5, 4.6, -0.5], only: /Nightsilk/}, box([0.45, 0.02, -13.7, 2.3, 2.9, -0.7])]},
   cabinet: {crop: [[0.88, 0.33, 1, 0.92]], focus: [3.2, 0, -5.9, 4.3, 3.3, -2.5], from: [[-1.57, 0.05], [-1, 0.2], [-2.1, 0.2], [-1.57, 0.7]], replaces: [{box: [2.9, -0.05, -5.95, 4.3, 3.75, -2.4], only: /Nightsilk/}, box([3.1, -0.05, -5.9, 4.3, 3.75, -2.45])]},
   cups: {crop: [[0.16, 0.54, 0.3, 0.98]], focus: [-3.8, 0, -4.1, -2.5, 2.2, -2.7], from: [[0.75, 0.1], [0, 0.1], [1.6, 0.2], [3.6, 0.2]], replaces: [{only: /fig_geyser/}, {box: [-3.8, 0, -4.2, -2.4, 0.62, -2.7], only: /plinth_/}]},
+  gloop: {crop: [[0, 0.5, 0.2, 1]], focus: [-3.7, 0, -1.9, -1.1, 2.5, 0.7], from: [[1.57, 0.1], [0.8, 0.2], [2.4, 0.2], [-1.2, 0.3]], replaces: [{box: [-3.8, 0, -2, -1.195, 2.6, 0.8], only: /podium_pipe|fig_big_gloop/}, {box: [-3.8, 0, -12.6, -2.66, 0.6, -7], only: /plinth_/}]},
+  aisle: {crop: [[0.74, 0.4, 0.94, 0.75]], focus: [3.1, 0, -13, 4.3, 4.6, -5.8], from: [[-1.57, 0.05], [-1, 0.15], [-2.1, 0.15], [-1.57, 0.6]], replaces: []},
   stories: {crop: [[0, 0.8, 0.17, 1], [0.77, 0.6, 0.97, 0.98], [0.76, 0.33, 0.9, 0.5]], focus: [1.2, 0.3, -5, 2.4, 2.1, -3], from: [[0, 0.15], [0.7, 0.3], [-0.7, 0.3], [2.6, 0.3]], replaces: []},
 }

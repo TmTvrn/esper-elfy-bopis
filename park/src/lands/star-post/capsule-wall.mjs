@@ -49,10 +49,12 @@ export function buildCapsuleWall() {
   dispatch(metal, glass)
   postmaster(metal, glass, prints)
   // Local helpers: f = forward from the wall's back plane (west is forward), z = plan north, y = height above the level origin.
-  const P = (k, f, y, z, sx, sy, sz, c, rx = 0, ry = 0, rz = 0, lit = false) => put(k, XB - f, y, z, sx, sy, sz, c, rx, ry, rz, lit)
+  // What shines by itself here is old gold in lamp light: brighter, the shelves would outshine the planet machine in front of them.
+  const calm = {[GOLD]: '#a86e22', [shine]: '#c8944a', '#ffe9ad': '#94643a', '#f3ecff': '#b8a294', '#ffb040': '#a8641c'},
+    P = (k, f, y, z, sx, sy, sz, c, rx = 0, ry = 0, rz = 0, lit = false) => put(k, XB - f, y, z, sx, sy, sz, (lit && calm[c]) || c, rx, ry, rz, lit)
   // A disc whose axis runs along x (a face plate on a west-facing surface): radius r, thickness t.
   const disc = (f, y, z, r, t, c, lit = false) => {
-    if (r > 0.055) return put('post', XB - f, y, z, r, t, r, c, 0, 0, PI / 2, lit)
+    if (r > 0.055) return P('post', f, y, z, r, t, r, c, 0, 0, PI / 2, lit)
     turn(
       metal,
       (d, u, v) => [XB - f - d, y + u, z + v],
@@ -72,10 +74,10 @@ export function buildCapsuleWall() {
   // The lit chiller panel and the cans of S1/W are food-era leftovers; this panel stands in front and hides them completely.
   const tiers = [Y, Y + 0.84, Y + 1.68],
     TOP = Y + 2.42
-  const tint = ['#fffaf0', '#f4fff8', '#faf4ff']
+  const tint = ['#7a4428', '#6c3a30', '#744a2c'] // warm wood in lamp light: a white wall would outshine the planet machine
   shadow(metal, XB - 0.32, 6, 0.72, 9.08, 0.11)
   tiers.forEach((yt, t) => P('box', 0.015, yt + 0.42, 6, 0.03, 0.84, 9.0, tint[t], 0, 0, 0, true))
-  P('box', 0.015, TOP + 0.03, 6, 0.03, 0.06, 9.0, '#fffaf0', 0, 0, 0, true)
+  P('box', 0.015, TOP + 0.03, 6, 0.03, 0.06, 9.0, '#7a4428', 0, 0, 0, true)
   // Navy-and-brass floor plinth along the capsule wall toe-kick.
   P('box', 0.26, Y + 0.028, 6, 0.52, 0.056, 9.06, deep)
   P('box', 0.525, Y + 0.032, 6, 0.02, 0.032, 9.08, GOLD, 0, 0, 0, true)

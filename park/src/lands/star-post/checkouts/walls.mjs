@@ -3,10 +3,11 @@ import {Set3, T, block, slab, turned, tube, hull, ring, PI} from '../../../style
 import {PLUM as PINK, GOLD, DARK_GOLD, TIMBER, CARTON} from './looks.mjs'
 import {lantern} from './lanterns.mjs'
 import {night} from './night.mjs'
+import {west} from './west.mjs'
 export const ready = true
 export const PIERS = [-3.4, 1.1, 5.6, 10, 14.65, 19.05] // middle of each pier
 export const BAYS = [[-5.9, -3.76], [-3.04, 0.74], [1.46, 5.24], [5.96, 9.64], [15.01, 18.69], [19.41, 22.4]] // windows from x to x
-const PLUM = {...PINK, a: '#604a50', b: '#2a2024', c: '#745e64', scale: 0.45},
+const PLUM = {...PINK, a: '#4e424e', b: '#201a24', c: '#62545e', scale: 0.45},
   FRAME = {a: '#2b3d40', b: '#121a1c', c: '#1d2c30', rough: 0.34, wear: 0.14}, // green paint, nearly black in the evening
   box = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]],
   BACK = [0, PI, 0] // a slab that looks into the room
@@ -44,7 +45,7 @@ export function sparkle(r, high = r * 0.25, waist = 0.24, rays = [1, 0.6]) {
 
 export function build() {
   const s = new Set3('walls'),
-    SHADE = {...PLUM, a: '#58444c', b: '#261c22', c: '#66525a'},
+    SHADE = {...PLUM, a: '#463a46', b: '#1c1620', c: '#54464e'},
     panes = []
   // ---- piers
   for (const x of PIERS) {
@@ -131,5 +132,6 @@ export function build() {
     for (const e of [-1, 1]) s.add('brass', turned([[0.012, 0], [0.009, 0.007], [0, 0.009]], 8), {at: [x + e * 0.148, 1.42, 9.603], turn: [-PI / 2, 0, 0], ...DARK_GOLD})
     if (letter) s.add('paper', block(0.2, 0.012, 0.13, 0.003), {at: [x + 0.012, 1.417, 9.565], turn: [0.16, 0.09, 0.05], ...CARTON, a: '#ecd8b0', c: '#fff4dc'})
   }
+  west(s, {PLUM, SHADE, FRAME})
   return {group: s.finish()}
 }

@@ -115,8 +115,8 @@ export function build() {
     s.add('brass', CAP, {at, ...GOLD, a: '#c27a34', b: '#3c1c0c', rough: 0.13, smooth: 60})
     s.add('wood', TRUNK, {at, turn, ...TIMBER, along: 'y'})
     s.add('brass', FOOT, {at, ...DARK_GOLD, smooth: 60})
-    for (let q = 0; q < 4; q++) {
-      const a = q * 1.57 + 0.4,
+    for (let q = 0; q < 2; q++) {
+      const a = q * 3.14 + 0.4,
         P = (r, y) => [r * Math.sin(a), y, r * Math.cos(a)]
       s.add('wood', tube([P(0.03, 0.27 + 0.03 * (q % 2)), P(0.11, 0.36), P(0.2, 0.42 + 0.03 * (q % 2)), P(0.28, 0.44)], t => 0.021 - 0.011 * t, {n: 4, steps: 3}), {at, turn, ...TIMBER, along: 'y', smooth: 60})
     }
@@ -168,8 +168,8 @@ export function build() {
       [a, b, c] = MID[into],
       at = (y, z = 0) => [p.x - a, p.y + y - b, p.z + z - c]
     parcel(s, {into, at: at(-0.2)}, box, paper, RED, turn)
-    s.add('brass', WHEEL, {into, at: at(0.045), ...GOLD, smooth: 31})
-    s.add('brass', tube([at(0.045, 0.05), at(0.045, -0.035), at(0.0, -0.055), at(-0.07, -0.045), at(-0.12, -0.01), at(-0.155, 0.025), at(-0.19, 0.012), at(-0.18, -0.02)], 0.0095, {n: 12, steps: 14}), {into, ...GOLD, smooth: 31})
+    s.add('brass', WHEEL, {into, at: at(0.045), ...POLE, rough: 0.5, smooth: 31})
+    s.add('brass', tube([at(0.045, 0.05), at(0.045, -0.035), at(0.0, -0.055), at(-0.07, -0.045), at(-0.12, -0.01), at(-0.155, 0.025), at(-0.19, 0.012), at(-0.18, -0.02)], 0.0095, {n: 7, steps: 14}), {into, ...POLE, rough: 0.5, smooth: 31})
   }
   // ---- glass tubes
   for (const [r, pts] of TUBES) {
@@ -178,7 +178,7 @@ export function build() {
       n = Math.round(long * 4),
       open = tube(way.getSpacedPoints(n).map(p => p.toArray()), r, {n: 12, steps: n})
     s.add('glass', open, {a: '#b8a4f0', c: '#e8dcff', k: [0.07], smooth: 60})
-    const collar = turned([[r + 0.003, -0.05], [r + 0.028, -0.036], [r + 0.012, 0], [r + 0.028, 0.036], [r + 0.003, 0.05]], 12),
+    const collar = turned([[r + 0.003, -0.05], [r + 0.028, -0.036], [r + 0.012, 0], [r + 0.028, 0.036], [r + 0.003, 0.05]], 10),
       count = Math.max(2, Math.round(long / 0.9))
     for (let i = 0; i <= count; i++) {
       const u = Math.min(0.995, Math.max(0.005, i / count)),

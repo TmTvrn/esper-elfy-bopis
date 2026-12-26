@@ -18,8 +18,9 @@ const {CAST} = looks,
   pair = fn => [-1, 1].forEach(fn)
 const TRUE = [chalkfiend, honeyknuckle, spiralReef, zippermaw, thumbsquish, coralhammer, keybot],
   HIGH = [0.205, 0.205, 0.19, 0.147, 0.2, 0.2, 0.225], // so that each is about 0.27 m
-  CARD = ['#e8403c', '#2cb4a8', '#9058e8', '#f08a24', '#a04ae0', '#ffc040', '#38b49c'] // the disc on the card behind each
-const Q = 2.7
+  CARD = ['#e8403c', '#2cb4a8', '#9058e8', '#f08a24', '#a04ae0', '#ffc040', '#38b49c'], // the disc on the card behind each
+  BIGGER = [1.12, 1.24, 1.16, 1.14, 1.22, 1.2, 1.16] // they fill their boxes
+const Q = 3.7
 
 // ---------------------------------------------------------------- the round editions: an egg with a face, tiny hands and feet
 const EGG = orb([0, 0.53, 0], [0.46, 0.43, 0.42]),
@@ -37,7 +38,7 @@ const EGG = orb([0, 0.53, 0], [0.46, 0.43, 0.42]),
   oval = (x, y, rx, ry, n = 10) => Array.from({length: n}, (_, i) => [x - rx * Math.sin((i / n) * TAU), y + ry * Math.cos((i / n) * TAU)])
 export const EGGS = [
   put => { // Chalkfiend
-    egg(put, '#262536', '#1a1722', '#343449')
+    egg(put, '#171722', '#100e18', '#262638')
     for (const [x, r] of [[-0.16, 0.12], [0.15, 0.095]]) {
       const p = at(x, 0.68)
       put('gloss', ring(r, 0.022, {n: 14, m: 5}), CAST.chalk, {at: p, turn: [-0.35, x * 1.1, 0]})
@@ -118,6 +119,21 @@ export const EGGS = [
 // ---------------------------------------------------------------- the box
 // The room has sixteen lamps at most and none is left for the strip over each window. So what stands right under a strip is as pale as it would look there.
 const lit = (color, k) => new T.Color(color).multiplyScalar(k)
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t) }
+/** The light of the strip on what stands right under it, x from the middle, y from the foot of the window. */
+const glowing = (x, y) => {
+  const down = Math.max(0, TOP - y),
+    k = Math.exp(-down / 0.045) * Math.exp(-((x / 0.11) ** 2)),
+    soft = Math.exp(-down / 0.17)
+  return new T.Color('#8a4a20').multiplyScalar(2.6).lerp(new T.Color('#f0a050').multiplyScalar(6.5), soft).add(new T.Color('#ffcf8c').multiplyScalar(14 * k))
+}
+/** A standing sheet with enough corners to carry that light. cut: with the cut corners of the hood. */
+function sheet(w, y0, y1, n, m, cut) {
+  const g = new T.PlaneGeometry(w, y1 - y0, n, m).translate(0, (y0 + y1) / 2, 0),
+    P = g.attributes.position
+  if (cut) for (let i = 0; i < P.count; i++) { const over = P.getY(i) - (TOP - CUT); if (over > 0) P.setX(i, P.getX(i) * (1 - (over / CUT) * (CUT / HALF))) }
+  return g
+}
 const HALF = 0.166,
   TOP = 0.468,
   CUT = 0.055,
@@ -131,16 +147,17 @@ export function box(s, x, y, z, who, bare) {
   s.add('vinyl', slab([[-0.125, -0.019], [0.125, -0.019], [0.125, 0.019], [-0.125, 0.019]], 0.005, 0.0015), {at: [x, y + 0.043, z - 0.0135], ...MATTE, tint: '#e2b46a'})
   for (const e of [-1, 1]) s.add('brass', turned([[0.006, 0], [0, 0.004]], 5), {at: [x + e * 0.112, y + 0.043, z - 0.0085], turn: [PI / 2, 0, 0], ...BRASS})
   for (const [a, w] of [[-0.03, 0.05], [0.04, 0.03]]) s.add('vinyl', new T.PlaneGeometry(w, 0.005).translate(0, 0, 0.0005), {at: [x + a, y + 0.044, z - 0.0085], ...MATTE, tint: '#7a4a1c'})
-  // the card behind, with a sun in the color of the figure
-  s.add('vinyl', slab(hood.map(([a, b]) => [a * 0.97, b - 0.004]).reverse(), 0.004, 0.001), {at: [x, y, back - 0.016], ...MATTE, tint: (a, b) => lit(b > 0.3 ? '#ffc070' : '#c87838', b > 0.3 ? 4.5 : 1.6)})
-  if (!bare) s.add('vinyl', turned([[0.118, 0.003], [0, 0.003]], 18).rotateX(PI / 2), {at: [x, y + 0.27, back - 0.0125], ...MATTE, tint: () => lit(CARD[who], 2.4)})
+  // the card behind: the strip burns on its upper edge, and it falls off to brown
+  s.add('vinyl', sheet(0.322, 0.077, TOP - 0.004, 6, 9, true), {at: [x, y, back - 0.012], ...MATTE, tint: glowing})
+  // its sides, the same
+  for (const e of [-1, 1]) s.add('vinyl', sheet(0.17, 0.077, TOP - CUT - 0.004, 1, 6).rotateY((-e * PI) / 2), {at: [x + e * (HALF - 0.004), y, z - 0.115], ...MATTE, tint: (a, b) => glowing(0.12, b)})
+  if (!bare) s.add('vinyl', turned([[0.105, 0.002], [0, 0.002]], 18).rotateX(PI / 2), {at: [x, y + 0.27, back - 0.0115], ...MATTE, tint: (a, b) => new T.Color(CARD[who]).multiplyScalar(0.7 + 1.6 * smooth(-0.09, 0.12, b)).lerp(glowing(a, b + 0.27), 0.3)})
   // the clear hood with cut corners, its edges bound in foil
   const F = hood.map(q => p(q, front)),
     G = hood.map(([a, b]) => p([a * 0.86, b === 0.075 ? b : b - 0.014], z - 0.002)),
     B = hood.map(q => p(q, back))
-  s.add('glass', hull([...F, ...G, ...B]), {...looks.CLEAR, k: [0.02], gloss: 0.3, wear: 0})
-  s.add('brass', tube(G, 0.0032, {n: 3, straight: true}), BRASS)
-  for (const i of [1, 2, 3, 4]) s.add('brass', tube([G[i], F[i], B[i]], 0.0026, {n: 3, straight: true}), BRASS)
+  s.add('glass', hull([...F, ...G, ...B]), {...looks.CLEAR, k: [0.02], gloss: 0.3, wear: 0, scale: 400})
+  for (const [i, line] of [G, ...[1, 2, 3, 4].map(i => [G[i], F[i], B[i]])].entries()) s.add('vinyl', tube(line, i ? 0.0026 : 0.0036, {n: 3, straight: true}), {...MATTE, tint: (a, b) => lit('#ffdcb0', 0.4 + 3.2 * smooth(y + 0.2, y + TOP, b))}) // cut edges of thick acrylic, which carry the light
 }
 export function build() {
   const s = new Set3('editions')
@@ -154,7 +171,7 @@ export function build() {
         none = column === 7
       box(s, x, y, z, who, none)
       const turn = turns[(column + row * 4) % 15],
-        place = (dx, dz, k, a = turn, size = HIGH[who]) => stage(s, {at: [x + dx, up, mid + dz], turn: [0, a, 0], size: [size * k, size * k, size * k * 0.86], crush: k === 1 ? 0.07 : 0.1, least: k === 1 ? 0.06 : 0.09})
+        place = (dx, dz, k, a = turn, size = HIGH[who] * BIGGER[who]) => stage(s, {at: [x + dx, up, mid + dz], turn: [0, a, 0], size: [size * k * 1.08, size * k * 1.08, size * k * 0.78], crush: k === 1 ? 0.14 : 0.19, least: k === 1 ? 0.1 : 0.15})
       if (none) {
         s.add('brass', turned([[0.125, 0], [0.13, 0.006], [0.13, 0.022], [0.12, 0.03], [0.112, 0.03]], 24), {at: [x, up, mid], size: [1, 1, 0.66], ...BRASS})
         s.add('vinyl', turned([[0.115, 0.026], [0.1, 0.038], [0.02, 0.034], [0, 0.034]], 20), {at: [x, up, mid], size: [1, 1, 0.66], ...MATTE, tint: '#8c1230'})
@@ -164,12 +181,12 @@ export function build() {
         return
       }
       const round = column < 7 ? column % 2 === 0 : column % 2 === 1
-      if (round) EGGS[who](place(0, 0.005, 1, turn * 1.4, 0.262))
+      if (round) EGGS[who](place(0, 0.005, 1, turn * 1.4, 0.284))
       else if (row) TRUE[who](place(0, 0, 1), Q)
       else {
         // the true one in the middle, on both sides of it the two smallest eggs of the series
-        TRUE[who](place(0, -0.03, 0.96, turn), 3.4)
-        for (const e of [-1, 1]) EGGS[who](stage(s, {at: [x + e * 0.1, up, mid + 0.04], turn: [0, -e * 0.35, 0], size: [0.135, 0.135, 0.125], crush: 0.13, least: 0.13}))
+        TRUE[who](place(0, -0.03, 0.96, turn), 4)
+        for (const e of [-1, 1]) EGGS[who](stage(s, {at: [x + e * 0.1, up, mid + 0.04], turn: [0, -e * 0.35, 0], size: [0.135, 0.135, 0.125], crush: 0.16, least: 0.14}))
       }
     })
   return {group: s.finish()}

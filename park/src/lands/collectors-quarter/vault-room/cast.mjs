@@ -19,7 +19,7 @@ export function stage(s, {at, turn = [0, 0, 0], size = 1, crush, least = 0, ...m
       const put = (name, shape, color, o = {}) => {
         if (least && size3(shape) < least) return
         const [material, look] = LOOKS[name] ?? [name, {smooth: 40, ...color}]
-        s.add(material, crush ? crushed(shape, crush) : shape, {...look, ...(LOOKS[name] && {tint: color}), ...more, ...o, matrix})
+        s.add(material, crush && name !== 'eye' ? crushed(shape, crush) : shape, {...look, ...(LOOKS[name] && {tint: color}), ...more, ...o, matrix})
       }
       /** The same, for parts that turn together around `at`. */
       put.turned = (at, turn) => make(matrix.clone().multiply(new T.Matrix4().compose(new T.Vector3(...at), new T.Quaternion().setFromEuler(new T.Euler(...turn, 'YXZ')), new T.Vector3(1, 1, 1))).multiply(new T.Matrix4().makeTranslation(...at.map(v => -v))))

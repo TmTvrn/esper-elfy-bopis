@@ -97,7 +97,7 @@ export function build() {
     round('enamel', [[1.462, 2.592], [1.47, 2.6], [1.47, 2.91], [1.462, 2.918]], INK, 26, arc)
     for (const y of [2.612, 2.888]) round('brass', [[1.468, y], [1.479, y + 0.003], [1.468, y + 0.009]], GOLD, 26, arc)
     if (turn === FACE) s.add('brass', bend(back.solid, 1.47), {matrix: on(turn, 1.47, 2.75), ...GOLD, a: '#c07c28', b: '#5a2c0c', ...SM})
-    s.add('enamel', bend(w.solid, 1.5), {matrix: on(turn, 1.496, 2.75), ...GILT, ...SM})
+    s.add('enamel', bend(w.solid, 1.5), {matrix: on(turn, 1.496, 2.75), ...GILT, a: '#ffdc94', b: '#a86a24', c: '#fff0c0', ...SM})
     // the ends of the plate: a cast post with bolts, and three letter fins that ride on it
     for (const e of [-1, 1]) {
       const M = P(e * HALF * 1.47, 2.755)

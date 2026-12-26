@@ -101,19 +101,21 @@ function cut([outline, hole], sx, sy, x, z0, z1, bevel, inset = 0) {
   for (const f of faces) for (const i of f) pos.push(top[i].x, top[i].y, z1)
   return new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3))
 }
+/** The faces of the letters: paler than any paint, as if the lamps below shone on them. */
+const FACE_ = {smooth: 35, a: '#ffffff', b: '#a08a6c', c: '#ffffff', coat: 0.6, rough: 0.3, wear: 0.1, tint: () => new T.Color('#ffe8c4').multiplyScalar(1.9)}
 function word(s, text, a0, a1) {
   const wide = c => Math.max(...GLYPH[c][0].map(p => p[0])),
-    gap = text === 'VAULT' ? 0.02 : 0.06, // V, A, L and T lean into each other
-    all = [...text].reduce((l, c) => l + wide(c) + gap, -gap),
+    gap = i => (i < text.length - 1 ? {FI: 0.1, VA: -0.13, AU: 0.03, UL: 0.07, LT: -0.07}[text.slice(i, i + 2)] ?? 0.06 : 0), // V, A, L and T lean into each other
+    all = [...text].reduce((l, c, i) => l + wide(c) + gap(i), 0),
     high = 0.352,
     k = (far(a1) - far(a0)) / all
   let x = 0
-  for (const c of text) {
+  for (const [i, c] of [...text].entries()) {
     const put = (material, z0, z1, bevel, inset, look) => s.add(material, round(cut(GLYPH[c], k, high, x, z0, z1, bevel, inset), a0, LOW + 0.066), look)
     put('brass', -0.006, 0.048, 0.007, 0, BRASS)
     put('enamel', 0.044, 0.055, 0.003, 0.008, {smooth: 35, ...CREAM, wear: 0.12})
-    put('enamel', 0.054, 0.0595, 0.0025, 0.0155, {smooth: 35, ...CREAM, wear: 0.12})
-    x += (wide(c) + gap) * k
+    put('vinyl', 0.054, 0.0595, 0.0025, 0.0155, FACE_)
+    x += (wide(c) + gap(i)) * k
   }
 }
 /** A four-point spark with ridges, r to its long tip. */
@@ -242,15 +244,15 @@ export function build() {
     whole = [...hook(-1).reverse(), ...middle.slice(1, -1), ...hook(1)]
   s.add('brass', sweep(lower, whole), BRASS)
   s.add('brass', run(upper, -1.2, 1.2, 46), BRASS)
-  for (const a of [-1.02, -0.52, EYE, 0.34, 0.8, 1.06]) joint(s, a, lower.slice(5, 13), 3.84, 0.094)
-  for (const a of [-0.72, 0.55, 1.0]) joint(s, a, upper.slice(5, 11), 4.5, 0.082)
+  for (const a of [-1.02, 1.06]) joint(s, a, lower.slice(5, 13), 3.84, 0.094)
+  for (const a of [-1.0, 1.0]) joint(s, a, upper.slice(5, 11), 4.5, 0.082)
   for (const [a, y, l] of [[-1.2, 4.48, 0.085], [1.2, 4.48, 0.085]]) s.add('brass', turned([[0, -l], [0.05, -l * 0.9], [0.08, -l * 0.5], [0.088, 0], [0.08, l * 0.5], [0.05, l * 0.9], [0, l]], 14), {at: drum(a, y, 0.01), ...OLD_BRASS})
   for (const e of [whole[0], whole.at(-1)]) s.add('brass', turned([[0, 3.742], [0.09, 3.742], [0.106, 3.76], [0.1, 3.78], [0.1, 3.94], [0.106, 3.955], [0.06, 3.97], [0.034, 4.0], [0.03, 4.5], [0, 4.5]], 18), {at: [e.at[0], 0, e.at[2]], ...OLD_BRASS})
   scroll(s, FROM, -1)
   scroll(s, TO, 1)
   word(s, 'FIGURE', -0.835, -0.215)
   word(s, 'VAULT', 0.03, 0.635)
-  for (const [a, y] of [[-0.965, 4.175], [0.775, 4.175]]) s.add('brass', round(star(0.15, 0.034), a, y, 0.012), {...looks.BRASS, smooth: 0})
+  for (const [a, y] of [[-0.965, 4.175], [0.775, 4.175]]) s.add('brass', round(star(0.17, 0.045), a, y, 0.03), {...looks.BRASS, smooth: 0})
   // stardust in the enamel: tiny brass pins
   ;[[-1.05, 4.33, 2], [-0.89, 4.02, 1], [-0.54, 4.385, 1], [-0.32, 3.985, 1], [-0.23, 4.1, 2], [0.04, 4.0, 2], [0.18, 4.01, 1], [0.40, 4.39, 1], [0.70, 4.0, 2], [0.73, 4.36, 1], [0.92, 4.33, 2], [0.96, 4.04, 1], [1.05, 4.2, 1]].forEach(([a, y, k]) => s.add('brass', round(turned([[0.004 * k, 0], [0.0025 * k, 0.003], [0, 0.0035]], 5).rotateX(PI / 2), a, y, 0.002), BRASS))
   emblem(s)

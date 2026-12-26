@@ -48,9 +48,12 @@ Mood: warm in the windows and under the hoods, green gloom above, violet in the 
 The room lives from its own lamps. In `light.mjs`, `park` 0.22 takes away most of the park's soft light, `behind` is the dark color that stands in the mirror at the open sides, `mirror` lets brass reflect the room (0.8) and lacquer and stone hardly (0.16), `glint` puts long bright windows into metal. `coat` does nothing on `enamel` and `resin`; use `gloss` there. New colors in `looks.mjs`: TIMBER for dark wood.
 `parts.mjs` holds shapes for all pieces: `sweep`, `mold`, `arch`, `folds`, `banner`, `lantern`, `spark`, `keyhole`, `stud`. Give all brass `smooth: 35`, then it is one mesh.
 A piece that is not ready is left out and the old thing of the park stands there. To see the rough boxes, set `ready = true` for a while and set it back before you commit.
-The lamps are fixed in `light.mjs` (16, all used). Bulbs: crown (1.5, 3.95, -4.15); hoods at bay x, y 3.8 (hero 4.2), z -6.5; light strips over the windows (-0.5 / 1.5 / 3.5, 1.5, -3.12) and (1.5, 0.92, -3.1); west lanterns (-3.45, 3.45, -4.1) and (-3.62, 2.7, -5.16); violet over the giants (6.55, 3.75, -3.75); way out (6.4, 3.3, -6.6).
-Whole room at most 260,000 triangles, 170 meshes. The first eight pieces are built and use 206,000 triangles and 119 meshes. **That leaves 54,000 and 51 for the last four: about 14,000 triangles and 12 meshes each for `hero`, `trio`, `troupe` and `editions`**, less than their old budgets below. Different `smooth` no longer costs a mesh, only a different material or color does.
-Brass: BRASS is polished gold, OLD_BRASS its darker brother. Both have clouds of tarnish (`k`), so large smooth pieces do not look like plastic. A `lamp` whose fourth number `k` is 1 gets no halo (MINT).
+The lamps are fixed in `light.mjs` (16, all used). Bulbs: crown (1.5, 3.95, -4.15); hoods at bay x, y 3.8 (hero 4.2), z -6.5; light strips over the windows (-0.95 / 0.68 / 2.32 / 3.95, 1.2, -2.88), one set for both rows; west lanterns (-3.45, 3.45, -4.1) and (-3.62, 2.7, -5.16); mauve over the giants (6.55, 3.75, -3.75); behind the hero a ring of light in the sun (1.5, 3.02, -6.93). The lantern at the way out only glows.
+All twelve pieces are built and the room stands in the park (`finished-rooms.mjs`): 346,000 triangles, 168 meshes. The meshes are within the limit of 170, the triangles are over the aim of 260,000. To save some, start with `editions` (61,000: `crush` and `least` in its `place()`), `ceiling` (47,000), `crown` (31,000) and `west` (29,000).
+Figures: `cast.mjs` holds what all of them share. `stage()` gives `put('gloss' | 'matte' | 'eye', shape, color)`, where every color is a tint, so a figure of twenty colors is three meshes. `print()` lays a flat outline on a sculpted body, `cuff()`, `eye()`, `horn()`, `bean()` do the rest. One function draws both the star and its small edition; `q` is how coarse, `STAR` the coarseness on the gallery.
+Floor: `calm: 0.03` in GREEN_STONE and VIOLET_STONE all but takes away the streaks of the lamps, which stood as pale patches before the cabinet, and `veil: 0.05` lets the lens mirror the real room in it, sharp and dark. `coat` does nothing there. The rails, foot and ends of the cabinet are BRONZE, the darkest brass, between thin BRASS lines; the posts stay NIGHT. Brighter rails turn mustard or look like planks. The light in the boxes is painted: `glowing(x, y)` in editions.mjs is the glow under the strip, on a sheet with enough corners to carry it.
+Color: `shade` in LENS lifts blue in the dark parts. Without it the whole room turns yellow (the picture has almost twice as much blue). A row of enamel pins along the back of the board hides the bare rear shelf, and a short curtain (down to y 2.16) in the way out hides the sky.
+Brass: BRASS is polished yellow gold, OLD_BRASS its darker brother. Both have clouds of tarnish (`k`), so large smooth pieces do not look like plastic. A `lamp` whose fourth number `k` is 1 gets no halo (MINT).
 
 ## The pieces
 
@@ -114,24 +117,26 @@ As built: the wine drums of the pedestals hang down over the edge of the deck to
 - A brass hoop behind each figure as a tall oval arch, thin glass in it, behind the hero a sunburst of flat brass rays in two tones, r 0.75, middle (1.5, 3.5, -7.05). Spot (.525,.45).
 - Free: x > 5.8 below y 3.2.
 
-### 9 `hero` · Zippermaw (18,000 tris, 13 meshes) · refs/zippermaw.webp
+### 9 `hero` · Zippermaw (built: 15,900 tris, 8 meshes) · refs/zippermaw.webp
+As built: 1.86 to the skull, because the hood hangs at 4.26. Throat and belly glow, he breathes. The eye does not move yet.
 - Feet `stand(3)` = (1.5, 2.36, -6.6), 2.0 high to the eye's top, horns to y 4.62 at most, clear of the hood at (1.5, 4.26, -6.56): horns go left, right and behind. Hands to x 0.75 and 2.35. Spots: feet (.525,.60), hands (.465,.44) (.58,.44), eye (.525,.41), belly (.525,.52).
 - Identity: one giant green eye, roaring mouth with 4 + 4 thick fangs and a tongue, five horns with cream and red bands, orange belly lamp in a 12-ray sun, ribbed rubber body, steel zipper down the back, three round cream claws on each foot and hand. As in the picture the head is vermilion and shiny, the body dark petrol and matte, with zigzag masks at wrists and ankles. Arms thrown up: he loves being looked at. The belly glows (`lamp`, furnace color, k 1).
 - Moves: a breath (2 percent), the belly pulses, the eye looks at the guest.
 
-### 10 `trio` · Chalkfiend, Honeyknuckle, Spiral Reef (20,000 tris, 15 meshes) · refs of the same names
+### 10 `trio` · Chalkfiend, Honeyknuckle, Spiral Reef (built: 19,300 tris, 5 meshes) · refs of the same names
 - Feet `stand(0)` (-2.25, 2.46, -6.75), `stand(1)` (-1.16), `stand(2)` (-0.07). 1.35, 1.35 and 1.45 high, at most 1.0 wide with arms. Spots: (.29,.50) (.365,.50) (.435,.50).
 - Chalkfiend: chipped slate wedge, stub of white chalk on top, large and small chalk ring eyes, zigzag grin, doodles (rainbow, spark, spiral, cross) as raised chalk lines, blocky hands up.
 - Honeyknuckle: amber body and head in two glossy domes, two teal goggles with a brass bridge, bone knuckle hands, dark legs, bone boots, the large brass key across the belly.
 - Spiral Reef: pale blue, large black eyes, small smile, crown of 11 open lace loops from ice to lilac, chest spiral with a green stone, cobalt gloves; waves shyly.
 
-### 11 `troupe` · Thumbsquish, Coralhammer, Twinhead Keybot (20,000 tris, 15 meshes) · refs, and the picture for the last
+### 11 `troupe` · Thumbsquish, Coralhammer, Twinhead Keybot (built: 23,300 tris, 9 meshes) · refs, and the picture for the last
 - Feet `stand(4)` (3.07, 2.46, -6.75), `stand(5)` (4.16), `stand(6)` (5.25). 1.4, 1.35 and 1.2 high. The wheel covers part of Thumbsquish (x up to 2.75 at his depth), so his eyes must stand above y 3.2. Spots: (.61,.48) (.665,.50) (.735,.51).
 - Thumbsquish: lime lump, three stalks of different height with violet lids, two square teeth, violet spots, curled banded tail, both hands wrung before the chest.
 - Coralhammer: coral-red knobbly armor on gray joints, a broad overhanging hammer brow (in the picture it became a cap: no real cap, no uniform), dark visor slit with teal light, bone teeth, one arm a heavy hammer, claw toes.
 - Twinhead Keybot: brass kettle on four legs with eye-and-keyhole hatch and a large wind-up ring on the right, two lavender heads with crooked grins, one small spike each; they look at each other. The ring turns slowly.
 
-### 12 `editions` · thirty collector boxes (20,000 tris, 12 meshes) · build it after 9 to 11
+### 12 `editions` · thirty collector boxes (built: 69,000 tris, 13 meshes)
+As built: `cell(column, 1)` is the upper row. Below, the true small figure stands between two tiny eggs of its series. The card behind each is paler than its paint, because no lamp is left for the strip over each window.
 - One box in each `cell`: 0.34 wide, 0.47 high, 0.22 deep, front at z -3.215. Clear shell with cut corners (`glass` CLEAR, one mesh for all 30), foil edge of thin brass bars, brass foot with a blank plate, warm card behind. Column 7 has no figure above: only a lit velvet stand. Spots of the first and last upper box (.28,.71) (.835,.71).
 - `WHO` says who is where. In each pair, one is a round "egg" version of the figure (face on a ball, tiny feet), the other the real one at 0.27 m. In the lower row the second is a group of three little ones. Lower column 7: Zippermaw from behind, with his zipper: **the one that turned its head**, and he looks over his shoulder.
 - Simple shapes, but the face must read at 40 pixels. Same colors as the large ones (`CAST`), ten materials for all. Slightly different turn and pose for each, by a fixed table.

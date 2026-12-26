@@ -61,7 +61,7 @@ const path = (x, z) => Math.abs(z + 1.75) < 0.55 || Math.abs(z + 5.4) < 0.5 || (
 
 function floor(s) {
   const r = dice(11),
-    kinds = {g: GREEN_STONE, G: {...GREEN_STONE, a: '#14302a', rough: 0.24, wear: 0.5}, v: VIOLET_STONE, V: {...VIOLET_STONE, a: '#3c1c60', rough: 0.24, wear: 0.5}}
+    kinds = {g: GREEN_STONE, G: {...GREEN_STONE, a: '#0e2822', rough: 0.1, wear: 0.4}, v: VIOLET_STONE, V: {...VIOLET_STONE, a: '#2e1454', rough: 0.1, wear: 0.4}}
   s.add('stone', block(11, 0.05, 8, 0.002), {at: [1.5, TOP - 0.032, -3.65], a: '#14100f', b: '#080606', c: '#1c1614', wear: 0})
   let row = 0
   for (let z = 0.29; z > -7.6; row++) {
@@ -94,7 +94,7 @@ function floor(s) {
         p = [cx + R * Math.cos(a), cz + R * Math.sin(a)],
         inside = p[0] > -3.98 && p[0] < 6.98 && p[1] < 0.28 && p[1] > -7.6
       if (inside) run.push(p)
-      if ((!inside || i === n) && run.length) run.length > 1 && s.add('brass', inlay(run, 0.05, TOP + 0.001), OLD_BRASS), (run = [])
+      if ((!inside || i === n) && run.length) run.length > 1 && s.add('brass', inlay(run, 0.055, TOP + 0.001), BRASS), (run = [])
     }
   }
   // the spiral of the house in the middle of the front aisle
@@ -123,15 +123,16 @@ const FRONT = -6.79
 const CORNICE = [[-0.45, -0.1], [0, -0.1], [0.012, -0.085], [0.012, -0.055], [0.03, -0.045], [0.048, -0.02], [0.05, 0.01], [0.075, 0.02], [0.08, 0.05], [0.072, 0.066], [-0.45, 0.07]]
 function wall(s) {
   s.add('velvet', folds(-2.74, 5.74, 2.26, 3.76, {seed: 5}), {at: [0, 0, -7.19], smooth: 170, along: 'y', ...PLUM, a: '#200b1c', b: '#0a0308', c: '#40203a'})
-  s.add('velvet', folds(-4, -2.72, 0.1, 3.4, {seed: 9, rows: 8, wide: [0.1, 0.17], deep: 0.07}), {at: [0, 0, -7.47], smooth: 170, along: 'y', ...PLUM})
+  s.add('velvet', folds(-4, -2.72, 0.1, 3.4, {seed: 9, rows: 8, wide: [0.1, 0.17], deep: 0.07}), {at: [0, 0, -7.47], smooth: 170, along: 'y', ...PLUM, a: '#2a0e2a'})
   // the curtain hangs from a rail with rings
   s.add('brass', tube([[-2.74, 3.66, -7.09], [5.74, 3.66, -7.09]], 0.016, {n: 8, straight: true}), {...BRASS})
   s.add('brass', mold([[0, 0], [0.03, 0], [0.05, 0.02], [0.05, 0.1], [0.03, 0.14], [0, 0.14]], [-4, 0.088, -7.4], [-2.7, 0.088, -7.4]), OLD_BRASS)
   // cornice from wall to wall, stepping out around the two lockers
-  s.add('brass', mold(CORNICE, [-2.72, 3.81, FRONT - 0.06], [5.72, 3.81, FRONT - 0.06]), {...OLD_BRASS})
-  for (const [a, b] of [[-4, -2.7], [5.7, 7]]) s.add('brass', mold(CORNICE, [a, 3.81, FRONT + 0.02], [b, 3.81, FRONT + 0.02]), {...OLD_BRASS})
+  s.add('wood', mold(CORNICE, [-2.72, 3.81, FRONT - 0.06], [5.72, 3.81, FRONT - 0.06]), {...TIMBER, a: '#2a140c', b: '#140805', c: '#3a1c10', rough: 0.85, gloss: 0.3})
+  s.add('brass', mold([[0, 0], [0.012, 0], [0.018, 0.007], [0.012, 0.014], [0, 0.014]], [-2.72, 3.872, FRONT + 0.012], [5.72, 3.872, FRONT + 0.012]), OLD_BRASS)
+  for (const [a, b] of [[-4, -2.7], [5.7, 7]]) s.add('wood', mold(CORNICE, [a, 3.81, FRONT + 0.02], [b, 3.81, FRONT + 0.02]), {...TIMBER, a: '#2a140c', b: '#140805', c: '#3a1c10', rough: 0.85, gloss: 0.3})
   s.add('enamel', mold([[-0.3, 0], [0, 0], [0.02, 0.02], [0.02, 0.055], [-0.3, 0.055]], [-2.72, 3.655, FRONT - 0.06], [5.72, 3.655, FRONT - 0.06]), {...BOTTLE})
-  for (let x = -2.6; x < 5.7; x += 0.139) s.add('brass', block(0.05, 0.04, 0.03, 0.008), {at: [x, 3.69, FRONT - 0.045], ...OLD_BRASS}) // teeth under the cornice
+  for (let x = -2.6; x < 5.7; x += 0.139) s.add('wood', block(0.05, 0.04, 0.03, 0.008), {at: [x, 3.69, FRONT - 0.045], ...TIMBER, a: '#2a140c', b: '#140805', c: '#3a1c10', rough: 0.85, gloss: 0.3}) // teeth under the cornice
   // dark green panels between ribs above it
   s.add('enamel', block(8.5, 0.86, 0.05, 0.004), {at: [1.5, 4.25, FRONT - 0.21], ...NIGHT})
   const wide = 8.44 / 10
@@ -143,7 +144,7 @@ function wall(s) {
   }
   for (let i = 0; i <= 10; i++) {
     const x = -2.72 + wide * i
-    s.add('brass', slab([[-0.035, -0.38], [0.035, -0.38], [0.035, 0.26], [0.05, 0.3], [0.05, 0.4], [-0.05, 0.4], [-0.05, 0.3], [-0.035, 0.26]], 0.09, 0.014), {at: [x, 4.24, FRONT - 0.19], ...OLD_BRASS})
+    s.add('wood', slab([[-0.035, -0.38], [0.035, -0.38], [0.035, 0.26], [0.05, 0.3], [0.05, 0.4], [-0.05, 0.4], [-0.05, 0.3], [-0.035, 0.26]], 0.09, 0.014), {at: [x, 4.24, FRONT - 0.19], ...TIMBER, a: '#2a140c', b: '#140805', c: '#3a1c10', rough: 0.85, gloss: 0.3})
   }
   locker(s, -3.36, 1.28)
   locker(s, 6.36, 1.28)
@@ -154,7 +155,7 @@ function locker(s, x, w) {
   s.add('enamel', block(w, 1.31, 0.52, 0.02), {at: [x, 3.985, z - 0.28], ...BOTTLE})
   for (const [y, h] of [[4.24, 0.62], [3.51, 0.26]])
     for (const q of [-1, 1]) {
-      s.add('enamel', block(w / 2 - 0.1, h, 0.05, 0.016), {at: [x + (q * w) / 4, y, z - 0.012], ...LACQUER})
+      s.add('enamel', block(w / 2 - 0.1, h, 0.05, 0.016), {at: [x + (q * w) / 4, y, z - 0.012], ...BOTTLE})
       s.add('brass', slab([[-w / 4 + 0.09, -h / 2 + 0.04], [w / 4 - 0.09, -h / 2 + 0.04], [w / 4 - 0.09, h / 2 - 0.04], [-w / 4 + 0.09, h / 2 - 0.04]], 0.014, 0.004, {holes: [[[-w / 4 + 0.105, -h / 2 + 0.055], [-w / 4 + 0.105, h / 2 - 0.055], [w / 4 - 0.105, h / 2 - 0.055], [w / 4 - 0.105, -h / 2 + 0.055]]]}), {at: [x + (q * w) / 4, y, z + 0.01], ...OLD_BRASS})
       s.add('brass', slab([[0, 0], [0.13, 0], [0.12, 0.03], [0.03, 0.12], [0, 0.13]], 0.016, 0.005), {at: [x + (q * w) / 2, 3.34, z - 0.015], size: [-q, 1, 1], ...BRASS})
     }
@@ -177,6 +178,9 @@ function wayOut(s) {
   s.add('brass', arch([[-0.015, -0.09], [0.05, -0.09], [0.05, 0.075], [0.03, 0.09], [-0.015, 0.09]], mid, rx, ry, side, front), {...BRASS})
   s.add('brass', arch([[0.12, 0], [0.15, 0], [0.15, 0.07], [0.12, 0.07]], mid, rx, ry, side, front), {...OLD_BRASS})
   s.add('enamel', block(1.4, 0.34, 0.12, 0.01), {at: [6.3, 3.42, z - 0.02], ...BOTTLE})
+  // a short curtain under the arch keeps the daylight of the street out; everybody walks through below it
+  s.add('velvet', folds(5.66, 6.96, 2.16, 3.3, {seed: 14, rows: 3, wide: [0.09, 0.14], deep: 0.05}), {at: [0, 0, z + 0.09], smooth: 170, along: 'y', ...PLUM, a: '#2a0e2a'})
+  s.add('brass', mold([[0, 0], [0.03, 0], [0.036, 0.014], [0.03, 0.03], [0, 0.03]], [5.66, 2.15, z + 0.12], [6.96, 2.15, z + 0.12]), BRASS)
   // bracket from the locker, lantern in front of it
   s.add('brass', tube([[6.4, 3.62, -6.78], [6.4, 3.7, -6.7], [6.4, 3.68, -6.61], [6.4, 3.56, -6.6]], 0.012, {n: 7}), {...BRASS})
   lantern(s, [6.4, 3.33, -6.6], {size: 0.8, chain: 0.03})

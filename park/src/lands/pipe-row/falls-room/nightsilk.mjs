@@ -1,11 +1,11 @@
 // The Nightsilk trough: a wave of liquid night that is about to break and never does, the drop at its lip, the black pool, the riveted trough and its three crossing plates.
 // The wave is one body swept along its own flow. Its sides are read off a cut of the picture that starts at (1010, 430) and is three times enlarged.
-import {Set3, block, hull, turned, slab, T, V, PI, TAU} from '../../../style/pbr/kit.mjs'
+import {Set3, block, hull, turned, T, V, PI, TAU} from '../../../style/pbr/kit.mjs'
 import {tracer} from '../../../style/pbr/traced.mjs'
 import {SILK, DARK_IRON, COPPER, GOLD, TEAL_LAMP, SLOT, SOOT} from './looks.mjs'
-import {aim, bolt, rivet, put, join, roundRect} from './parts.mjs'
+import {aim, bolt, rivet, put, join} from './parts.mjs'
 export const ready = true
-const BRONZE = {a: '#8a5230', b: '#22120b', c: '#4a6a60', wear: 0.55, rough: 0.3}, PORT = put(turned([[1, 0], [0.75, 0.65], [0, 1]], 14), [0, 0, 0], [PI / 2, 0, 0], [0.034, 0.015, 0.084])
+const BRONZE = {a: '#8a5230', b: '#22120b', c: '#4a6a60', wear: 0.55, rough: 0.3}, RIM = put(turned([[1.02, 0], [1.0, 0.8], [0.84, 1], [0.66, 0.2]], 14), [0, 0, 0], [PI / 2, 0, 0], [0.054, 0.034, 0.106]), PORT = put(turned([[1, 0], [0.75, 0.65], [0, 1]], 14), [0, 0, 0], [PI / 2, 0, 0], [0.037, 0.034, 0.09])
 const CAMERA = {at: [0, 1.6, 0], look: [-2, 3, -8.4], fov: 66}, seen = tracer(CAMERA, {left: 1010, top: 430, scale: 3})
 // back of the wave, its hollow, the depth of its middle and how far it swells to both sides of it. From the pool up, over the crest and down to the neck of the drop.
 const FLOW = [
@@ -16,7 +16,7 @@ const FLOW = [
 const smooth = (a, b, x) => T.MathUtils.smoothstep(x, a, b)
 
 /** The skin of the wave. around, along: how fine. Gives the shape and at(angle, t, out), a place on it. */
-function wave(around = 60, along = 72) {
+function wave(around = 54, along = 60) {
   const line = i => new T.CatmullRomCurve3(FLOW.map(f => (i < 2 ? f[i].length > 2 ? V(f[i]) : seen(f[i], f[2]) : V(f[3], 0, 0))), false, 'centripetal'), back = line(0), hollow = line(1), n = FLOW.length - 1
   const swell = line(2), wide = t => swell.getPoint(t).x
   const at = (a, t, out = 0) => {
@@ -47,6 +47,7 @@ function pool(x0, x1, z0, z1, y) {
   return new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3)).setAttribute('uv', new T.Float32BufferAttribute(uv, 2))
 }
 
+const WET = {a: '#34302f', b: '#141214', c: '#5a3420', rough: 0.36, coat: 0.3, wet: true}
 export function build() {
   const s = new Set3('nightsilk'), FILM = {...SILK, k: [0.8, 1, 0.4, 1]}
   const iron = (g, o) => s.add('steel', g, {...DARK_IRON, smooth: 40, ...o}), copper = (g, o) => s.add('brass', g, {...BRONZE, smooth: 40, ...o})
@@ -54,14 +55,14 @@ export function build() {
   const {geo, at} = wave()
   s.add('silk', geo, FILM)
   const C = V(1.35, 0.4, -5.45), small = new T.Matrix4().compose(V(1.38, 0.4, -10.15), new T.Quaternion(), V(0.72, 0.6, 0.66)).multiply(new T.Matrix4().makeTranslation(-C.x, -C.y, -C.z))
-  s.add('silk', wave(32, 36).geo, {matrix: small, ...FILM})
+  s.add('silk', wave(26, 28).geo, {matrix: small, ...FILM})
   // the drop, on a neck that thins out. It is a part of its own, because it swells
   const neck = at(0, 1).lerp(at(PI, 1), 0.5), tip = seen([946, 664], -4.6), long = neck.y - tip.y, R = 0.104
   s.part('drop', neck.toArray())
   const shape = new T.SplineCurve([[0, -long], [R * 0.6, -long + R * 0.18], [R, -long + R * 0.95], [R * 0.72, -long + R * 1.9], [R * 0.34, -long + R * 2.8], [0.026, -long * 0.18], [0.034, 0.03]].map(p => new T.Vector2(...p))).getPoints(26).map(p => [Math.max(0, p.x), p.y])
   const drop = turned(shape, 30)
-  drop.setAttribute('uv', new T.Float32BufferAttribute(Array.from({length: drop.attributes.position.count}, (_, i) => [0.24 + 0.1 * Math.sin(Math.atan2(drop.attributes.position.getX(i), drop.attributes.position.getZ(i)) + 4 * drop.attributes.position.getY(i)), drop.attributes.position.getY(i)]).flat(), 2))
-  s.add('silk', drop, {into: 'drop', ...SILK, k: [1, 0.9, 0.4]})
+  drop.setAttribute('uv', new T.Float32BufferAttribute(Array.from({length: drop.attributes.position.count}, (_, i) => [0.52 + 0.1 * Math.sin(Math.atan2(drop.attributes.position.getX(i), drop.attributes.position.getZ(i)) + 4 * drop.attributes.position.getY(i)), drop.attributes.position.getY(i)]).flat(), 2))
+  s.add('silk', drop, {into: 'drop', ...SILK, k: [1, 0.9, 0.4, 0.9]})
   // the lamp that looks out of the wave
   {
     const p = seen([450, 388], -4.62), z = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => at(PI / 2 - 0.5 + i * 0.2, 0.36)).reduce((a, b) => (Math.abs(a.x - p.x) < Math.abs(b.x - p.x) ? a : b)).z, m = aim([p.x, p.y, z - 0.03], [-0.26, 0.02, 1], [0, 1, 0])
@@ -87,7 +88,7 @@ export function build() {
       if (i === 13) return
       for (const q of [0.27, 0.73]) { // two oval ports in each bay
         const m = side(z - q, 0.215), amber = i % 4 === 2 && q > 0.5
-        copper(slab(roundRect(0.1, 0.2, 0.049, 2), 0.02, 0.007, {holes: [roundRect(0.062, 0.162, 0.03, 2).reverse()]}), {matrix: m})
+        copper(RIM, {matrix: m})
         s.add('lamp', PORT, {matrix: m, ...(amber ? {...SLOT, k: [1.7, 0, 0, 1]} : {...TEAL_LAMP, a: '#5ff0e4', c: '#eafffb', k: [2, 0, 0, 1]}), smooth: 60})
       }
     })
@@ -95,11 +96,11 @@ export function build() {
   for (const z of [Z0, Z1]) iron(block(1.1, 0.37, 0.09, 0.02), {at: [1.35, 0.2, z]}), copper(block(1.1, 0.075, 0.13, 0.026), {at: [1.35, 0.418, z]})
   // ---- crossing plates: worn tread, copper edges. They carry guests, so the top stays flat
   for (const z of [-2.7, -8.3, -12.0]) {
-    iron(block(1.72, 0.045, 0.84, 0.012), {at: [1.35, 0.445, z]})
+    iron(block(1.72, 0.045, 0.84, 0.012), {at: [1.35, 0.445, z], ...WET})
     for (const e of [-1, 1]) copper(block(1.8, 0.052, 0.05, 0.012), {at: [1.35, 0.444, z + e * 0.425]}), copper(block(0.05, 0.05, 0.86, 0.012), {at: [1.35 + e * 0.875, 0.444, z]})
     const tread = []
     for (let i = 0; i < 13; i++) for (let j = 0; j < 6; j++) tread.push(put(hull([[-0.045, 0, 0], [0.045, 0, 0], [0, 0, 0.012], [0, 0, -0.012], [-0.025, 0.004, 0], [0.025, 0.004, 0]]), [1.35 + (i - 6) * 0.128, 0.467, z + (j - 2.5) * 0.128], [0, (i + j) % 2 ? 0.8 : -0.8, 0]))
-    iron(join(tread), {})
+    iron(join(tread), {...WET, a: '#6e6964'})
   }
   const group = s.finish(), bead = group.getObjectByName('drop')
   return {group, tick: t => { const k = 0.5 - 0.5 * Math.cos(t * 0.7); bead.scale.set(1 + 0.035 * k, 1 + 0.07 * k, 1 + 0.035 * k) }}

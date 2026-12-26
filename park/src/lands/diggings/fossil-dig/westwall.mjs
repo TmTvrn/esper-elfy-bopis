@@ -1,10 +1,11 @@
 // The west wall: thirteen wavy beds of colored rock behind a blue curb, with what the Giant left in them: its ear bone, a rib that forks and
 // forks again, seal bones. Bell lamps hang from a brass pipe under the beam. A street runs along the wall: rock stays west of x -9.35 below 2.2 m.
 import {Set3, T, block, ring, turned, tube, hull, slab, PI, TAU} from '../../../style/pbr/kit.mjs'
-import {BLUE, HAZARD, BRASS, IRON, ROCK, BONE, MARROW, AMETHYST, ICE_GEM, TIMBER} from './looks.mjs'
+import {BLUE, HAZARD, BRASS, IRON, ROCK, BONE, OLD_BONE, MARROW, AMETHYST, ICE_GEM, TIMBER} from './looks.mjs'
 import {boulder, touch, bed, seal, cluster, shard, random} from './rocks.mjs'
 import {bell} from './lamps.mjs'
 export const ready = true
+const EAR_BONE = {...OLD_BONE.plain, k: [0.7, 0, 0.5, 0]}
 const EAR = [-9.42, 2.42, -4.95]
 /** From the foot up: color, thickness, how far the nose comes out, how much it bulges. */
 const BEDS = [
@@ -22,11 +23,11 @@ const BEDS = [
   ['violet', 0.24, -9.42, 0.06],
   ['violet', 0.42, -9.47, 0.08],
 ]
-/** One ring of the ear bone, as a skin: three broad lobes, a hollow line along its back, nine deep notches. It looks to +x. */
+/** One ring of the ear bone, as a skin: three broad lobes of nine pillows with deep notches between them. It looks to +x. */
 function earRing(R, wide, high, shift, turn) {
   const n = 99,
     // across the ring, from its inner to its outer foot: [-1..1 of the width, height]
-    P = [[-1, -0.12], [-0.93, 0.55], [-0.6, 0.98], [-0.22, 0.96], [0, 0.8], [0.22, 0.94], [0.6, 0.9], [0.92, 0.5], [1, -0.12]],
+    P = [[-1, -0.12], [-0.92, 0.42], [-0.62, 0.84], [-0.2, 1], [0.24, 0.98], [0.64, 0.8], [0.92, 0.4], [1, -0.12]],
     p = [],
     at = (i, j) => {
       const a = (i / n) * TAU,
@@ -34,7 +35,7 @@ function earRing(R, wide, high, shift, turn) {
         c = ((i + 5) % 11) - 5,
         notch = Math.abs(c) < 1 ? 1 : Math.abs(c) < 2 ? 0.25 : 0,
         r = R * (1 + 0.115 * Math.cos(3 * (a - turn))) + u * wide * (1 + 0.16 * Math.cos(3 * (a - turn))) * (1 - 0.12 * notch),
-        H = high * (h > 0 ? h * (1 - 0.6 * notch) * (1 + 0.1 * Math.cos(3 * (a - turn))) : h)
+        H = high * (h > 0 ? h * (1 - 0.6 * notch) * (1.22 - 0.02 * c * c) * (1 + 0.1 * Math.cos(3 * (a - turn))) : h)
       return [EAR[0] + H, EAR[1] + shift[0] + r * Math.cos(a), EAR[2] + shift[1] + r * Math.sin(a)]
     }
   for (let i = 0; i < n; i++) for (let j = 0; j < P.length - 1; j++) p.push(...at(i, j), ...at(i + 1, j + 1), ...at(i + 1, j), ...at(i, j), ...at(i, j + 1), ...at(i + 1, j + 1))
@@ -42,7 +43,7 @@ function earRing(R, wide, high, shift, turn) {
 }
 /** One arm of the rib branch, with a knuckle at its root. */
 function arm(s, pts, r0, r1) {
-  s.add('stone', tube(pts, t => r0 + (r1 - r0) * t ** 0.8 + 0.18 * r0 * Math.exp(-(((t - 0.02) / 0.05) ** 2)) + 0.06 * r0 * Math.sin(t * 40), {n: 7, steps: 5 * (pts.length - 1) + 2}), {smooth: 50, ...BONE})
+  s.add('stone', tube(pts, t => r0 + (r1 - r0) * t ** 0.8 + 0.18 * r0 * Math.exp(-(((t - 0.02) / 0.05) ** 2)) + 0.06 * r0 * Math.sin(t * 40), {n: 6, steps: 4 * (pts.length - 1) + 1}), {smooth: 50, ...BONE})
 }
 export function build() {
   const s = new Set3('westwall'),
@@ -87,8 +88,8 @@ export function build() {
 
   // ---------------------------------------------------------------- the ear bone
   s.add('stone', turned([[1.16, 0], [1.1, 0.1], [0, 0.1]], 26), {at: [-9.62, EAR[1], EAR[2]], turn: [0, 0, -PI / 2], smooth: 0, ...ROCK.violet})
-  s.add('stone', earRing(0.87, 0.215, 0.2, [0, 0], 0.5), {smooth: 34, ...BONE})
-  s.add('stone', earRing(0.49, 0.13, 0.25, [-0.03, 0.05], 0.5), {smooth: 34, ...BONE})
+  s.add('bone', earRing(0.87, 0.215, 0.2, [0, 0], 0.5), {smooth: 34, ...EAR_BONE})
+  s.add('bone', earRing(0.49, 0.13, 0.25, [-0.03, 0.05], 0.5), {smooth: 34, ...EAR_BONE})
   // marrow has grown through the notches between the rings
   for (let i = 0; i < 9; i++) {
     const a = ((i * 11 + 6) / 99) * TAU,
@@ -165,7 +166,7 @@ export function build() {
     s.add('steel', block(0.05, 0.1, 0.05, 0.01), {at: [-9.44, 4.07, z], ...IRON})
   }
   for (const z of [-2.6, -4.85, -6.6, -8.4]) {
-    bell(s, [-8.95, 3.82, z], {arm: [[-9.4, 4.03, z + 0.34], [-9.3, 4.0, z + 0.34], [-9.2, 4.1, z + 0.28], [-9.16, 4.27, z + 0.16], [-9.06, 4.31, z + 0.04], [-8.96, 4.3, z]]})
+    bell(s, [-8.95, 3.82, z], {R: 0.36, arm: [[-9.4, 4.03, z + 0.34], [-9.3, 4.0, z + 0.34], [-9.2, 4.1, z + 0.28], [-9.16, 4.27, z + 0.16], [-9.06, 4.31, z + 0.04], [-8.96, 4.3, z]]})
     s.add('brass', turned([[0.05, -0.03], [0.055, 0], [0.05, 0.03]], 10), {at: [-9.4, 4.03, z + 0.34], turn: [PI / 2, 0, 0], smooth: 60, ...BRASS})
   }
   // two hooks between them, with a coil of wire and a brush on a loop
