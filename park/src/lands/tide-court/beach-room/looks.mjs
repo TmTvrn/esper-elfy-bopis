@@ -1,0 +1,26 @@
+// Shared PBR palette for The Beach: high summer sun, warm rippled sand, coral/mint/cream parasols, turquoise lake, purple monorail & rocks.
+export const SAND_WARM = {a: '#e8c48e', b: '#9e7648', c: '#fff0cc', k: [0.18, 0, 0, 0], rough: 0.82, wear: 0.35}
+export const SAND_WET = {a: '#c29864', b: '#6e4e2c', c: '#e4c292', k: [0.22, 0, 0, 0], rough: 0.42, wear: 0.4}
+export const SAND_CASTLE = {a: '#d8ad74', b: '#825e36', c: '#f6d8a8', k: [0.28, 0, 0, 0], rough: 0.78, wear: 0.3}
+export const DRIFTWOOD = {a: '#b8a898', b: '#5c4e44', c: '#e0d6cc', k: [0.14, 0, 0, 0], rough: 0.78, wear: 0.6}
+export const BOARDWALK = {a: '#8c6648', b: '#442c1c', c: '#bca086', k: [0.16, 0, 0, 0], rough: 0.68, wear: 0.5}
+export const WATER_BAY = {a: '#28c6c2', b: '#0d607c', c: '#d8f8f6', k: [0.58, 0, 0, 0], rough: 0.16, wear: 0}
+export const FOAM_WHITE = {a: '#eefaff', b: '#90ccd8', c: '#ffffff', rough: 0.52, wear: 0.1}
+export const ROCK_PURPLE = {a: '#6e4c8c', b: '#2c1842', c: '#b894d8', k: [0.4, 0, 0, 0], rough: 0.64, wear: 0.4}
+export const CORAL_CLOTH = {a: '#d85648', b: '#78221c', c: '#ffa092', rough: 0.74, wear: 0.3}
+export const CREAM_CLOTH = {a: '#f0dec0', b: '#a48c68', c: '#fff8ea', rough: 0.76, wear: 0.25}
+export const MINT_CLOTH = {a: '#62b2a4', b: '#26645e', c: '#b4ece0', rough: 0.74, wear: 0.28}
+export const RED_WOOD = {a: '#c43e3a', b: '#5e1a18', c: '#f0786c', k: [0.14, 0, 0, 0], rough: 0.52, wear: 0.45}
+export const TEAL_WOOD = {a: '#26787e', b: '#103c44', c: '#66c2c4', k: [0.14, 0, 0, 0], rough: 0.5, wear: 0.45}
+export const BRASS = {a: '#e8ad44', b: '#5c3210', c: '#488878', rough: 0.24, wear: 0.35}
+export const BRIGHT_GOLD = {a: '#ffd262', b: '#7c4814', c: '#64a68e', k: [0, 0, 0.35, 0], rough: 0.18, wear: 0.22}
+export const MONO_VIOLET = {a: '#4c2e78', b: '#1e1038', c: '#8662bc', rough: 0.42, wear: 0.35}
+export const MONO_TEAL = {a: '#247482', b: '#0e3640', c: '#5ec2cc', rough: 0.44, wear: 0.4}
+export const NEON_CYAN = {a: '#44fff4', b: '#10949c', c: '#dcffff', k: [1.75, 0, 0, 0]}
+export const LAMP_WARM = {a: '#ffc454', b: '#c26e18', c: '#fff6cc', k: [1.55, 0, 0, 0]}
+export const LEAF_GREEN = {a: '#4a9a3c', b: '#1c5222', c: '#bce862', rough: 0.42, wear: 0.15}
+export const TREE_RED = {a: '#d63e38', b: '#6c1216', c: '#ff8a6c', rough: 0.46, wear: 0.15}
+export const LAVENDER = {a: '#9a68d8', b: '#48247c', c: '#deb8ff', rough: 0.56, wear: 0.1}
+export const ROPE_TAN = {a: '#d2b484', b: '#7a5d38', c: '#ecd8b4', rough: 0.85, wear: 0.4}
+export const EYE_DARK = {a: '#121420', b: '#06070c', c: '#ffffff', rough: 0.06}
+export const EYE_WHITE = {a: '#faf6ee', b: '#d4c8cc', c: '#ffffff', rough: 0.08}
