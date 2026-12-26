@@ -43,7 +43,7 @@ const envelope = (() => {
 export function build() {
   const s = new Set3('desks'),
     LACQUER = {...BLUE, a: '#2c3450', b: '#0c0e18', c: '#1e2438', rough: 0.3, wear: 0.4, k: [1]}, // a tone deeper than the signs, or it would shine like toy blue
-    BRASS = {...GOLD, a: '#d29a44', b: '#221006', rough: 0.22, wear: 0.55, k: [0, 0.55, 0.4], ...SM},
+    BRASS = {...GOLD, a: '#d29a44', b: '#221006', rough: 0.34, wear: 0.55, k: [0, 0.55, 0.4], ...SM},
     DIM = {...DARK_GOLD, rough: 0.28, ...SM},
     LINE = {...GILT, ...SM},
     ROLL = turned([[0.082, -0.245], [0.082, 0.245]], 9).rotateX(PI / 2),

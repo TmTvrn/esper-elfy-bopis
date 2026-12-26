@@ -1,11 +1,11 @@
 // The five clerks at desks 2 to 6. They are half figures that rise out of a brass rim in the counter: soft round heads, midnight blue uniforms.
-//   Quillow (3 lemon, 5 coral)  three pleated paper fans on each side of the head      Curlo (4)  two spiral tubes and a rope of soft beads
-//   Tealo (2 and 6)             two folded corners, like those of an envelope, and one curled feeler
+//   Quillow (3 lemon, 5 coral)  a pleated paper rosette with a gold seal on each side of the head      Curlo (4)  two spiral tubes and a rope of soft beads
+//   Tealo (2 and 6)             a small closed letter on each side of the head, and one curled feeler
 // Every clerk has a frame of its own: 0 on the counter, x to the right of whoever looks at the clerk, y up, z toward the guest.
 // All five share one mesh for each material and move by bones.
-import {Set3, T, turned, tube, block, hull, ring, ball, PI, TAU} from '../../../style/pbr/kit.mjs'
+import {Set3, T, turned, tube, block, slab, hull, ring, ball, PI, TAU} from '../../../style/pbr/kit.mjs'
 import {GILT, PAPER, SKIN} from './looks.mjs'
-import {star, stud, gift, bare} from './works.mjs'
+import {star, stud, gift, bare, ridge} from './works.mjs'
 export const ready = true
 const SOFT = {smooth: 70},
   FLESH = {a: '#ffffff', b: '#bfa6b4', c: '#ffe2d4', rough: 0.4, ...SOFT}, // skin, takes a tint
@@ -104,26 +104,25 @@ const capShape = t => {
     m = k => a[k] + (b[k] - a[k]) * f
   return {y: m(0), w: m(1), d: m(2), z: -0.012, p: 2.05}
 }
-/** One pleated fan of paper, folded like a letter: it grows along +y, its folds run lengthwise, the middle one is deep. */
-function fan(long, wide) {
-  const W = [0.42, 0.8, 1, 0.94, 0.62, 0.12],
-    pos = [],
-    N = 6,
-    at = (i, j, side) => {
-      const t = i / (W.length - 1),
-        u = (j / N) * 2 - 1,
-        deep = 0.13 * wide * W[i]
-      return [u * wide * 0.5 * W[i], long * (t - 0.07 * Math.abs(u)), (j % 2 ? 1 : j === N / 2 ? -1.1 : -0.35) * deep * 0.8 - 0.25 * long * t * t + side * 0.004]
+/** A band of a paper rosette, from radius r0 to r1: one long strip folded to and fro, so its edge is a zigzag. It faces +z, both sides show. */
+function pleats(r0, r1, folds = 16) {
+  const pos = [],
+    at = (r, k, back) => {
+      const a = (k / (2 * folds)) * TAU,
+        q = r + (k % 2 ? 0.05 : -0.05) * r * (r > 0.1 ? 1 : 0)
+      return [q * Math.sin(a), q * Math.cos(a), (k % 2 ? 0.1 : -0.1) * r + 0.012 - (back ? 0.004 : 0)]
     }
-  for (let i = 0; i < W.length - 1; i++)
-    for (let j = 0; j < N; j++)
-      for (const s of [1, -1]) {
-        const q = [at(i, j, s), at(i, j + 1, s), at(i + 1, j + 1, s), at(i + 1, j, s)]
-        if (s < 0) q.reverse()
-        pos.push(...q[0], ...q[1], ...q[2], ...q[0], ...q[2], ...q[3])
-      }
+  for (let k = 0; k < 2 * folds; k++)
+    for (const back of [false, true]) {
+      const q = [at(r0, k, back), at(r1, k, back), at(r1, k + 1, back), at(r0, k + 1, back)]
+      if (!back) q.reverse()
+      pos.push(...q[0], ...q[1], ...q[2], ...q[0], ...q[2], ...q[3])
+    }
   return new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3))
 }
+const ROSETTE = {heart: pleats(0.022, 0.066), band: pleats(0.066, 0.106), rim: pleats(0.106, 0.124), seal: turned([[0.036, 0.012], [0.037, 0.022], [0.031, 0.028], [0.026, 0.025], [0, 0.026]], 14).rotateX(PI / 2), knob: turned([[0.034, 0], [0.03, 0.006], [0, 0.008]], 10).rotateX(-PI / 2)}
+/** A letter seen from its back: the flap is closed with a seal. */
+const LETTER = {sheet: block(0.176, 0.116, 0.018, 0.005), flap: hull([[-0.084, 0.056], [0.084, 0.056], [0.008, -0.016], [-0.008, -0.016]].flatMap(([x, y]) => [[x, y, 0.006], [x * 0.95, y * 0.95, 0.0165]])), folds: [1, -1].map(e => ridge(e > 0 ? [[-0.082, -0.05], [-0.014, 0]] : [[0.014, 0], [0.082, -0.05]], 0.006, 0.004)), edge: ridge([[-0.084, 0.055], [-0.008, -0.016], [0.008, -0.016], [0.084, 0.055]], 0.008, 0.005)}
 const mix = (a, b, t) => new T.Color(a).lerp(new T.Color(b), Math.min(1, Math.max(0, t)))
 const STAMP = {handle: turned([[0.03, 0.028], [0.022, 0.036], [0.014, 0.052], [0.013, 0.07], [0.022, 0.088], [0.03, 0.106], [0.028, 0.126], [0.016, 0.139], [0, 0.143]], 12), foot: turned([[0.038, 0], [0.04, 0.004], [0.04, 0.024], [0.034, 0.03], [0, 0.03]], 12)}
 
@@ -131,9 +130,9 @@ const STAMP = {handle: turned([[0.03, 0.028], [0.022, 0.036], [0.014, 0.052], [0
  * arms: shoulder is given; elbow, wrist, where the fingers point, where the palm looks, how much the fingers curl. */
 const CREW = [
   {kind: 'tealo', skin: 'mint', at: [-2.85, 4.48], body: -0.35, look: -0.12, tip: -0.07, mouth: 'smile', arms: [[[-0.27, 0.13, 0.08], [-0.13, 0.055, 0.2], [0.75, 0, 0.5], [0, -1, 0], 0.35], [[0.28, 0.14, 0.08], [0.16, 0.17, 0.2], [-0.7, 0.1, 0.4], [0, -0.6, 0.4], 0.8]], stamp: [0.1, 0.045, 0.235]},
-  {kind: 'quillow', skin: 'lemon', fans: ['#6c20b0', '#c882f4'], at: [-0.45, 4.48], body: 0.04, look: 0.26, tip: 0.1, mouth: 'happy', arms: [[[-0.17, 0.12, 0.13], [0.065, 0.17, 0.25], [0.95, 0.25, 0.1], [0.1, 0.25, -1], 0.12], [[0.33, 0.15, 0.03], [0.455, 0.235, 0.12], [0, 0.45, 0.8], [-1, 0, 0.2], 0.25]], gift: [0.29, 0.165, 0.18]},
+  {kind: 'quillow', skin: 'lemon', fans: ['#6c20b0', '#9a48dc'], at: [-0.45, 4.48], body: 0.04, look: 0.26, tip: 0.1, mouth: 'happy', arms: [[[-0.17, 0.12, 0.13], [0.065, 0.17, 0.25], [0.95, 0.25, 0.1], [0.1, 0.25, -1], 0.12], [[0.33, 0.15, 0.03], [0.455, 0.235, 0.12], [0, 0.45, 0.8], [-1, 0, 0.2], 0.25]], gift: [0.29, 0.165, 0.18]},
   {kind: 'curlo', skin: 'lilac', at: [1.95, 4.48], body: 0.3, look: 0.1, tip: 0.13, nod: 0.05, mouth: 'smirk', arms: [[[-0.27, 0.14, 0.07], [-0.15, 0.155, 0.2], [0.55, -0.35, 0.6], [0.3, -0.8, 0], 0.9], [[0.27, 0.12, 0.07], [0.15, 0.13, 0.22], [-0.9, 0, 0.3], [0, -1, 0], 0.2]], pen: true},
-  {kind: 'quillow', skin: 'coral', fans: ['#b81c58', '#ff7e9c'], at: [4.35, 4.48], body: 0.5, look: 0.14, tip: -0.07, nod: -0.05, mouth: 'laugh', arms: [[[-0.27, 0.12, 0.08], [-0.13, 0.05, 0.2], [0.8, 0, 0.5], [0, -1, 0], 0.4], [[0.345, 0.33, 0.04], [0.37, 0.52, 0.08], [0, 1, 0.1], [0.1, 0, 1], 1.1]], waves: true},
+  {kind: 'quillow', skin: 'coral', fans: ['#14707c', '#1c9a98'], at: [4.35, 4.48], body: 0.5, look: 0.14, tip: -0.07, nod: -0.05, mouth: 'laugh', arms: [[[-0.27, 0.12, 0.08], [-0.13, 0.05, 0.2], [0.8, 0, 0.5], [0, -1, 0], 0.4], [[0.365, 0.33, 0.05], [0.405, 0.52, 0.1], [0, 1, 0.1], [0.1, 0, 1], 1.1]], waves: true},
   {kind: 'tealo', skin: 'mint', at: [6.75, 5.1], body: 0.95, look: 0.02, tip: -0.06, mouth: 'smile', arms: [[[-0.27, 0.13, 0.08], [-0.13, 0.06, 0.2], [0.75, 0, 0.6], [0, -1, 0], 0.3], [[0.27, 0.13, 0.08], [0.13, 0.06, 0.2], [-0.75, 0, 0.6], [0, -1, 0], 0.3]]},
 ]
 const COUNTER = 1.12,
@@ -267,13 +266,20 @@ export function build() {
     head('enamel', star(0.05, {n: 4, high: 0.016, waist: 0.36, rays: [1.12, 0.82]}), GOLD, undefined, frame([0, 0.189, capShape(-1 + (2 * 2.5) / 7).d - 0.012 + 0.003], [0, 1, 0.24]))
     head('enamel', star(0.026, {n: 4, high: 0.012, waist: 0.5, turn: PI / 4}), GOLD, undefined, frame([0, 0.189, capShape(-1 + (2 * 2.5) / 7).d - 0.012 + 0.003], [0, 1, 0.24]))
     // ---------------- what makes each kind
+    // rosette and letter sit where others have ears: a little off the head, turned half to the front and half to the side
+    const ear = (e, roll) => move(e * 0.266, -0.004, 0.05).multiply(turn(0, e * 0.82, 0)).multiply(turn(0, 0, roll))
     if (c.kind === 'quillow')
-      for (const e of [-1, 1])
-        [[0.05, 0.17, 0.95, 0.1], [-0.005, 0.185, 1.5, 0.098], [-0.062, 0.145, 2.08, 0.086]].forEach(([y, long, a, wide], k) => {
-          const m = move(e * 0.198, y, -0.03).multiply(turn(0, e * 0.3, 0)).multiply(turn(0, 0, -e * a))
-          head('paper', fan(long, wide), {...PAPER}, (x, v) => (v > long * 0.86 ? '#ffc23c' : mix(c.fans[0], c.fans[1], v / long + 0.15 * (k - 1))), m)
-          head('skin', soft(t => ({y: 0.012 * t, w: 0.03 * Math.sqrt(1 - t * t), d: 0.02 * Math.sqrt(1 - t * t)}), 8, 3).geo, FLESH, tone.a, m)
-        })
+      for (const e of [-1, 1]) {
+        const m = ear(e, e * 0.1)
+        for (const [g, tint] of [[ROSETTE.heart, '#fff3da'], [ROSETTE.band, c.fans[0]]]) head('paper', g, {...PAPER, smooth: 0}, tint, m)
+        head('enamel', ROSETTE.rim, GOLD, undefined, m)
+        head('enamel', ROSETTE.seal, GOLD, undefined, m)
+        head('enamel', ROSETTE.knob, GOLD, undefined, m)
+        head('eye', star(0.025, {n: 4, high: 0.008, waist: 0.4}), GLOSS, c.fans[1], m.clone().multiply(move(0, 0, 0.026)))
+        // two ends of ribbon, cut like a swallow's flight, hang out below
+        for (const u of [-1, 1]) head('paper', slab([[-0.017, 0], [-0.017, -0.17], [0, -0.155], [0.017, -0.17], [0.017, 0]], 0.004, 0.001), {...PAPER, smooth: 0}, c.fans[u > 0 ? 1 : 0], m.clone().multiply(move(0, 0, -0.006 - 0.003 * u)).multiply(turn(0, 0, u * 0.2)))
+        head('skin', soft(t => ({y: 0.04 * t, w: 0.028 * Math.sqrt(1 - t * t), d: 0.05 * Math.sqrt(1 - t * t)}), 8, 4).geo, FLESH, tone.a, m.clone().multiply(move(0, 0, -0.045)))
+      }
     if (c.kind === 'curlo') {
       for (const e of [-1, 1]) {
         const P = [[0.185, 0.075, 0.03], [0.243, 0.13, 0.05], [0.264, 0.22, 0.06], [0.226, 0.305, 0.065], [0.15, 0.325, 0.075], [0.105, 0.28, 0.085], [0.128, 0.236, 0.092], [0.166, 0.25, 0.098]].map(([x, y, z]) => [e * x, y, z])
@@ -295,11 +301,15 @@ export function build() {
     }
     if (c.kind === 'tealo') {
       for (const e of [-1, 1]) {
-        // a corner of an envelope: a flat triangle with one flap folded over
-        const m = move(e * 0.186, 0.078, -0.01).multiply(turn(0, e * 0.25, -e * 0.62)),
-          tri = (P, d) => hull(P.flatMap(([x, y]) => [[x * e, y, 0], [x * e * 0.92, y * 0.94 + 0.003, d]]))
-        head('skin', tri([[-0.052, -0.02], [0.05, -0.02], [0.02, 0.128]], 0.022), {...FLESH, smooth: 24}, mix(tone.a, tone.b, 0.25), m)
-        head('skin', tri([[-0.044, -0.012], [0.02, 0.006], [0.014, 0.106]], 0.03), {...FLESH, smooth: 24}, mix(tone.a, tone.c, 0.75), m)
+        const m = ear(e, e * 0.2),
+          paper = (g, tint) => head('paper', bare(g), {...PAPER, smooth: 0}, tint, m)
+        paper(LETTER.sheet, '#c4f0da')
+        paper(LETTER.flap, '#8fdcbe')
+        for (const g of LETTER.folds) head('enamel', g, GOLD, undefined, m.clone().multiply(move(0, 0, 0.0085)))
+        head('enamel', LETTER.edge, GOLD, undefined, m.clone().multiply(move(0, 0, 0.0145)))
+        head('eye', turned([[0.021, 0], [0.02, 0.006], [0, 0.008]], 10).rotateX(PI / 2), GLOSS, '#c81e2a', m.clone().multiply(move(0, -0.004, 0.016)))
+        head('enamel', star(0.013, {n: 4, high: 0.004, waist: 0.4}), GOLD, undefined, m.clone().multiply(move(0, -0.004, 0.0235)))
+        head('skin', soft(t => ({y: 0.034 * t, w: 0.028 * Math.sqrt(1 - t * t), d: 0.05 * Math.sqrt(1 - t * t)}), 8, 4).geo, FLESH, tone.a, m.clone().multiply(move(0, 0, -0.05)))
       }
       head('skin', tube([[-0.02, 0.26, -0.03], [0.05, 0.325, -0.02], [0.15, 0.33, 0.0], [0.225, 0.275, 0.02], [0.225, 0.215, 0.035], [0.18, 0.21, 0.045], [0.186, 0.25, 0.05]].map(([x, y, z]) => [x, y, z]), t => 0.013 - 0.004 * t, {n: 6, steps: 18}), FLESH, mix(tone.a, tone.b, 0.35))
       head('skin', ball(0.019, 1), FLESH, tone.c, move(0.19, 0.253, 0.052))
@@ -311,7 +321,7 @@ export function build() {
       on(places[i], bone)('enamel', STAMP.foot, GOLD, undefined, m)
     }
     if (c.stamp) stamp(move(...c.stamp), root)
-    if (c.waves) stamp(frame([0.352, 0.585, 0.155], [-0.12, 1, 0.12]), armBone)
+    if (c.waves) stamp(frame([0.387, 0.585, 0.175], [-0.12, 1, 0.12]), armBone)
     if (c.pen) {
       const m = frame([-0.055, 0.105, 0.29], [-0.45, 1, -0.1])
       on(places[i], armBone)('enamel', turned([[0, 0], [0.005, 0.02], [0.0068, 0.026], [0.0068, 0.13], [0.004, 0.15], [0, 0.153]], 8), GOLD, undefined, m)
