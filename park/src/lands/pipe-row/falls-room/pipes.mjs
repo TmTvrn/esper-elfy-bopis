@@ -79,7 +79,7 @@ export function build() {
     copper(tube([[-w / 2 - 0.08, 0.02, 0], [w / 2 + 0.08, 0.02, 0]], 0.018, {n: 8, straight: true}), f)
     for (const e of [-1, 1]) gold(turned([[0, -0.03], [0.03, 0], [0.02, 0.025], [0, 0.045]], 10), {matrix: aim([e * (w / 2 + 0.08), 0.02, 0], [e, 0, 0]), ...f})
     s.add('cloth', cloth(w, h), {...f, ...BANNER, a: '#d09432', b: '#5a3410', c: '#ffd070', k: [200], side: 'both', smooth: 60})
-    for (const e of [-1, 1]) s.add('cloth', cloth(w, h, w * 0.055, 0.005), {...f, turn: [0, e < 0 ? PI : 0, 0], ...(e < 0 ? {at: [0, 0, 0], size: [-1, 1, 1]} : {}), ...BANNER, a: '#6a2298', side: 'both', smooth: 60})
+    for (const e of [-1, 1]) s.add('cloth', cloth(w, h, w * 0.055, e * 0.006), {...f, ...BANNER, a: '#6a2298', side: 'both', smooth: 60})
     s.add('enamel', splat(w * 0.72, 0.012), {...f, at: [0, -h * 0.42, 0.012], a: '#b6d83a', b: '#4a5a18', c: '#d8f070', wear: 0.2})
     sway.push([p, i])
   }

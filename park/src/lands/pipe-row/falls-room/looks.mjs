@@ -25,6 +25,6 @@ export const CARD = {a: '#ecdcc0', b: '#a58a68', c: '#fff4de', wear: 0.4} // pap
 export const STRIPE = {a: '#b3242c', b: '#5a1418', c: '#d8473f', wear: 0.4} // paper: red stripes on the cups
 export const BANNER = {a: '#5a1c86', b: '#220a38', c: '#d08a34', k: [220]} // cloth: banners and flag
 export const BULB = {a: '#ffac38', c: '#fff0c0', k: [1.6]} // lamp: every warm bulb
-export const SLOT = {a: '#ff9a28', c: '#ffd98a', k: [1.2]} // lamp: port lamps of the tank and light bars of the floor, dimmer
+export const SLOT = {a: '#ff9a28', c: '#ffd98a', k: [1.7]} // lamp: port lamps of the tank and light bars of the floor, dimmer
 export const TEAL_LAMP = {a: '#25d6c2', b: '#0a5a58', c: '#c8fff4', k: [1.2]} // lamp: ports of the Nightsilk trough
 export const PANE = {a: '#cfe8c0', b: '#4f7a50', c: '#ffffff', k: [0.07]} // glass: tank windows and cabinet

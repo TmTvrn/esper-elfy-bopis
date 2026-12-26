@@ -1,7 +1,7 @@
 // The goo works along the left wall: cast bays between iron hoops, windows full of bright goo, a boiler on top of the first bays, and everything a small crew needs to keep it from leaking. It leaks anyway.
 import {Set3} from '../../../style/pbr/kit.mjs'
 import {IRON, DARK_IRON, COPPER, GOO, GOO_TANK, FOAM, SLOT, GOLD, SOOT, PANE, AMBER} from './looks.mjs'
-import {T, PI, TAU, dice, block, slab, turned, tube, ring, bubble, join, put, aim, drip, sagging, smear, bolt, rivet, band, flange, pipe, rounded, roundRect, chain, portLamp, dial, splat} from './parts.mjs'
+import {T, PI, TAU, dice, block, slab, turned, tube, ring, bubble, join, put, aim, drip, sagging, smear, bolt, rivet, band, flange, pipe, rounded, roundRect, chain, portLamp, dial, splat, steam} from './parts.mjs'
 export const ready = true
 /** Hoops stand here, every 1.94 m. Between them lie the bays. */
 export const HOOPS = Array.from({length: 9}, (_, i) => -0.65 - 1.94 * i)
@@ -31,7 +31,6 @@ export function build() {
       // Quiver Glop stands here: a low bay with a slatted air grille instead of a window
       iron(slab([[-3.86, 0.8], [-3.8, 0.8], [-3.8, 1.0], [-3.9, 1.1], [-7.4, 1.1], [-7.4, 0.8]].reverse(), L, 0.01), {at: [0, 0, b]})
       for (let k = 0; k < 6; k++) copper(block(0.045, 0.16, 0.13, 0.012), {at: [-3.79, 0.93, mid + (k - 2.5) * 0.22], turn: [0, 0, 0.12]})
-      s.add('goo', smear(0.6, 0.4, 0.04, 12), {...east(-3.78, 1.05, mid + 0.2), ...GOO})
     } else if (first) {
       // the first bay is one big cast cover, bulged by the pressure behind it
       iron(slab([[-3.9, 0.8], [-3.75, 0.8], [-3.71, 0.92], [-3.72, 1.12], [-3.79, 1.32], [-3.9, 1.48], [-4.05, 1.57], [-7.4, 1.6], [-7.4, 0.8]].reverse(), L, 0.02), {at: [0, 0, b], smooth: 40})
@@ -172,10 +171,13 @@ export function build() {
   // a sagging string from the rail to the ledge, and a chain with a tag
   s.add('goo', sagging([-3.78, 1.52, -6.62], [-3.72, 0.84, -7.02], 0.12, 0.022), GOO)
   dark(chain([-4.02, 1.8, -9.0], [-4.02, 1.8, -9.7], 0.12, 0.055))
+  // two joints that never closed
+  const clouds = [steam([-4.5, 2.62, -2.35], 1.0, 1.7, 0.55), steam([-5.1, 2.5, -2.05], 0.8, 1.3, 0.35)].map(m => s.own(m))
   const hand = s.group.getObjectByName('tank hand')
   return {
     group: s.finish(),
     tick: t => {
+      for (const m of clouds) m.material.uniforms.uTime.value = t
       wheel.children.forEach(m => (m.rotation.z = 0.5 * Math.sin(t * 0.21) * Math.sin(t * 0.13)))
       hand.children.forEach(m => (m.rotation.z = -0.7 + 0.05 * Math.sin(t * 7) * Math.sin(t * 1.3)))
     },

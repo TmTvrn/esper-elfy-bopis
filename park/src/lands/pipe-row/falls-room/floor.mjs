@@ -20,7 +20,7 @@ export function build() {
   {
     // the pool fades out: a dark thin skin around a bright deep middle
     s.add('goo', puddle(r * 1.5, n + 40, 0.004), {at: [x, 0.005, z], ...GOO, a: '#2f6a0c', b: '#0c2404', c: '#5a9a1c', k: [0.5, 0.5, 0]})
-    s.add('goo', puddle(r * 0.86, n, 0.007), {at: [x, 0.0065, z], ...GOO_TANK, k: [1.1, 1, 0]})
+    s.add('goo', puddle(r * 0.86, n, 0.007), {at: [x, 0.0065, z], ...GOO_TANK, k: [1.8, 1, 0]})
   }
   const foam = []
   for (let i = 0; i < 26; i++) foam.push(put(ball(d(0.006, 0.011), 1), [d(-3.1, -0.4), 0.011, d(-2, -9)], [0, 0, 0], [1.6, 0.8, 1.6]))
