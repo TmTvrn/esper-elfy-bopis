@@ -8,7 +8,7 @@ const {NIGHT, LACQUER, STEEL, RED, CREAM, MINT, JEWELS, BAYS} = looks,
   BRASS = {smooth: 35, ...looks.BRASS},
   OLD_BRASS = {smooth: 35, ...looks.OLD_BRASS},
   DARK = {smooth: 35, ...NIGHT, gloss: 0.2}, // seen flat from below: with less shine it stays black
-  GLASS = {a: '#ff9f42', b: '#b8641c', c: '#ffe6b0', k: [1.2]}
+  GLASS = {a: '#ffac38', b: '#b8641c', c: '#fff0b4', k: [1.2]}
 export const MIDDLE = [1.5, -4.15] // x and z of the crown
 /** The mouth of the hood over figure i. */
 export const mouth = i => [BAYS[i], i === 3 ? 4.26 : 3.86, -6.42]
@@ -94,7 +94,7 @@ function lamp(s) {
     s.add('brass', tube(rows.map(([r, y]) => p(r + 0.003, y, i)), 0.0095, {n: 5, straight: true}), BRASS)
   }
   s.add('lamp', new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3)), GLASS)
-  s.add('lamp', new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(dim, 3)), {...GLASS, a: '#f08a24', c: '#ffcc78'})
+  s.add('lamp', new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(dim, 3)), {...GLASS, a: '#f49a28', c: '#ffd880'})
   s.add('brass', turned([[0.1, 3.9], [0.125, 3.872], [0.16, 3.872], [0.192, 3.895], [0.196, 3.92], [0.178, 3.945], [0.15, 3.95]], 24), {...o, ...BRASS})
   s.add('lamp', turned([[0.028, 3.77], [0.118, 3.875], [0.118, 3.89]], 8), {...o, ...GLASS})
   s.add('brass', turned([[0, 3.712], [0.034, 3.772], [0.028, 3.782], [0, 3.79]], 8), {...o, ...BRASS})
@@ -142,8 +142,8 @@ function pipework(s, i) {
   // the jewel: a barrel of colored glass between two rolled collars
   const mid = b.clone().addScaledVector(dir, i === 3 ? -0.12 : -0.02),
     J = onto(mid.toArray(), dir.toArray()),
-    l = i === 3 ? 0.085 : 0.135
-  s.add('crystal', turned([[r * 0.9, -l], [r * 1.18, -l * 0.86], [r * 1.24, 0], [r * 1.18, l * 0.86], [r * 0.9, l]], 10), {matrix: J, a: [JEWELS[0], JEWELS[1], JEWELS[2], JEWELS[6], JEWELS[0], JEWELS[5], JEWELS[6]][i], b: ['#6a0612', '#04443a', '#2c0a6a', '#a85a04', '#6a0612', '#0c1a78', '#a85a04'][i], c: ['#ff4a38', '#4ae8c0', '#a85cff', '#ffdc50', '#ff4a38', '#5c8cff', '#ffdc50'][i], k: [3, 1, 1], wear: 0, gloss: 0.6})
+    l = i === 3 ? 0.085 : 0.165
+  s.add('crystal', turned([[r * 0.9, -l], [r * 1.18, -l * 0.86], [r * 1.24, 0], [r * 1.18, l * 0.86], [r * 0.9, l]], 10), {matrix: J, a: [JEWELS[0], JEWELS[1], JEWELS[2], JEWELS[6], JEWELS[0], JEWELS[5], JEWELS[6]][i], b: ['#6a0612', '#04443a', '#2c0a6a', '#a85a04', '#6a0612', '#0c1a78', '#a85a04'][i], c: ['#ff4a38', '#4ae8c0', '#a85cff', '#ffdc50', '#ff4a38', '#5c8cff', '#ffdc50'][i], k: [5, 1, 1], wear: 0, gloss: 0.6})
   for (const q of [-1, 1]) {
     s.add('brass', turned([[r, -0.03], [r * 1.42, -0.024], [r * 1.5, -0.01], [r * 1.38, 0.002], [r * 1.5, 0.014], [r * 1.42, 0.026], [r, 0.032]], 14), {matrix: J, at: [0, q * (l + 0.012), 0], ...BRASS})
     s.add('brass', tube([[r * 1.27 * Math.cos(q), -l, r * 1.27 * Math.sin(q)], [r * 1.27 * Math.cos(q), l, r * 1.27 * Math.sin(q)]], 0.007, {n: 5, straight: true}), {matrix: J, ...OLD_BRASS}) // tie rods
