@@ -128,11 +128,11 @@ export function chain(a, b, sag = 0.1, link = 0.05, r = 0.007) {
 export function portLamp(s, r, matrix, {into, bars = 3, body = COPPER} = {}) {
   const f = {matrix, into}, up = [PI / 2, 0, 0]
   s.add('brass', turned([[r * 1.34, 0], [r * 1.34, 0.025], [r * 1.24, 0.052], [r * 1.08, 0.058], [r * 0.97, 0.02]], 20), {turn: up, ...f, ...body, smooth: 40})
-  for (let i = 0; i < 6; i++) { const a = ((i + 0.5) / 6) * TAU; s.add('brass', rivet(r * 0.1), {at: [Math.sin(a) * r * 1.22, Math.cos(a) * r * 1.22, 0.05], turn: up, ...f, ...GOLD, smooth: 30}) }
+  for (let i = 0; i < 6; i++) { const a = ((i + 0.5) / 6) * TAU; s.add('brass', rivet(r * 0.1), {at: [Math.sin(a) * r * 1.22, Math.cos(a) * r * 1.22, 0.05], turn: up, ...f, ...GOLD, smooth: 40}) }
   s.add('lamp', turned([[r, 0.012], [r * 0.9, 0.028], [0, 0.05]], 16), {turn: up, ...f, ...SLOT, smooth: 60})
   for (let i = 0; i < bars; i++) {
     const x = ((i + 1) / (bars + 1)) * 2 - 1, h = Math.sqrt(1 - x * x) * r * 2.06
-    s.add('steel', block(r * 0.14, h, 0.034, 0.008), {at: [x * r, 0, 0.052], ...f, ...DARK_IRON})
+    s.add('steel', block(r * 0.14, h, 0.034, 0.008), {at: [x * r, 0, 0.052], ...f, ...DARK_IRON, smooth: 40})
   }
 }
 /** A dial that looks along +z from 0. Its hand is a part of its own, called `name`, if one is given. */
@@ -143,7 +143,7 @@ export function dial(s, r, at, turn, {name, angle = 0.8, deep = 0.16, seed = 1} 
   s.add('paper', turned([[r * 0.9, 0.004], [0, 0.005]], 26), {turn: up, ...f, ...CARD, smooth: 40})
   const ticks = []
   for (let i = 0; i < 12; i++) { const a = (i / 12) * TAU, big = i % 3 === 0; ticks.push(put(block(r * (big ? 0.055 : 0.03), r * (big ? 0.17 : 0.11), 0.004, 0.001), [Math.sin(a) * r * 0.72, Math.cos(a) * r * 0.72, 0.008], [0, 0, -a])) }
-  s.add('enamel', join(ticks), {...f, ...SOOT, wear: 0})
+  s.add('enamel', join(ticks), {...f, ...SOOT, smooth: 40})
   const hands = [[0.62, 0.05, STRIPE.a], [0.4, 0.065, SOOT.a]]
   hands.forEach(([l, w, a], i) => {
     const g = slab([[-w * r, -r * 0.14], [w * r, -r * 0.14], [w * r * 0.75, l * r * 0.8], [0, l * r], [-w * r * 0.75, l * r * 0.8]], 0.007, 0.002)

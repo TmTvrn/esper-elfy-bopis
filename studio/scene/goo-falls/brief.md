@@ -35,7 +35,7 @@ Dark, wet and warm. Three light colors tell the places apart: acid green left, a
 
 ## Pieces
 
-Budget for the room: 260,000 triangles, 170 meshes. The numbers below add up to 247,000 and 160.
+Budget for the room: 260,000 triangles, 170 meshes. Finished so far: cave 17,000 and 12, tank 56,000 and 24, pipes 30,000 and 31, floor 13,000 and 12. That is 24,000 triangles more than planned, so the other eight pieces share about 143,000 triangles and 90 meshes. Give all metal and enamel `smooth: 40`, then it joins into few meshes.
 
 ### floor · 18,000 triangles, 10 meshes
 

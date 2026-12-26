@@ -15,7 +15,7 @@ function cloth(w, h, inset = 0, lift = 0) {
 }
 export function build() {
   const s = new Set3('pipes'), d = dice(4)
-  const claret = (g, o) => s.add('enamel', g, {...CLARET, ...o}), gold = (g, o) => s.add('brass', g, {...GOLD, smooth: 40, ...o}), copper = (g, o) => s.add('brass', g, {...COPPER, smooth: 40, ...o}), dark = (g, o) => s.add('steel', g, {...DARK_IRON, ...o}), goo = (g, o) => s.add('goo', g, {...GOO, ...o})
+  const claret = (g, o) => s.add('enamel', g, {...CLARET, smooth: 40, ...o}), gold = (g, o) => s.add('brass', g, {...GOLD, smooth: 40, ...o}), copper = (g, o) => s.add('brass', g, {...COPPER, smooth: 40, ...o}), dark = (g, o) => s.add('steel', g, {...DARK_IRON, smooth: 40, ...o}), goo = (g, o) => s.add('goo', g, {...GOO, ...o})
   /** An eight-sided beam from a to b. Straps sit where `at` says, 0..1; under some of them goo has found a way. */
   const beam = (a, b, r, at, look = CLARET, drops = []) => {
     const A = V(a), B = V(b), dir = B.clone().sub(A), on = t => A.clone().addScaledVector(dir, t).toArray(), n = 7, long = dir.length() / n
@@ -23,9 +23,9 @@ export function build() {
     for (let i = 0; i < n; i++) s.add('enamel', turned([[0, 0], [r * 0.95, 0], [r, r * 0.05], [r, long - r * 0.05], [r * 0.95, long], [0, long]], 8, {start: PI / 8}), {matrix: aim(on(i / n).map((v, k) => v + (k ? d(-0.008, 0.008) : 0)), dir.toArray()), ...look, ...(i % 3 === 1 ? {a: '#5a1140'} : {}), along: 'x'})
     for (const t of at) {
       const o = dir.toArray()
-      copper(turned([[r * 0.9, -0.085], [r + 0.028, -0.085], [r + 0.036, -0.077], [r + 0.036, 0.077], [r + 0.028, 0.085], [r * 0.9, 0.085]], 8, {start: PI / 8}), {matrix: aim(on(t), o), smooth: 0})
+      copper(turned([[r * 0.9, -0.085], [r + 0.028, -0.085], [r + 0.036, -0.077], [r + 0.036, 0.077], [r + 0.028, 0.085], [r * 0.9, 0.085]], 8, {start: PI / 8}), {matrix: aim(on(t), o)})
       dark(turned([[r, -0.05], [r + 0.05, -0.05], [r + 0.05, 0.05], [r, 0.05]], 8, {start: PI / 8}), {matrix: aim(on(t), o)})
-      for (let k = 0; k < 8; k++) { const q = (k / 8) * 2 * PI + PI / 4; if (k % 2) continue; const m1 = aim(on(t), o); gold(bolt(0.019), {matrix: m1.multiply(aim([Math.sin(q) * (r * 0.924 + 0.046), 0, Math.cos(q) * (r * 0.924 + 0.046)], [Math.sin(q), 0, Math.cos(q)])), smooth: 30}) }
+      for (let k = 0; k < 8; k++) { const q = (k / 8) * 2 * PI + PI / 4; if (k % 2) continue; const m1 = aim(on(t), o); gold(bolt(0.019), {matrix: m1.multiply(aim([Math.sin(q) * (r * 0.924 + 0.046), 0, Math.cos(q) * (r * 0.924 + 0.046)], [Math.sin(q), 0, Math.cos(q)])), smooth: 40}) }
     }
     for (const [t, l, q] of drops) goo(drip(l, q, {n: 8, wide: 2}), {at: on(t).map((v, k) => (k === 1 ? v - r * 0.9 : v))})
   }
@@ -35,12 +35,12 @@ export function build() {
   beam([-4.9, 4.55, -13.9], [4.25, 4.5, -13.9], 0.16, [0.2, 0.46, 0.76], CLARET, [[0.56, 0.3, 0.036]])
   // the post for the tally board, held by the great beam
   claret(block(0.4, 1.6, 0.34, 0.05), {at: [2.67, 3.28, -6.02], along: 'y'})
-  for (const [y, h] of [[2.52, 0.14], [4.0, 0.12]]) { copper(block(0.46, h, 0.4, 0.02), {at: [2.67, y, -6.02], smooth: 0}); for (const x of [-0.14, 0.14]) gold(bolt(0.02), {matrix: aim([2.67 + x, y, -5.82], [0, 0, 1])}) }
+  for (const [y, h] of [[2.52, 0.14], [4.0, 0.12]]) { copper(block(0.46, h, 0.4, 0.02), {at: [2.67, y, -6.02]}); for (const x of [-0.14, 0.14]) gold(bolt(0.02), {matrix: aim([2.67 + x, y, -5.82], [0, 0, 1])}) }
   gold(turned([[0, -0.2], [0.05, -0.18], [0.07, -0.12], [0.04, -0.07], [0.12, -0.03], [0.13, 0]], 12), {at: [2.67, 2.45, -6.02]})
 
   // ---- the return pipe from the vat over the walkway to the tank, square-shouldered like the beams
   const back = rounded([[0.94, 3.62, -3.2], [0.9, 3.7, -4.7], [0.5, 3.8, -7.3], [-0.3, 3.86, -7.8], [-4.9, 3.86, -7.82], [-5.25, 3.6, -7.82], [-5.25, 1.6, -7.82]], 0.42, 4)
-  s.add('enamel', tube(back, 0.155, {n: 8, straight: true}), {...CLARET, smooth: 0})
+  s.add('enamel', tube(back, 0.155, {n: 8, straight: true}), {...CLARET})
   const c = new T.CatmullRomCurve3(back.map(p => V(p)), false, 'centripetal')
   for (const t of [0.13, 0.33, 0.46, 0.6, 0.72, 0.86]) copper(band(0.165, 0.11, 0.026, 18), {matrix: aim(c.getPointAt(t).toArray(), c.getTangentAt(t).toArray())})
   copper(flange(0.165, {n: 20, bolts: 8, wide: 0.1, out: 0.06}), {matrix: aim(c.getPointAt(0.02).toArray(), c.getTangentAt(0.02).toArray())})
@@ -93,16 +93,16 @@ export function build() {
   }
   const G = [-1.54, 0, -16.42]
   claret(slab(arch(0.3, 0.02, 0.35), 0.34, 0.03), {at: [G[0], 0, G[2] - 0.17], along: 'y'})
-  copper(slab(arch(0.06, 0, 0.3), 0.44, 0.02), {at: [G[0], 0, G[2] - 0.22], smooth: 30})
-  copper(slab(arch(0.34, 0.27, 0.3), 0.4, 0.02), {at: [G[0], 0, G[2] - 0.2], smooth: 30})
+  copper(slab(arch(0.06, 0, 0.3), 0.44, 0.02), {at: [G[0], 0, G[2] - 0.22], smooth: 40})
+  copper(slab(arch(0.34, 0.27, 0.3), 0.4, 0.02), {at: [G[0], 0, G[2] - 0.2], smooth: 40})
   for (const e of [-1, 1]) {
-    copper(block(0.5, 0.36, 0.56, 0.04), {at: [G[0] + e * 2.7, 0.18, G[2]], smooth: 0})
+    copper(block(0.5, 0.36, 0.56, 0.04), {at: [G[0] + e * 2.7, 0.18, G[2]]})
     dark(block(0.44, 0.1, 0.5, 0.02), {at: [G[0] + e * 2.7, 0.44, G[2]]})
-    for (const y of [0.9, 1.7, 2.5]) { copper(block(0.4, 0.09, 0.46, 0.014), {at: [G[0] + e * 2.7, y, G[2]], smooth: 0}); for (const k of [-0.1, 0.1]) gold(bolt(0.02), {matrix: aim([G[0] + e * 2.7 + k, y, G[2] + 0.23], [0, 0, 1])}) }
+    for (const y of [0.9, 1.7, 2.5]) { copper(block(0.4, 0.09, 0.46, 0.014), {at: [G[0] + e * 2.7, y, G[2]]}); for (const k of [-0.1, 0.1]) gold(bolt(0.02), {matrix: aim([G[0] + e * 2.7 + k, y, G[2] + 0.23], [0, 0, 1])}) }
   }
-  for (const x of [-1.3, -0.65, 0.65, 1.3]) copper(block(0.09, 0.4, 0.46, 0.014), {at: [G[0] + x, 4.59, G[2]], smooth: 0})
+  for (const x of [-1.3, -0.65, 0.65, 1.3]) copper(block(0.09, 0.4, 0.46, 0.014), {at: [G[0] + x, 4.59, G[2]]})
   // the mark in a brass wreath on the crown
-  dark(turned([[0, 0], [0.36, 0], [0.36, 0.06], [0.3, 0.09], [0, 0.09]], 20), {at: [G[0], 4.6, G[2] + 0.16], turn: [PI / 2, 0, 0], smooth: 30})
+  dark(turned([[0, 0], [0.36, 0], [0.36, 0.06], [0.3, 0.09], [0, 0.09]], 20), {at: [G[0], 4.6, G[2] + 0.16], turn: [PI / 2, 0, 0], smooth: 40})
   gold(ring(0.34, 0.035, {n: 28, m: 8}), {at: [G[0], 4.6, G[2] + 0.25]})
   s.add('enamel', splat(0.52, 0.03), {at: [G[0], 4.6, G[2] + 0.25], a: '#b6d83a', b: '#4a5a18', c: '#d8f070', wear: 0.3})
   goo(smear(0.8, 0.5, 0.05, 6, {gap: 0.26}), {at: [G[0] + 1.5, 4.62, G[2] + 0.2]})

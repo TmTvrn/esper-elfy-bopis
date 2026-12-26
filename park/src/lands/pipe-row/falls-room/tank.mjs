@@ -15,7 +15,7 @@ const hoop = (out, inn, wide, form = outline) => slab([...form(out), ...form(inn
 
 export function build() {
   const s = new Set3('tank'), d = dice(3), east = (x, y, z, more = {}) => ({at: [x, y, z], turn: EAST, ...more})
-  const iron = (g, o) => s.add('enamel', g, {...IRON, ...o}), dark = (g, o) => s.add('steel', g, {...DARK_IRON, along: 'z', ...o}), copper = (g, o) => s.add('brass', g, {...COPPER, smooth: 40, ...o}), gold = (g, o) => s.add('brass', g, {...GOLD, smooth: 40, ...o})
+  const iron = (g, o) => s.add('enamel', g, {...IRON, smooth: 40, ...o}), dark = (g, o) => s.add('steel', g, {...DARK_IRON, smooth: 40, ...o}), copper = (g, o) => s.add('brass', g, {...COPPER, smooth: 40, ...o}), gold = (g, o) => s.add('brass', g, {...GOLD, smooth: 40, ...o})
   const rivets = [], studs = (x, y, from, to, n, r = 0.012) => { for (let i = 0; i < n; i++) rivets.push(put(rivet(r), [x, y, from + ((to - from) * i) / Math.max(1, n - 1)], [0, 0, -PI / 2])) }
 
   // ---- the body of each bay
@@ -38,7 +38,7 @@ export function build() {
       // window: copper frame, black seal, thick glass, goo behind with bubbles that crowd at the bottom
       const w = L - 0.12, h = 0.6, at = [-3.835, 1.15, mid], turn = [0, PI / 2, 0], tip = new T.Matrix4().makeTranslation(...at).multiply(new T.Matrix4().makeRotationZ(LEAN)).multiply(new T.Matrix4().makeRotationY(PI / 2)), f = {matrix: tip}
       const hole = (x, y, r) => roundRect(x, y, r).reverse()
-      copper(slab(roundRect(w, h, 0.15), 0.07, 0.016, {holes: [hole(w - 0.15, h - 0.15, 0.1)]}), {...f, smooth: 30})
+      copper(slab(roundRect(w, h, 0.15), 0.07, 0.016, {holes: [hole(w - 0.15, h - 0.15, 0.1)]}), {...f, smooth: 40})
       s.add('enamel', slab(roundRect(w - 0.12, h - 0.12, 0.11), 0.05, 0.01, {holes: [hole(w - 0.21, h - 0.21, 0.08)]}), {at: [0, 0, 0.012], ...f, ...SOOT})
       s.add('glass', slab(roundRect(w - 0.18, h - 0.18, 0.08), 0.014, 0.004), {at: [0, 0, 0.03], ...f, ...PANE})
       const g = new T.PlaneGeometry(w - 0.1, h - 0.1, 18, 6), P = g.attributes.position
@@ -50,25 +50,25 @@ export function build() {
       s.add('goo', join(foam), {...f, ...FOAM})
       for (const sx of [-1, 1]) for (const sy of [-1, 1]) gold(bolt(0.016), {matrix: tip.clone().multiply(aim([sx * (w / 2 - 0.055), sy * (h / 2 - 0.055), 0.07], [0, 0, 1]))})
       // a lip under the roof, rounded, so that the top never shows a bare edge
-      iron(slab([[-3.98, 1.4], [-3.87, 1.42], [-3.9, 1.52], [-4.0, 1.6], [-4.14, 1.64], [-4.3, 1.64], [-4.3, 1.5]].reverse(), L, 0.012), {at: [0, 0, b], smooth: 34})
+      iron(slab([[-3.98, 1.4], [-3.87, 1.42], [-3.9, 1.52], [-4.0, 1.6], [-4.14, 1.64], [-4.3, 1.64], [-4.3, 1.5]].reverse(), L, 0.012), {at: [0, 0, b], smooth: 40})
       dark(block(0.24, 0.05, L, 0.012), {at: [-4.24, 1.65, mid]})
     }
     // ---- what the crew has bolted to the plinth
     const port = PORTS[i]
-    iron(slab(roundRect(0.52, 0.5, 0.1), 0.026, 0.008), {...east(-3.768, 0.42, port), a: '#234a44'})
+    iron(slab(roundRect(0.52, 0.5, 0.1), 0.026, 0.008), {...east(-3.768, 0.42, port), a: '#3a5f58'})
     portLamp(s, 0.125, new T.Matrix4().makeTranslation(-3.745, 0.42, port).multiply(new T.Matrix4().makeRotationY(PI / 2)))
     for (const e of [-1, 1]) {
       const from = e < 0 ? b : port + 0.3, to = e < 0 ? port - 0.3 : a, wide = to - from - 0.08, z = (from + to) / 2
       if (wide < 0.24) continue
       const kind = (i * 2 + (e + 1) / 2) % 4
-      copper(slab(roundRect(wide, 0.44, 0.06), 0.022, 0.007, {holes: [roundRect(wide - 0.07, 0.37, 0.04).reverse()]}), {...east(-3.768, 0.42, z), smooth: 30})
+      copper(slab(roundRect(wide, 0.44, 0.06), 0.022, 0.007, {holes: [roundRect(wide - 0.07, 0.37, 0.04).reverse()]}), {...east(-3.768, 0.42, z), smooth: 40})
       if (kind === 0) for (let k = 0; k < 5; k++) dark(block(0.03, 0.035, wide - 0.09, 0.008), {at: [-3.752, 0.29 + k * 0.066, z], turn: [0, 0, -0.45]}) // vent
       else if (kind === 1) { // hatch with a hinge and a handle worn bright
-        iron(slab(roundRect(wide - 0.1, 0.34, 0.03), 0.024, 0.008), {...east(-3.766, 0.42, z), a: '#1a3833'})
+        iron(slab(roundRect(wide - 0.1, 0.34, 0.03), 0.024, 0.008), {...east(-3.766, 0.42, z)})
         gold(tube(rounded([[-3.742, 0.36, z - wide * 0.28], [-3.7, 0.36, z - wide * 0.28], [-3.7, 0.5, z - wide * 0.28], [-3.742, 0.5, z - wide * 0.28]], 0.02), 0.009, {n: 6, straight: true}))
         for (const y of [0.32, 0.52]) dark(block(0.03, 0.05, 0.07, 0.008), {at: [-3.742, y, z + wide * 0.36]})
       } else if (kind === 2) { // two drawers for tools
-        for (const y of [0.33, 0.51]) { iron(slab(roundRect(wide - 0.1, 0.15, 0.02), 0.03, 0.008), {...east(-3.766, y, z), a: '#234a44'}); gold(block(0.026, 0.022, 0.13, 0.008), {at: [-3.728, y, z]}) }
+        for (const y of [0.33, 0.51]) { iron(slab(roundRect(wide - 0.1, 0.15, 0.02), 0.03, 0.008), {...east(-3.766, y, z), a: '#3a5f58'}); gold(block(0.026, 0.022, 0.13, 0.008), {at: [-3.728, y, z]}) }
       } else { // small pipes that come out and go in again
         for (const k of [-1, 0, 1]) copper(tube(rounded([[-3.8, 0.27, z + k * 0.09], [-3.715, 0.27, z + k * 0.09], [-3.715, 0.57, z + k * 0.09], [-3.8, 0.57, z + k * 0.09]], 0.05), 0.022, {n: 7, straight: true}))
         dark(block(0.03, 0.045, wide - 0.1, 0.01), {at: [-3.708, 0.42, z]})
@@ -81,8 +81,8 @@ export function build() {
   // ---- hoops: a broad copper band with an iron one on top, following the outline
   HOOPS.forEach((z, i) => {
     const form = i === 5 || i === 6 ? low : outline, top = form === low
-    copper(hoop(0.035, -0.14, 0.22, form), {at: [0, 0, z - 0.11], smooth: 30})
-    dark(hoop(0.066, 0.0, 0.13, form), {at: [0, 0, z - 0.065], smooth: 30})
+    copper(hoop(0.035, -0.14, 0.22, form), {at: [0, 0, z - 0.11], smooth: 40})
+    dark(hoop(0.066, 0.0, 0.13, form), {at: [0, 0, z - 0.065], smooth: 40})
     for (const [x, y, a] of top ? [[-3.654, 0.25, 0], [-3.654, 0.6, 0], [-3.68, 0.94, 0.1]] : [[-3.654, 0.25, 0], [-3.654, 0.6, 0], [-3.682, 1.03, 0.16], [-3.742, 1.28, 0.3], [-3.87, 1.52, 0.8]]) gold(bolt(0.02), {matrix: aim([x, y, z], [Math.cos(a), Math.sin(a), 0])})
     dark(block(0.13, 0.13, 0.28, 0.025), {at: [-3.7, 0.065, z]}) // foot
   })
@@ -104,7 +104,7 @@ export function build() {
   rail(-8.75, -9.95)
   rail(-14.5, -15.9)
   for (const z of [-12.75, -13.45]) { // filler caps
-    dark(turned([[0.17, 0], [0.17, 0.05], [0.14, 0.07], [0.14, 0.11], [0.155, 0.12], [0.15, 0.17], [0.09, 0.2], [0, 0.205]], 16), {at: [-4.3, 1.66, z], smooth: 34})
+    dark(turned([[0.17, 0], [0.17, 0.05], [0.14, 0.07], [0.14, 0.11], [0.155, 0.12], [0.15, 0.17], [0.09, 0.2], [0, 0.205]], 16), {at: [-4.3, 1.66, z], smooth: 40})
     gold(ring(0.045, 0.011, {n: 12, m: 6}), {at: [-4.3, 1.9, z]})
   }
   // glass box that shows the pressure, with a bulb in its lid
@@ -124,16 +124,16 @@ export function build() {
   // ---- the boiler on top of the first bays
   const loaf = (w, h, r = 0.32) => { const p = roundRect(w, h, r, 5); return p.map(([x, y]) => [x, y < 0 ? Math.max(y, -h / 2) : y]) }
   const B = [-4.72, 2.08]
-  iron(slab(loaf(1.3, 0.8), 3.0, 0.04), {at: [B[0], B[1], -3.2], smooth: 34})
+  iron(slab(loaf(1.3, 0.8), 3.0, 0.04), {at: [B[0], B[1], -3.2], smooth: 40})
   for (const [z, w] of [[-0.35, 0.14], [-1.62, 0.12], [-2.5, 0.12], [-3.18, 0.2]]) {
-    copper(slab(loaf(1.4, 0.9, 0.36), w, 0.016), {at: [B[0], B[1], z - w / 2], smooth: 30})
-    dark(slab(loaf(1.44, 0.94, 0.37), w * 0.5, 0.012), {at: [B[0], B[1], z - w / 4], smooth: 30})
+    copper(slab(loaf(1.4, 0.9, 0.36), w, 0.016), {at: [B[0], B[1], z - w / 2], smooth: 40})
+    dark(slab(loaf(1.44, 0.94, 0.37), w * 0.5, 0.012), {at: [B[0], B[1], z - w / 4], smooth: 40})
     for (const y of [1.9, 2.26]) gold(bolt(0.018), {matrix: aim([B[0] + 0.722, y, z], [1, 0, 0])})
     dark(block(1.0, 0.12, w * 1.3, 0.02), {at: [B[0], 1.66, z]})
   }
   for (const [z, w] of [[-0.98, 0.94], [-2.06, 0.62]]) {
     const f = east(-4.075, 2.03, z)
-    copper(slab(roundRect(w, 0.46, 0.13), 0.05, 0.014, {holes: [roundRect(w - 0.12, 0.34, 0.09).reverse()]}), {...f, smooth: 30})
+    copper(slab(roundRect(w, 0.46, 0.13), 0.05, 0.014, {holes: [roundRect(w - 0.12, 0.34, 0.09).reverse()]}), {...f, smooth: 40})
     s.add('goo', slab(roundRect(w - 0.06, 0.4, 0.1), 0.02, 0.005), {...f, ...GOO_TANK})
     s.add('glass', slab(roundRect(w - 0.1, 0.36, 0.09), 0.012, 0.003), {...f, at: [-4.045, 2.03, z], ...PANE})
     const foam = []
@@ -153,8 +153,8 @@ export function build() {
   copper(flange(0.075, {n: 16, bolts: 6, wide: 0.05, out: 0.05}), {matrix: aim(back.map((v, k) => v + look[k] * 0.2), look)})
   const wheel = s.part('tank wheel', hub), W = {into: 'tank wheel'}, RED = {a: '#a8301c', b: '#3a1410', c: '#7a1c12', wear: 0.6}
   wheel.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), new T.Vector3(...look).normalize())
-  s.add('enamel', join([put(ring(0.18, 0.02, {n: 28, m: 9}), [0, 0, 0.05]), ...Array.from({length: 5}, (_, k) => put(tube([[0, 0.03, 0.03], [0, 0.1, 0.036], [0, 0.175, 0.05]], t => 0.015 - 0.004 * t, {n: 7, steps: 4}), [0, 0, 0], [0, 0, (k / 5) * TAU])), put(turned([[0.045, 0], [0.045, 0.05], [0.03, 0.062]], 12), [0, 0, 0], [PI / 2, 0, 0])]), {...W, ...RED, smooth: 50})
-  s.add('brass', bolt(0.024), {...W, at: [0, 0, 0.055], turn: [PI / 2, 0, 0], ...GOLD, smooth: 30})
+  s.add('enamel', join([put(ring(0.18, 0.02, {n: 28, m: 9}), [0, 0, 0.05]), ...Array.from({length: 5}, (_, k) => put(tube([[0, 0.03, 0.03], [0, 0.1, 0.036], [0, 0.175, 0.05]], t => 0.015 - 0.004 * t, {n: 7, steps: 4}), [0, 0, 0], [0, 0, (k / 5) * TAU])), put(turned([[0.045, 0], [0.045, 0.05], [0.03, 0.062]], 12), [0, 0, 0], [PI / 2, 0, 0])]), {...W, ...RED, smooth: 40})
+  s.add('brass', bolt(0.024), {...W, at: [0, 0, 0.055], turn: [PI / 2, 0, 0], ...GOLD, smooth: 40})
 
   // ---- pipes: one climbs the front of the first bay, two come out of the rock above the boiler
   pipe(s, rounded([[-3.74, 0.1, -1.98], [-3.74, 1.42, -1.98], [-3.84, 1.72, -1.98], [-4.25, 1.98, -1.98]], 0.1), 0.055, COPPER, {material: 'brass', bands: [0.3], flanges: [0.08, 0.6], n: 12, wide: 0.08})
@@ -167,7 +167,7 @@ export function build() {
   dark(block(0.14, 0.34, 0.12, 0.025), {at: [-4.16, 1.76, -5.3], turn: [0, 0.6, 0]})
   dial(s, 0.21, [-4.02, 2.12, -5.18], [0, 0.6, 0], {name: 'tank hand', angle: 0.7, deep: 0.2})
   gold(tube(rounded([[-4.16, 1.9, -5.36], [-4.3, 2.0, -5.5], [-4.3, 1.62, -5.7]], 0.08), 0.016, {n: 7, straight: true}))
-  s.add('steel', join(rivets), {...DARK_IRON, a: '#8a8078', wear: 0.6, smooth: 40})
+  s.add('steel', join(rivets), {...DARK_IRON, a: '#8a8078', smooth: 40})
   // a sagging string from the rail to the ledge, and a chain with a tag
   s.add('goo', sagging([-3.78, 1.52, -6.62], [-3.72, 0.84, -7.02], 0.12, 0.022), GOO)
   dark(chain([-4.02, 1.8, -9.0], [-4.02, 1.8, -9.7], 0.12, 0.055))
