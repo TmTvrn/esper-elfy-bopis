@@ -64,12 +64,12 @@ function end(s, q) {
   s.add('brass', sweep([[x(-0.004), 0.09], [x(lean(0.09)), 0.09], [x(lean(1.6)), 1.6], ...arc(0, 1.6).slice(1), [x(-0.004), 1.7]], frames(-3.146, -4.11)), BRONZE)
   // shoulder: thicker, in front and behind
   for (const [z0, z1] of [[-3.128, -3.36], [-3.93, -4.125]]) {
-    s.add('brass', sweep([[x(-0.03), 1.44], [x(lean(1.44) + 0.012), 1.42], [x(lean(1.6) + 0.018), 1.61], ...arc(0.018, 1.618).slice(1), [x(-0.03), 1.718]], frames(z0, z1)), BRASS)
-    s.add('brass', sweep([[x(-0.036), 1.425], [x(lean(1.4) + 0.02), 1.4], [x(lean(1.4) + 0.026), 1.412], [x(lean(1.44) + 0.022), 1.44], [x(-0.036), 1.452]], frames(z0 + 0.006, z1 - 0.006)), OLD_BRASS)
+    s.add('brass', sweep([[x(-0.03), 1.44], [x(lean(1.44) + 0.012), 1.42], [x(lean(1.6) + 0.018), 1.61], ...arc(0.018, 1.618).slice(1), [x(-0.03), 1.718]], frames(z0, z1)), OLD_BRASS)
+    s.add('brass', sweep([[x(-0.036), 1.425], [x(lean(1.4) + 0.02), 1.4], [x(lean(1.4) + 0.026), 1.412], [x(lean(1.44) + 0.022), 1.44], [x(-0.036), 1.452]], frames(z0 + 0.006, z1 - 0.006)), BRASS)
   }
   // a raised field with a spark on the front of the shoulder
-  s.add('brass', slab([[-0.052, 0], [0.052, 0], [0.052, 0.15], [0.02, 0.19], [-0.052, 0.19]].map(([u, v]) => [q * u, v]), 0.012, 0.005, {holes: [[[-0.04, 0.012], [0.04, 0.012], [0.04, 0.145], [0.014, 0.177], [-0.04, 0.177]].map(([u, v]) => [q * u, v])]}), {at: [x(0.062), 1.475, -3.13], ...OLD_BRASS})
-  s.add('brass', spark(0.045, 0.012), {at: [x(0.058), 1.565, -3.128], ...OLD_BRASS})
+  s.add('brass', slab([[-0.052, 0], [0.052, 0], [0.052, 0.15], [0.02, 0.19], [-0.052, 0.19]].map(([u, v]) => [q * u, v]), 0.012, 0.005, {holes: [[[-0.04, 0.012], [0.04, 0.012], [0.04, 0.145], [0.014, 0.177], [-0.04, 0.177]].map(([u, v]) => [q * u, v])]}), {at: [x(0.062), 1.475, -3.13], ...BRASS})
+  s.add('brass', spark(0.045, 0.012), {at: [x(0.058), 1.565, -3.128], ...BRASS})
   s.add('brass', sweep([[x(-0.02), 0.088], [x(0.188), 0.088], [x(0.188), 0.13], [x(0.18), 0.36], [x(0.172), 0.385], [x(-0.02), 0.385]], frames(-3.132, -4.12)), BRONZE)
   s.add('brass', sweep([[x(-0.024), 0.375], [x(0.186), 0.375], [x(0.192), 0.39], [x(0.18), 0.408], [x(-0.024), 0.41]], frames(-3.126, -4.122)), BRASS)
   // a groove and rivets on the front of the cheek
@@ -103,9 +103,18 @@ function wheel(s) {
   s.add('brass', block(0.62, 0.05, 0.3, 0.014), {at: [X, 1.722, Z - 0.1], ...OLD_BRASS})
   s.add('brass', slab([[-0.24, 0], [0.24, 0], [0.2, 0.06], [0.12, 0.14], [0.1, 0.36], [0.13, 0.42], [0.09, 0.53], [-0.09, 0.53], [-0.13, 0.42], [-0.1, 0.36], [-0.12, 0.14], [-0.2, 0.06]], 0.11, 0.02), {at: [X, 1.74, Z - 0.2], ...OLD_BRASS})
   for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) s.add('brass', stud(0.022, 0.016), {at: [X + i * 0.27, 1.747, Z - 0.1 + j * 0.11], ...BRASS})
-  s.add('steel', turned([[0.06, 0], [0.06, 0.06], [0.07, 0.07], [0.07, 0.1], [0, 0.1]], 14), {at: [X, Y, Z - 0.17], turn: [-PI / 2, 0, 0], smooth: 35, ...STEEL})
+  s.add('brass', turned([[0.06, 0], [0.06, 0.06], [0.07, 0.07], [0.07, 0.1], [0, 0.1]], 14), {at: [X, Y, Z - 0.17], turn: [-PI / 2, 0, 0], smooth: 35, ...BRASS})
   s.add('enamel', turned([[0.29, 0], [0.3, 0.012], [0.28, 0.024], [0, 0.03]], 28), {at: [X, Y, Z - 0.075], turn: [PI / 2, 0, 0], smooth: 35, ...NIGHT})
   s.add('brass', turned([[0.29, 0], [0.3, 0.012], [0.12, 0.03], [0.1, 0.05], [0, 0.05]].map(([r, y]) => [r, y]), 28), {at: [X, Y, Z - 0.07], turn: [-PI / 2, 0, 0], ...OLD_BRASS})
+  // the lock seen from the shopping aisle: a red cover under eight ribs, bolts round the edge
+  s.add('enamel', turned([[0.262, 0], [0.262, 0.022], [0.12, 0.05], [0, 0.052]], 28), {at: [X, Y, Z - 0.072], turn: [-PI / 2, 0, 0], smooth: 35, ...RED})
+  s.add('brass', ring(0.27, 0.014, {n: 28, m: 6}), {at: [X, Y, Z - 0.088], ...BRASS})
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * TAU + PI / 8,
+      p = (r, z) => [X + r * Math.cos(a), Y + r * Math.sin(a), Z - z]
+    s.add('brass', tube([p(0.1, 0.126), p(0.262, 0.094)], 0.013, {n: 6, straight: true}), BRASS)
+    s.add('brass', stud(0.016, 0.012), {at: p(0.285, 0.086), turn: [-PI / 2, 0, 0], ...BRASS})
+  }
   // the wheel itself
   const g = s.part('wheel', [X, Y, Z]),
     o = {into: 'wheel'},
