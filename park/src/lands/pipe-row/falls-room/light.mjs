@@ -5,8 +5,8 @@ export const LIGHT = {
   // no window here: the dome is the glow of the goo behind the monster, thrown over the left half of the hall
   dome: {at: [-5.4, 4.7, -7.2], radius: 1.1, color: '#8ee02a', power: 3},
   beams: [
-    {from: [2.14, 3.4, -3.9], to: [2.0, 0.6, -3.9], wide: [0.28, 1.0], color: '#ffb45a', power: 0.09},
-    {from: [1.84, 3.6, -6.4], to: [1.8, 0.8, -6.4], wide: [0.22, 0.9], color: '#ffb45a', power: 0.12},
+    {from: [2.14, 3.4, -3.9], to: [2.0, 0.6, -3.9], wide: [0.28, 1.0], color: '#ffb45a', power: 0.06},
+    {from: [1.84, 3.6, -6.4], to: [1.8, 0.8, -6.4], wide: [0.22, 0.9], color: '#ffb45a', power: 0.05},
   ],
   fill: {above: '#43506a', below: '#4d5a2c', power: 2.3},
   front: {from: [0.25, 0.35, 1], color: '#f0c0a0', power: 2.3},
@@ -26,7 +26,7 @@ export const LIGHT = {
     {at: [-3.9, 2.9, -9.8], color: GOO, power: 3.0, size: 0.5}, // 11 the curtain, near end
     {at: [-3.9, 2.9, -13.4], color: GOO, power: 3.0, size: 0.5}, // 12 the curtain, far end
     {at: [-2.2, 3.6, -3.4], color: GOO, power: 1.4, size: 0.4}, // 13 goo between the claws, light from below on the hand
-    {at: [2.75, 1.9, -4.3], color: '#ff8c5a', power: 1.5, size: 0.4}, // 14 the cabinet, on wave and scout
+    {at: [2.95, 1.95, -4.75], color: '#ffa878', power: 2.9, size: 0.4}, // 14 the cabinet, on wave and scout
     {at: [1.0, 1.2, -4.2], color: '#8a4cff', power: 0.9, size: 0.3}, // 15 violet from the oil film, inside the wave
   ],
 }

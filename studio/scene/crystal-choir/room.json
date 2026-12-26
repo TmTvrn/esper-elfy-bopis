@@ -1,0 +1,9 @@
+{
+  "title": "Crystal Choir",
+  "view": "roomCrystal",
+  "module": "/src/lands/cloud-garden/choir-room/index.mjs",
+  "origin": [-30.5, 12.08, -40.5],
+  "box": [-11, -0.4, -14, 11, 7, 6],
+  "packs": true,
+  "camera": {"at": [0, 1.62, 0], "look": [0, 3.01, -8.8], "fov": 70}
+}

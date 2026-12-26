@@ -10,13 +10,16 @@ export const GLOSS = {a: '#dedade', b: '#6a5a68', c: '#ffffff', coat: 1, rough: 
   WET = {a: '#ffffff', b: '#a08aa0', c: '#ffffff', smooth: 60} // eye
 const LOOKS = {gloss: ['vinyl', GLOSS], matte: ['vinyl', MATTE], eye: ['eye', WET]}
 
-/** Gives put() for a figure at `at`, `size` times as large as on the gallery. `more` goes to every part: into. Other materials than gloss, matte, eye take a look instead of a tint. */
-export function stage(s, {at, turn = [0, 0, 0], size = 1, ...more}) {
+/** Gives put() for a figure at `at`, `size` times as large as on the gallery. `more` goes to every part: into. crush: for tiny ones, corners closer than this many meters become one, and parts smaller than `least` are left out. Other materials than gloss, matte, eye take a look instead of a tint. */
+/** How coarse the seven on the gallery are. 1 is finer than anybody can see from down there. */
+export const STAR = 1.25
+export function stage(s, {at, turn = [0, 0, 0], size = 1, crush, least = 0, ...more}) {
   const matrix = new T.Matrix4().compose(new T.Vector3(...at), new T.Quaternion().setFromEuler(new T.Euler(...turn, 'YXZ')), Array.isArray(size) ? new T.Vector3(...size) : new T.Vector3(size, size, size)),
     make = matrix => {
       const put = (name, shape, color, o = {}) => {
+        if (least && size3(shape) < least) return
         const [material, look] = LOOKS[name] ?? [name, {smooth: 40, ...color}]
-        s.add(material, shape, {...look, ...(LOOKS[name] && {tint: color}), ...more, ...o, matrix})
+        s.add(material, crush && name !== 'eye' ? crushed(shape, crush) : shape, {...look, ...(LOOKS[name] && {tint: color}), ...more, ...o, matrix})
       }
       /** The same, for parts that turn together around `at`. */
       put.turned = (at, turn) => make(matrix.clone().multiply(new T.Matrix4().compose(new T.Vector3(...at), new T.Quaternion().setFromEuler(new T.Euler(...turn, 'YXZ')), new T.Vector3(1, 1, 1))).multiply(new T.Matrix4().makeTranslation(...at.map(v => -v))))
@@ -24,6 +27,31 @@ export function stage(s, {at, turn = [0, 0, 0], size = 1, ...more}) {
       return put
     }
   return make(matrix)
+}
+const size3 = g => (g.computeBoundingBox(), g.boundingBox.getSize(new T.Vector3()).length())
+/** The same shape with far fewer facets: corners that lie close together melt into one. Small parts keep about two facets from side to side. */
+function crushed(shape, grid) {
+  const g = shape.index ? shape.toNonIndexed() : shape,
+    P = g.attributes.position,
+    box = new T.Box3().setFromBufferAttribute(P),
+    size = box.getSize(new T.Vector3()).toArray(),
+    cell = size.map(v => Math.min(grid, Math.max(v / 2, 1e-4))),
+    low = box.min.toArray(),
+    heap = new Map(),
+    key = Array.from({length: P.count}, (_, i) => {
+      const p = [P.getX(i), P.getY(i), P.getZ(i)],
+        k = p.map((v, j) => Math.round((v - low[j]) / cell[j])).join(),
+        h = heap.get(k) ?? [0, 0, 0, 0]
+      heap.set(k, [h[0] + p[0], h[1] + p[1], h[2] + p[2], h[3] + 1])
+      return k
+    }),
+    out = []
+  for (let i = 0; i < P.count; i += 3) {
+    const [a, b, c] = [key[i], key[i + 1], key[i + 2]]
+    if (a === b || b === c || a === c) continue
+    for (const k of [a, b, c]) { const h = heap.get(k); out.push(h[0] / h[3], h[1] / h[3], h[2] / h[3]) }
+  }
+  return out.length ? new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(out, 3)) : shape
 }
 export const sides = (n, q) => Math.max(5, Math.round(n / q))
 /** Turns a shape made along +y so that it runs from a toward b. */

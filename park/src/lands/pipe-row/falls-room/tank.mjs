@@ -26,7 +26,7 @@ export function build() {
     dark(block(0.16, 0.12, L, 0.02), {at: [-3.8, 0.06, mid]})
     copper(tube([[-3.735, 0.135, a], [-3.735, 0.135, b]], 0.02, {n: 6, straight: true}))
     dark(slab([[-3.92, 0.7], [-3.7, 0.7], [-3.685, 0.715], [-3.685, 0.775], [-3.74, 0.835], [-3.92, 0.835]].reverse(), L, 0.008), {at: [0, 0, b]})
-    studs(-3.683, 0.745, a - 0.07, b + 0.07, 9)
+    studs(-3.683, 0.745, a - 0.07, b + 0.07, 7)
     if (glop) {
       // Quiver Glop stands here: a low bay with a slatted air grille instead of a window
       iron(slab([[-3.86, 0.8], [-3.8, 0.8], [-3.8, 1.0], [-3.9, 1.1], [-7.4, 1.1], [-7.4, 0.8]].reverse(), L, 0.01), {at: [0, 0, b]})
@@ -41,11 +41,11 @@ export function build() {
       copper(slab(roundRect(w, h, 0.15), 0.07, 0.016, {holes: [hole(w - 0.15, h - 0.15, 0.1)]}), {...f, smooth: 40})
       s.add('enamel', slab(roundRect(w - 0.12, h - 0.12, 0.11), 0.05, 0.01, {holes: [hole(w - 0.21, h - 0.21, 0.08)]}), {at: [0, 0, 0.012], ...f, ...SOOT})
       s.add('glass', slab(roundRect(w - 0.18, h - 0.18, 0.08), 0.014, 0.004), {at: [0, 0, 0.03], ...f, ...PANE})
-      const g = new T.PlaneGeometry(w - 0.1, h - 0.1, 18, 6), P = g.attributes.position
+      const g = new T.PlaneGeometry(w - 0.1, h - 0.1, 14, 5), P = g.attributes.position
       for (let k = 0; k < P.count; k++) { const [x, y] = [P.getX(k), P.getY(k)]; P.setZ(k, -0.05 + 0.028 * Math.sin(x * 9 + i * 3 + y * 5) + 0.02 * Math.sin(y * 17 + x * 4 + i) - 0.03 * (y / h)) }
       s.add('goo', g, {...f, ...GOO_TANK})
       const foam = []
-      for (let k = 0; k < 17; k++) { const q = d(0.014, 0.052) * (k < 4 ? 1.25 : 1), low = d() ** 2.2; foam.push(put(bubble(q), [d(-0.46, 0.46) * (w - 0.25), -h / 2 + 0.1 + q * 0.6 + low * 0.3, -0.02 - q * 0.2])) }
+      for (let k = 0; k < 13; k++) { const q = d(0.014, 0.052) * (k < 4 ? 1.25 : 1), low = d() ** 2.2; foam.push(put(bubble(q), [d(-0.46, 0.46) * (w - 0.25), -h / 2 + 0.1 + q * 0.6 + low * 0.3, -0.02 - q * 0.2])) }
       for (const x of [d(-0.6, -0.3), d(0.2, 0.6)]) foam.push(put(drip(d(0.16, 0.34), d(0.022, 0.034), {n: 7, wide: 2.6}), [x, h / 2 - 0.08, -0.015]))
       s.add('goo', join(foam), {...f, ...FOAM})
       for (const sx of [-1, 1]) for (const sy of [-1, 1]) gold(bolt(0.016), {matrix: tip.clone().multiply(aim([sx * (w / 2 - 0.055), sy * (h / 2 - 0.055), 0.07], [0, 0, 1]))})
@@ -88,7 +88,7 @@ export function build() {
   })
   // open channel behind the roof lip, where falls and drool land
   for (const [a, b, y] of [[-2.7, -10.3, 1.5], [-12.3, -16.2, 1.5]]) {
-    const g = new T.PlaneGeometry(2.6, a - b, 8, Math.round((a - b) * 4)), P = g.attributes.position
+    const g = new T.PlaneGeometry(2.6, a - b, 6, Math.round((a - b) * 2.5)), P = g.attributes.position
     for (let k = 0; k < P.count; k++) P.setZ(k, 0.03 * Math.sin(P.getX(k) * 7) * Math.cos(P.getY(k) * 5) + 0.02 * Math.sin(P.getY(k) * 11))
     s.add('goo', g, {at: [-5.6, y, (a + b) / 2], turn: [-PI / 2, 0, 0], ...GOO_TANK})
     iron(block(0.5, 0.14, a - b, 0.03), {at: [-7.1, 1.58, (a + b) / 2]})
@@ -153,7 +153,7 @@ export function build() {
   copper(flange(0.075, {n: 16, bolts: 6, wide: 0.05, out: 0.05}), {matrix: aim(back.map((v, k) => v + look[k] * 0.2), look)})
   const wheel = s.part('tank wheel', hub), W = {into: 'tank wheel'}, RED = {a: '#a8301c', b: '#3a1410', c: '#7a1c12', wear: 0.6}
   wheel.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), new T.Vector3(...look).normalize())
-  s.add('enamel', join([put(ring(0.18, 0.02, {n: 28, m: 9}), [0, 0, 0.05]), ...Array.from({length: 5}, (_, k) => put(tube([[0, 0.03, 0.03], [0, 0.1, 0.036], [0, 0.175, 0.05]], t => 0.015 - 0.004 * t, {n: 7, steps: 4}), [0, 0, 0], [0, 0, (k / 5) * TAU])), put(turned([[0.045, 0], [0.045, 0.05], [0.03, 0.062]], 12), [0, 0, 0], [PI / 2, 0, 0])]), {...W, ...RED, smooth: 40})
+  s.add('enamel', join([put(ring(0.18, 0.02, {n: 24, m: 7}), [0, 0, 0.05]), ...Array.from({length: 5}, (_, k) => put(tube([[0, 0.03, 0.03], [0, 0.1, 0.036], [0, 0.175, 0.05]], t => 0.015 - 0.004 * t, {n: 7, steps: 4}), [0, 0, 0], [0, 0, (k / 5) * TAU])), put(turned([[0.045, 0], [0.045, 0.05], [0.03, 0.062]], 12), [0, 0, 0], [PI / 2, 0, 0])]), {...W, ...RED, smooth: 40})
   s.add('brass', bolt(0.024), {...W, at: [0, 0, 0.055], turn: [PI / 2, 0, 0], ...GOLD, smooth: 40})
 
   // ---- pipes: one climbs the front of the first bay, two come out of the rock above the boiler
