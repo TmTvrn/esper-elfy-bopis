@@ -31,6 +31,7 @@ function pier(s) {
     band = (y, h, wide, deep) => s.add('brass', block(wide, h, deep, Math.min(0.012, h * 0.35)), {at: [x, y, z + (deep - 0.08) / 2], ...OLD_BRASS})
   s.add('enamel', block(0.31, 4.62, 0.08, 0.008), {at: [x, 2.4, z], along: 'y', ...GREEN})
   s.add('enamel', block(0.33, 0.3, 0.13, 0.014), {at: [x, 0.235, z + 0.02], ...GREEN})
+  s.add('enamel', block(0.36, 4.62, 0.12, 0.008), {at: [7.47, 2.4, -2.88], along: 'y', ...GREEN}) // a plain return behind the corner of the house next door
   band(0.4, 0.05, 0.33, 0.135)
   band(2.715, 0.035, 0.32, 0.11)
   band(2.82, 0.07, 0.335, 0.14)
