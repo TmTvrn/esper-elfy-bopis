@@ -45,7 +45,7 @@ export function build() {
     for (const z of [-0.82, 0.6]) { bed(e * 0.44, z, 0.3, 0.24, 0.085); gold(turned([[0.045, 0], [0.045, 0.018], [0.03, 0.022], [0.03, 0.045], [0.02, 0.055], [0, 0.055]], 6), {at: [e * 0.53, 0.565, z], ...f}) }
   }
   for (const z of [-0.6, 0.02, 0.45]) bed(0, z, 0.6, 0.15, 0.1, 0.5)
-  s.add('goo', melt([[[[-0.2, 0.5, 0.75], 0.03], [[0.05, 0.495, 0.8], 0.055], [[0.24, 0.5, 0.72], 0.03]], string([0.02, 0.92, 0.92], 0.24, 0.036, {top: 0.05, neck: 0.017})], {cell: 0.026, blend: 0.04}), {...f, ...GOO})
+  s.add('ooze', melt([[[[-0.2, 0.5, 0.75], 0.03], [[0.05, 0.495, 0.8], 0.055], [[0.24, 0.5, 0.72], 0.03]], string([0.02, 0.92, 0.92], 0.24, 0.036, {top: 0.05, neck: 0.017})], {cell: 0.026, blend: 0.04}), {...f, ...GOO})
   // ---- the frame: two cheeks with ribs, a barrel between them, the screw that pushes from behind
   for (const e of [-1, 1]) {
     const cheek = [[-0.62, 0.02], [0.02, 0.02], [0.06, 0.12], [0.0, 0.3], [0.0, 1.2], [-0.07, 1.42], [-0.34, 1.42], [-0.42, 1.2], [-0.44, 0.42], [-0.66, 0.14]]
@@ -74,13 +74,13 @@ export function build() {
   for (const q of [0.985, 0.94, 0.86, 0.72, 0.52, 0.28, 0]) rows.push(Array.from({length: N + 1}, (_, i) => { const a = (i / N) * TAU, r = q * star(a, 0.36); return skin(Math.sin(a) * r, Math.cos(a) * r) }))
   const pos = []
   for (let j = 0; j < rows.length - 1; j++) for (let i = 0; i < N; i++) { const [a, b, c, e] = [rows[j][i], rows[j][i + 1], rows[j + 1][i + 1], rows[j + 1][i]]; pos.push(...a, ...c, ...b, ...a, ...e, ...c) }
-  s.add('goo', new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3)), {...f, ...BODY, smooth: 75})
+  s.add('ooze', new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3)), {...f, ...BODY, smooth: 75})
   // his mouth: a wide sad arch. Dark hollow, wet gum, a tongue, and lips that are one thick roll of goo
   const arch = [[-0.46, -0.47], [-0.49, -0.3], [-0.41, -0.12], [-0.24, -0.02], [0, 0.015], [0.24, -0.02], [0.41, -0.12], [0.49, -0.3], [0.46, -0.47], [0.3, -0.4], [0, -0.36], [-0.3, -0.4]]
   const fan = (list, out, m) => { const p = [], c = skin(...m, out); list.forEach((q, i) => p.push(...c, ...skin(...list[(i + 1) % list.length], out), ...skin(...q, out))); return new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(p, 3)) }
   s.add('enamel', fan(arch, 0.008, [0, -0.2]), {...f, a: '#12210a', b: '#070d04', c: '#1c3410', wear: 0, rough: 0.12, smooth: 60})
   s.add('enamel', melt([[[skin(-0.3, -0.33, -0.012), 0.03], [skin(0, -0.27, -0.006), 0.055], [skin(0.3, -0.33, -0.012), 0.03]], [[skin(0, -0.27, 0.0), 0.05], [skin(0.02, -0.37, 0.012), 0.04]]], {cell: 0.022, blend: 0.03}), {...f, ...GUM, a: '#a8344a', c: '#d85a6c', smooth: 60})
-  s.add('goo', tube([...arch, arch[0]].map(([u, v]) => skin(u, v, 0.006)), t => 0.034 + 0.01 * Math.cos((t - 0.33) * TAU), {n: 10, steps: 60}), {...f, ...BODY})
+  s.add('ooze', tube([...arch, arch[0]].map(([u, v]) => skin(u, v, 0.006)), t => 0.034 + 0.01 * Math.cos((t - 0.33) * TAU), {n: 10, steps: 60}), {...f, ...BODY})
   // three eyes under heavy lids, all three a little wet
   for (const [u, v, r, look] of [[-0.47, 0.22, 0.092, 0.1], [0, 0.36, 0.088, 0], [0.47, 0.22, 0.092, -0.1]]) {
     const c = skin(u, v, 0.012), m = FACE.clone().multiply(aim(c, [u * 0.25 + look * 0.4, -0.12, 1], [0, 0, 1]))
@@ -90,11 +90,11 @@ export function build() {
     s.add('eye', ball(r * 0.11, 1), {matrix: m, at: [-r * 0.2, r * 0.26, r * 0.98], a: '#ffffff', b: '#ffffff', smooth: 60})
     // lids: the upper one hangs, more on the outside
     const lid = (from, to, k, lift) => tube(Array.from({length: 9}, (_, i) => { const a = from + ((to - from) * i) / 8; return [Math.sin(a) * r * 1.03, Math.cos(a) * r * 0.9 + lift, r * 0.42 + 0.02 * Math.cos(a)] }), t => k * (0.4 + 0.6 * Math.sin(PI * t) ** 0.6), {n: 9, steps: 18})
-    s.add('goo', lid(-1.75 + u * 0.6, 1.75 + u * 0.6, 0.032, 0.004), {matrix: m, ...BODY}), s.add('goo', lid(PI - 1.2, PI + 1.2, 0.02, 0), {matrix: m, ...BODY})
+    s.add('ooze', lid(-1.75 + u * 0.6, 1.75 + u * 0.6, 0.032, 0.004), {matrix: m, ...BODY}), s.add('ooze', lid(PI - 1.2, PI + 1.2, 0.02, 0), {matrix: m, ...BODY})
   }
   // a tear, and a drop from his chin
-  s.add('goo', melt([[[skin(0.6, 0.1, 0.004), 0.012], [skin(0.63, 0.0, 0.006), 0.02], [skin(0.635, -0.04, 0.006), 0.022]]], {cell: 0.012, blend: 0.012}), {...f, a: '#b8e8d0', b: '#3a8a70', c: '#ffffff', k: [0.8, 0, 0, 1], smooth: 60})
-  for (let i = 0; i < 3; i++) s.add('goo', put(turned([[0, 0], [1, 0.1], [0.9, 0.7], [0, 1]], 14), [0, 0, 0], [0, 0, 0], [0.05 + 0.04 * d(), 0.012, 0.04 + 0.03 * d()]), {at: [d(-0.4, 0.4), 0.486, d(0.72, 0.9)], ...f, ...GOO})
+  s.add('ooze', melt([[[skin(0.6, 0.1, 0.004), 0.012], [skin(0.63, 0.0, 0.006), 0.02], [skin(0.635, -0.04, 0.006), 0.022]]], {cell: 0.012, blend: 0.012}), {...f, a: '#b8e8d0', b: '#3a8a70', c: '#ffffff', k: [0.8, 0, 0, 1], smooth: 60})
+  for (let i = 0; i < 3; i++) s.add('ooze', put(turned([[0, 0], [1, 0.1], [0.9, 0.7], [0, 1]], 14), [0, 0, 0], [0, 0, 0], [0.05 + 0.04 * d(), 0.012, 0.04 + 0.03 * d()]), {at: [d(-0.4, 0.4), 0.486, d(0.72, 0.9)], ...f, ...GOO})
   // ---- the same stand, small, under Wrack and Plasmo. The name plates of the old ones stay in front
   for (const z of [-7.6, -11.8]) {
     const x = -3.14

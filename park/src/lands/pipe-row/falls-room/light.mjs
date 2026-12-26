@@ -27,12 +27,12 @@ export const LIGHT = {
     {at: [-3.4, 1.6, -7.2], color: GOO, power: 0.9, size: 0.4}, // 10 goo light of the far windows
     {at: [-3.9, 2.9, -11.2], color: GOO, power: 2.6, size: 0.5}, // 11 the curtain
     {at: [3.42, 2.08, -4.2], color: '#ffd2b0', power: 0.9, size: 0.2}, // 12 inside the cabinet, on the explorers
-    {at: [-2.2, 3.5, -3.2], color: '#ffdca0', power: 2.0, size: 0.4}, // 13 warm light from below on claws and hand, as if thrown back by the wet grating
+    {at: [-2.2, 3.5, -3.2], color: '#ffe0b0', power: 3.4, size: 0.4}, // 13 warm light from below on claws and hand, as if thrown back by the wet grating
     {at: [2.95, 1.95, -4.75], color: '#ffa878', power: 2.9, size: 0.4}, // 14 the cabinet, on wave and scout
     {at: [1.0, 1.2, -4.2], color: '#8a4cff', power: 0.9, size: 0.3}, // 15 violet from the oil film, inside the wave
   ],
 }
 /** How the lens looks at this room: no drawn edges, clear and slightly damp air, shade that stays neutral instead of turning blue. */
-export const LENS = {wear: [0, 0], air: [0.0015, 0.0006, 0.014, 0.0006], sat: 1.02, expose: 1.75, dusk: 0, shade: [0.97, 1.0, 0.98]}
+export const LENS = {wear: [0, 0], air: [0.0015, 0.0006, 0.014, 0.0006], sat: 1.04, expose: 1.9, snap: 0.24, dusk: 0, shade: [0.97, 1.0, 0.98]}
 /** How light the park keeps this hall (render/light.mjs, 80 is as painted). Only its own floor: the Loop walks past above. */
 export const KEY = {storeys: [1], key: 22}

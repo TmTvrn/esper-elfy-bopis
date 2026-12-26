@@ -59,7 +59,7 @@ function mop(s) {
   s.add('steel', block(1.33, 0.03, 0.72, 0.008), {...IRON, a: '#34302f', b: '#141214', c: '#5a3420', rough: 0.36, coat: 0.3, wet: true, smooth: 40, at: [1.385, T0 - 0.015, -3.55]})
   for (const e of [-1, 1]) steel(block(1.36, 0.045, 0.025, 0.007), {at: [1.385, T0 + 0.001, -3.55 + e * 0.355]}), steel(block(0.025, 0.045, 0.72, 0.007), {at: [1.385 + e * 0.67, T0 + 0.001, -3.55]})
   for (const x of [0.78, 1.99]) for (const z of [-3.27, -3.83]) s.add('brass', bolt(0.014), {at: [x, T0, z], ...EDGE})
-  const B = [1.885, T0, -3.6], R = 0.2, r = 0.142, H = 0.39, tin = {a: '#9c948a', b: '#7a4426', c: '#6e6660', wear: 1.1, rough: 0.26, smooth: 40}, st = (g, o) => s.add('enamel', g, {at: B, ...tin, ...o}), side = y => r + ((R - r) * y) / H
+  const B = [1.885, T0, -3.6], R = 0.2, r = 0.142, H = 0.39, tin = {a: '#b4aca0', b: '#6a4a34', c: '#7a7068', wear: 0.9, rough: 0.26, smooth: 40}, st = (g, o) => s.add('enamel', g, {at: B, ...tin, ...o}), side = y => r + ((R - r) * y) / H
   const bad = g => warp(g, (x, y, z) => { const a = Math.atan2(x, z), k = 1 - 0.035 * Math.exp(-(((a + 1.4) / 0.35) ** 2) - ((y - 0.2) / 0.09) ** 2) + 0.012 * Math.cos(2 * a) * (y / H); return [x * k, y, z * k] })
   st(bad(turned([[0, 0.012], [r * 0.95, 0.012], [r + 0.004, 0], [r + 0.01, 0.006], [r + 0.012, 0.024], [side(0.032), 0.032], [side(0.2), 0.2], [side(0.3), 0.3], [side(0.308) + 0.007, 0.308], [side(0.322) + 0.007, 0.322], [side(0.33), 0.33], [R, H - 0.012], [R + 0.012, H - 0.01], [R + 0.018, H], [R + 0.01, H + 0.012], [R - 0.004, H + 0.008], [R - 0.012, H - 0.01], [side(0.25) - 0.008, 0.25], [0, 0.24]], 40)))
   for (const e of [-1, 1]) st(slab(roundRect(0.05, 0.07, 0.014, 2), 0.012, 0.004), {turn: [0, e * PI / 2 + 0.35, 0], at: [B[0] + Math.sin(e * PI / 2 + 0.35) * side(0.33), T0 + 0.33, B[2] + Math.cos(e * PI / 2 + 0.35) * side(0.33)]})
@@ -69,16 +69,16 @@ function mop(s) {
   s.add('paper', warp(splat(0.17, 0.004), (x, y, z) => { const h = 0.17 + y, q = side(h) + z + 0.002, a = face + x / side(h); return [Math.sin(a) * q, h, Math.cos(a) * q] }), {at: B, a: '#d8ccb0', b: '#6a6054', c: '#fff6e0', wear: 1.2, smooth: 40})
   // goo: full to the brim, over the rim, down the side and out over the tray
   const over = (a, y, o) => [Math.sin(a) * (side(y) + o), y, Math.cos(a) * (side(y) + o)], A = 0.02
-  s.add('goo', turned([[R - 0.014, H - 0.04], [0.12, H - 0.022], [0, H - 0.016]], 26), {at: B, ...GOO, k: [2.2, 0.35, 0]})
-  s.add('goo', melt([
+  s.add('ooze', turned([[R - 0.014, H - 0.04], [0.12, H - 0.022], [0, H - 0.016]], 26), {at: B, ...GOO, k: [2.2, 0.35, 0]})
+  s.add('ooze', melt([
     [[[0, H - 0.02, 0.05], 0.036], [[0.0, H - 0.004, 0.13], 0.034], [over(A, H + 0.012, -0.004), 0.034], [over(A, H - 0.04, 0.016), 0.03], [over(A, H - 0.13, 0.014), 0.021], [over(A + 0.02, 0.17, 0.012), 0.014], [over(A + 0.02, 0.12, 0.014), 0.017], [over(A + 0.02, 0.085, 0.016), 0.028], [over(A + 0.02, 0.045, 0.018), 0.016], [over(A + 0.02, 0.012, 0.03), 0.034]],
     [[over(A - 0.38, H + 0.006, -0.012), 0.017], [over(A, H + 0.01, -0.002), 0.028], [over(A + 0.42, H + 0.006, -0.012), 0.017]], [[over(A + 0.32, H, 0.008), 0.018], [over(A + 0.33, H - 0.09, 0.012), 0.011], [over(A + 0.33, H - 0.12, 0.014), 0.015]],
     [[over(A - 0.4, 0.008, 0.05), 0.02], [over(A, 0.006, 0.07), 0.03], [over(A + 0.5, 0.008, 0.05), 0.022]],
   ], {cell: 0.018, blend: 0.028}), {at: B, ...GOO, k: [2.2, 0.35, 0]})
-  s.add('goo', puddle(0.17, 6, 0.012), {at: [B[0] + 0.02, T0 + 0.002, B[2] + 0.215], size: [1, 1, 0.62], ...GOO, k: [2.2, 0.35, 0]}), s.add('goo', puddle(0.05, 9, 0.008), {at: [1.6, T0 + 0.001, -3.27], ...GOO, k: [2.2, 0.35, 0]}), s.add('goo', puddle(0.03, 3, 0.008), {at: [1.5, T0 + 0.001, -3.25], ...GOO, k: [2.2, 0.35, 0]})
+  s.add('ooze', puddle(0.26, 6, 0.014), {at: [B[0] - 0.1, T0 + 0.002, B[2] + 0.22], size: [1, 1, 0.5], ...GOO, k: [2.2, 0.35, 0]}), s.add('ooze', puddle(0.05, 9, 0.008), {at: [1.6, T0 + 0.001, -3.27], ...GOO, k: [2.2, 0.35, 0]}), s.add('ooze', puddle(0.03, 3, 0.008), {at: [1.5, T0 + 0.001, -3.25], ...GOO, k: [2.2, 0.35, 0]})
   // the mop leans on the rim. Its stick is old wood, dark where hands hold it
   const foot = V(1.585, T0 + 0.23, -3.47), top = V(1.93, 1.66, -3.52), way = top.clone().sub(foot).normalize(), m = aim(foot.toArray(), way.toArray()), long = top.distanceTo(foot)
-  s.add('wood', turned([[0.021, 0], [0.0225, long * 0.3], [0.0205, long * 0.7], [0.0215, long * 0.96], [0.017, long * 0.99], [0, long]], 14), {matrix: m, a: '#cc8640', b: '#6a3818', c: '#f0b870', wear: 0.5, along: 'y', smooth: 40})
+  s.add('wood', turned([[0.021, 0], [0.0225, long * 0.3], [0.0205, long * 0.7], [0.0215, long * 0.96], [0.017, long * 0.99], [0, long]], 14), {matrix: m, a: '#a87444', b: '#4a2814', c: '#dcae74', wear: 0.5, along: 'y', smooth: 40})
   s.add('steel', turned([[0.031, 0.1], [0.036, 0.095], [0.036, 0.03], [0.042, 0.022], [0.042, 0.004], [0.06, -0.012], [0.09, -0.028], [0.096, -0.044], [0.09, -0.056], [0.06, -0.06]], 24), {matrix: m, ...IRON, a: '#4c5866'})
   const d = dice(5), cords = []
   for (let i = 0; i < 66; i++) {
@@ -107,7 +107,7 @@ function boots(s) {
   const top = 0.458 + 0.012, row = [[-1.98, '#e8a516', '#8a5210'], [-2.21, TEALISH, '#0c4a4c'], [-2.45, '#6a28b4', '#34105c'], [-2.68, '#e8a516', '#8a5210']]
   row.forEach(([z, tint, sole], i) => { boot([X - 0.05 + 0.02 * (i % 2), top, z], 1.12 + 0.12 * Math.sin(i * 3), tint, sole, 1, i === 0 ? 0.015 : 0), boot([X + 0.03 + 0.03 * (i % 2), top, z + 0.125], 0.92 + 0.16 * Math.sin(i * 5 + 1), tint, sole, 1, i === 3 ? -0.02 : 0, true) })
   const P = [X - 0.05, top, -2.45], lip = a => [Math.sin(a) * 0.076, 0.34 - 0.03 * Math.cos(a), Math.cos(a) * 0.084], fall = (a, l, r) => [[lip(a), r * 1.1], [[Math.sin(a) * 0.082, 0.32 - l * 0.6, Math.cos(a) * 0.088], r * 0.75], [[Math.sin(a) * 0.078, 0.32 - l, Math.cos(a) * 0.084], r]]
-  s.add('goo', melt([Array.from({length: 10}, (_, i) => [lip((i / 9) * TAU), 0.015 + 0.004 * Math.sin(i * 4)]), [[[0, 0.335, -0.03], 0.034], [[0, 0.325, 0.035], 0.036]], fall(0.5, 0.17, 0.015), fall(1.2, 0.09, 0.013), fall(1.9, 0.13, 0.014), fall(3.6, 0.11, 0.014), fall(5.3, 0.08, 0.013)], {cell: 0.017, blend: 0.022}), {at: P, turn: [0, 1.2, 0], ...GOO, k: [2.2, 0.35, 0]})
+  s.add('ooze', melt([Array.from({length: 10}, (_, i) => [lip((i / 9) * TAU), 0.015 + 0.004 * Math.sin(i * 4)]), [[[0, 0.335, -0.03], 0.034], [[0, 0.325, 0.035], 0.036]], fall(0.5, 0.17, 0.015), fall(1.2, 0.09, 0.013), fall(1.9, 0.13, 0.014), fall(3.6, 0.11, 0.014), fall(5.3, 0.08, 0.013)], {cell: 0.017, blend: 0.022}), {at: P, turn: [0, 1.2, 0], ...GOO, k: [2.2, 0.35, 0]})
 }
 
 /** Days since the last spill. Someone keeps it honest. */
