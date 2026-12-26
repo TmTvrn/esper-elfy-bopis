@@ -44,10 +44,10 @@ At most 260,000 triangles and 170 meshes in the whole room. Every new set of opt
 
 ## floor (18,000 triangles, 12 meshes)
 - **Tiles** over x −5.9 to 22.4, z −2.35 to 9.75, top y 0.01. Large irregular slabs of 0.9 to 1.6 m, SLAB in 4 tones, joints 8 mm dark and 4 mm deep, some corners chipped. `resin` mirrors the lamps, keep that shine. Brass strip 4 cm wide along z −2.3.
-- **Rugs**: middle x −4.125, −1.725, 0.675, 3.075, 5.475, 7.875, z 1.63 to 4.13, 1.3 wide, top y ≤ 0.03. MUSTARD in a woven pattern of small blocks, a double border line in brown, knotted fringe on both short ends (FRINGE, about 26 knots). A brass star with 8 points, radius 0.3, inlaid in the middle at (x, 2.88). Rug 3 in the picture: corners (.83,.87) (.66,.80), star (.70,.94).
+- **Rugs**: middle x −4.125, −1.725, 0.675, 3.075, 5.475, 7.875, z 1.63 to 4.13, 1.3 wide, top y ≤ 0.03. MUSTARD in a woven pattern of small blocks, a double border line in brown, knotted fringe on both short ends (FRINGE, about 26 knots). Material `rug` (own recipe, weaves the border by itself). A folded brass and copper star with 4 points, radius 0.42, as in the picture, in the middle at (x, 2.88). Rug 3 in the picture: corners (.83,.87) (.66,.80), star (.70,.94).
 - **Plates** at z 1.23, 1.25 × 0.7, INK with a thin gold rim, four screws, two chevrons in GOLD pointing to +z.
-- **Discs** at z 0.42, radius 0.5, INK with a double cream ring and the lane number in cream, readable from −z (guest comes from there).
-- **Star inlays**, flush, cream and brass lines of 1.5 cm: (3.72, 1.65) radius 0.5 at (.27,.84); (0.61, 5.34) radius 0.5 at (.76,.76); (9.72, 1.55) radius 0.6; (12.2, −1.35) radius 1.15.
+- **Discs** at z 0.42, radius 0.455 (0.5 would run under the plate), INK with a double cream ring and the lane number in cream, readable from −z (guest comes from there).
+- **Star inlays**, flush, cream and brass lines of 1.5 cm: (3.72, 1.65) radius 0.5 at (.27,.84); (0.61, 5.34) radius 0.5 at (.76,.76); (9.72, 1.55) radius 0.6; (12.2, −1.2) radius 0.98, because the stone ends at z −2.28. Two more at (−3, 5.6) and (16.6, 3.6).
 - **Pay bars** behind the desks at x −4.525, −2.125, 0.275, 2.675, 5.075, 7.475, z 7.85, 1.7 × 0.62: two mint lines and a gold ring. Two mint chevrons at x 12.6, z 8.4 and 9.3, pointing to +z.
 
 ## walls (22,000 triangles, 16 meshes)

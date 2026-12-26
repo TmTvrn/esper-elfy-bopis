@@ -117,6 +117,20 @@ export const RECIPES = {
     paint: `float w=weave(q)*uNear;col=mix(uB,uA,.62+.2*w+.28*mid)*(.9+.2*fine);col=mix(col,uB*.8,smoothstep(.5,1.,(1.-open)*.8+nook*.4)*.6);col=mix(col,uC,rim*.25);
       float fuzz=pow(1.-abs(dot(normalize(cameraPosition-vP),n)),3.);col+=uA*fuzz*.22;rough=.93;`,
   },
+  // A thick woven rug, its border woven in. uA the wool, uB the brown of border and shade, uC the pale worn wool. The shape's uv counts meters from
+  // the middle of the rug. uK.x stitches per meter, uK.y half its width, uK.z half its length.
+  rug: {
+    a: '#c08a34', b: '#6a4418', c: '#e0b460', k: [42, 0.65, 1.25, 0], rough: 0.95, wear: 0.4, coat: 0,
+    head: `vec4 stitch(vec2 u){u*=uK.x*vec2(.62,1.55);float row=floor(u.y);u.x+=.5*mod(row,2.);vec2 i=floor(vec2(u.x,row)),f=vec2(u.x,u.y)-i-.5;return vec4(i,f);} // number of the stitch, place in it
+      float bump(vec2 f){return sqrt(max(0.,1.-3.*f.x*f.x))*(1.-2.9*f.y*f.y);}`,
+    high: 'vec4 s=stitch(vUvS);return bump(s.zw)*(.0034+.0012*h31(vec3(s.xy,2.)))+(n3(vec3(vUvS*260.,1.))-.5)*.0006*uNear;',
+    paint: `vec4 s=stitch(vUvS);float px=length(fwidth(vUvS))*uK.x,near=1.-smoothstep(.3,1.1,px),h=mix(.62,bump(s.zw),near),tone=mix(.5,h31(vec3(s.xy,5.)),near);
+      vec2 mid2=vec2((s.x+.5-.5*mod(s.y,2.))/uK.x/.62,(s.y+.5)/uK.x/1.55);vec2 to=uK.yz-abs(mix(vUvS,mid2,near));float e=min(to.x,to.y);
+      float line=step(e,.022)+step(.052,e)*step(e,.074)+step(.098,e)*step(e,.12)+step(.17,e)*step(e,.186);
+      float tread=smoothstep(.42,.75,fbm(vec3(vUvS*2.6,4.)))*wear*(1.-smoothstep(.3,.75,length(vUvS/uK.yz)));
+      col=mix(uA,uC,.25*tone+.55*tread)*(.78+.38*tone);col=mix(col,uB*(.62+.5*tone),line*.92);col=mix(uB*.55,col,.55+.45*smoothstep(.1,.6,h));
+      col*=.86+.28*mid;float fuzz=pow(1.-abs(dot(normalize(cameraPosition-vP),n)),3.);col+=uA*fuzz*.16;rough=.95;`,
+  },
   // Velvet: dark where you look straight at it, glowing along the folds, brushed in patches, threadbare where it hangs over an edge.
   // uA the pile, uB the deep of the folds, uC the sheen. uK.x how strongly it is brushed.
   velvet: {
