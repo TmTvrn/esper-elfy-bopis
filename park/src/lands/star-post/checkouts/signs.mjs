@@ -1,4 +1,4 @@
-// The winged numbers over the desks and the two EXIT signs.
+// The winged numbers over the desks and the EXIT sign.
 import {Set3, T, block, hull, slab, turned, tube, ring, PI, TAU} from '../../../style/pbr/kit.mjs'
 import {GOLD as SHINY, DARK_GOLD as DARK, INK, GREEN, EMERALD, GILT} from './looks.mjs'
 import {word} from './letters.mjs'
@@ -23,7 +23,7 @@ const SETTING = (grow, hole, d) => {
 export function build() {
   const s = smoothly(new Set3('signs')),
     // the signs hang before the sun of the planet machine: polished like the rest they would only show its glare
-    GOLD = {...SHINY, a: '#e8c274', rough: 0.2, k: [0, 0.45]},
+    GOLD = {...SHINY, a: '#e8c274', rough: 0.27, k: [0, 0.45]},
     DARK_GOLD = {...DARK, rough: 0.27},
     PLATE = {...INK, rough: 0.85, coat: 0},
     lit = [],
@@ -36,7 +36,7 @@ export function build() {
   DESKS.forEach((x, i) => {
     const o = [x + (i ? 0 : 0.18), SIGN[1], SIGN[2]], // desk 1 stands at the wall: its sign keeps clear of the letter rack and has no fins there
       put = (mat, g, look, at = [0, 0, 0], turn) => s.add(mat, g, {at: at.map((v, k) => v + o[k]), turn, ...look}),
-      G = {...GOLD, ...(i === 3 && {a: '#8e622a', rough: 0.34}), ...SM}, // sign 4 hangs closest to the sun
+      G = {...GOLD, ...((i === 3 || i === 4) && {a: '#8e622a', rough: 0.34}), ...SM}, // signs 4 and 5 hang closest to the sun
       D = {...DARK_GOLD, ...SM}
     put('brass', frame, D)
     put('brass', lip, G)
@@ -54,7 +54,7 @@ export function build() {
     for (const b of [-1, 1]) {
       const turn = [0, b < 0 ? PI : 0, 0]
       put('brass', back.solid, {...GOLD, a: '#8a5220', b: '#3a1c08', ...SM}, [0, 0, b * 0.049], turn)
-      put('enamel', n.solid, {a: '#b87410', b: '#5a2c08', c: '#96580a', rough: 0.22, wear: 0.15, ...SM}, [0, 0, b * 0.06], turn)
+      put('enamel', n.solid, {a: '#b87410', b: '#5a2c08', c: '#96580a', rough: 0.36, wear: 0.15, ...SM}, [0, 0, b * 0.06], turn)
       for (const [u, v] of n.bulbs) lit.push(ball.clone().rotateY(turn[1]).translate(o[0] + u * b, o[1] + v, o[2] + b * 0.084))
     }
     // the gem in its setting, held by two curled leaves of brass
@@ -107,7 +107,6 @@ export function build() {
     }
   }
   exit([8.7, 2.82, 7.48], 1.9, 0.5, 0.26, true)
-  exit([12.6, 2.98, 9.3], 1, 0.3, 0.15, false)
   s.own(bulbs(lit))
   return {group: s.finish()}
 }

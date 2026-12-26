@@ -20,6 +20,31 @@ export const ORIGIN = [-9.6, 0.08, -60]
 export const PIECES = {shell, canopy, westwall, eastrock, skeleton, skull, forgotten, table, tray, tools, counter, usher}
 const room = finishedRoom({name: 'Fossil Dig', origin: ORIGIN, shade: [-10.4, -0.1, -10.2, 5.8, 5.6, 0.6], eye: [-0.4, 1.9, -1.6], pieces: PIECES, light: LIGHT})
 export const {warm, light} = room
+/** Sides that nobody can ever see: x, y, z is the middle of a triangle, n where it looks. They go after the edges are measured, so nothing else changes. */
+const hidden = (x, y, z, n) =>
+  (n[1] < -0.3 && y < 0.05) || // on the floor
+  (n[1] > 0.5 && y > 4.9) || // the tent and its ropes from above, under the stone slab
+  (n[2] < -0.6 && z > -10.05 && z < -9 && y > 2.4 && y < 4.3) || // the finds rack and the crew's wall, toward their boards
+  (n[2] < -0.6 && z > -9.6 && z < -9.1 && y < 2.1) || // the counter, toward its back panel
+  (n[0] < -0.6 && x < -9.2 && x > -9.95 && y > 0.6 && y < 4) // the west wall, into the rock
+function trim(m) {
+  const g = m.geometry,
+    P = g.attributes.position.array,
+    keep = []
+  for (let i = 0; i < P.length; i += 9) {
+    const [a, b, c, d, e, f] = [P[i + 3] - P[i], P[i + 4] - P[i + 1], P[i + 5] - P[i + 2], P[i + 6] - P[i], P[i + 7] - P[i + 1], P[i + 8] - P[i + 2]],
+      n = [b * f - c * e, c * d - a * f, a * e - b * d],
+      l = Math.hypot(...n)
+    if (l > 4e-6 && !hidden((P[i] + P[i + 3] + P[i + 6]) / 3, (P[i + 1] + P[i + 4] + P[i + 7]) / 3, (P[i + 2] + P[i + 5] + P[i + 8]) / 3, n.map(v => v / l))) keep.push(i / 3)
+  }
+  if (keep.length * 9 === P.length) return
+  for (const [k, q] of Object.entries(g.attributes)) {
+    const w = 3 * q.itemSize,
+      out = new q.array.constructor(keep.length * w)
+    keep.forEach((v, t) => out.set(q.array.subarray((v / 3) * w, (v / 3 + 1) * w), t * w))
+    g.setAttribute(k, new T.BufferAttribute(out, q.itemSize, q.normalized))
+  }
+}
 /** The room. Everything of one material that stands still becomes one mesh across all pieces, which saves a third of the draws. apart: leave the pieces whole. */
 export function build(only, apart) {
   const group = room.build(only)
@@ -29,6 +54,11 @@ export function build(only, apart) {
     for (const m of piece.children.slice()) {
       const g = m.geometry
       if (!m.isMesh || m.isInstancedMesh || m.userData.moving || g?.index || !g?.attributes.rim3 || m.children.length || m.position.lengthSq() || !m.name.startsWith(piece.name)) continue
+      if (g.attributes.position.count > 0) trim(m)
+      if (!g.attributes.position.count) {
+        m.removeFromParent()
+        continue
+      }
       const key = m.material.uuid + Object.keys(g.attributes).sort()
       if (!heap.has(key)) heap.set(key, [])
       heap.get(key).push(m)

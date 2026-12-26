@@ -18,6 +18,7 @@ export const YELLOW = {a: '#ffd028', b: '#3a2010', c: '#d88a14', wear: 0.5} // e
 export const AMBER = {a: '#e08a1e', b: '#5a2c10', c: '#b8640e', wear: 0.55} // enamel: arrows on the grating, warning stripes
 export const SOOT = {a: '#1b191c', b: '#4a2a18', c: '#0e0d10', wear: 0.4} // enamel: black stripes, dial rims, seams
 export const ROCK = {a: '#36444c', b: '#07090c', c: '#8098b0', wear: 0.55, rough: 0.34, coat: 0.7} // stone: the cave, wet and nearly black, violet where an edge broke
+export const ROCK_NEAR = {...ROCK, a: '#5c7284', c: '#b0c8de', rough: 0.3} // stone: the slabs over the monster, close to the guest, so that their planes can be read
 export const ROCK_PALE = {a: '#333c44', b: '#0a0d10', c: '#8a98a4', wear: 0.55, rough: 0.4, coat: 0.6} // stone: slabs that broke off later
 export const ROCK_DEEP = {a: '#2a353c', b: '#06080a', c: '#5a7078', wear: 0.5, rough: 0.45, coat: 0.4, gloss: 0.6} // stone: high up and far back, where no lamp reaches
 export const CABLE = {a: '#7a4424', b: '#1f100a', c: '#4f8f78', wear: 0.3, rough: 0.4} // brass: old ribbed conduit

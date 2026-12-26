@@ -54,6 +54,10 @@ export const CLEAR = [
   {box: [2.9, -0.05, -5.95, 4.3, 3.75, -2.4], only: /Nightsilk/, not: STAYS}, // cabinet
   {box: [-3.76, -0.05, -16.4, 0.3, 0.1, 0.5], only: /Mondomold/}, // its painted arrow would shine up through our grating
   {box: [-7.7, -0.05, -16.6, 0.66, 5.95, 0.5], only: /goo jaw|Goo Sluice · lump/},
+  {box: [-4.24, 1.42, -11.25, -3.86, 1.8, -10.7], only: /artGoo:goo0/, not: STAYS},
+  {box: [-4.32, 1.5, -11.25, -4.24, 1.8, -10.7], only: /artGoo:goo0/, not: STAYS}, // a drip of old goo that ran over the brim and through the sign of Quiver Glop
+  {box: [-3.96, 0.9, -11.08, -3.64, 1.385, -10.86], only: /artGoo:goo0/, not: STAYS},
+  {box: [-3.812, 1.38, -11.08, -3.64, 1.55, -10.86], only: /artGoo:goo0/, not: STAYS},
   {box: [3.3, 2.05, -6, 4.1, 2.6, -0.8], only: /fit0>stone/}, // green lumps on the shelf beside the cabinet
   // figures and stands built anew: the picture goes, name plates, touch areas and falls stay
   {box: [-3.8, -0.05, -4.2, -2.4, 3.2, -2.7], only: /fig_geyser/},

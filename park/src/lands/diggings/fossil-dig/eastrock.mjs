@@ -1,8 +1,8 @@
 // The outcrop in the east: nine thick beds that rise toward the guest, broken into big blocks, with crystals in a crack and the Giant's seal bones.
 // Above it runs a blue beam with a knee block. Its south end is what everybody sees who comes out of Understone.
 import {Set3, block, turned, tube, slab, PI} from '../../../style/pbr/kit.mjs'
-import {BLUE, HAZARD, ROCK, BRASS, BONE, AMETHYST, ICE_GEM, PINK_GEM, IRON, TIMBER, ROPE} from './looks.mjs'
-import {bed, rock, boulder, seal, cluster, shard, touch, random} from './rocks.mjs'
+import {BLUE, HAZARD, ROCK, BRASS, BONE, AMETHYST, ICE_GEM, PINK_GEM, IRON, TIMBER, ROPE, DARK_WOOD} from './looks.mjs'
+import {bed, split, boulder, seal, cluster, shard, touch, random} from './rocks.mjs'
 export const ready = true
 /** From the foot up: color, height of its upper border at z -6, x of its nose, bulge, length of the blocks. */
 const BEDS = [
@@ -31,15 +31,22 @@ export function build() {
     low = top
   })
   s.add('stone', block(0.24, 3.7, 5.3, 0.02), {at: [5.42, 1.85, -6.1], ...ROCK.violet})
+  // dark boards behind the beam, up to the tent, and on to the gantry over head height: the pale hall behind showed through there
+  for (let i = 0; i < 12; i++) s.add('wood', block(0.05, 0.28, i < 5 ? 1.45 : 6.8, 0.008), {at: [5.42 + 0.014 * (i % 2), 2.42 + i * 0.27, i < 5 ? -9.4 : -6.72], along: 'z', ...DARK_WOOD})
   const face = touch(skins, -1),
     at = (y, z, sink = 0) => [face(y, z, 4.1) + sink, y, z]
   // what broke off: blocks at the foot, close to the wall, and a stepped south end
   for (const [x, y, z, w, h, d, k, n] of [[4.16, 0.14, -3.5, 0.5, 0.42, 0.42, 'red', 3], [4.72, 0.22, -3.45, 0.6, 0.5, 0.4, 'plum', 4], [4.22, 0.14, -4.9, 0.6, 0.42, 0.62, 'plum', 8], [4.24, 0.13, -6.35, 0.62, 0.4, 0.7, 'red', 9], [4.2, 0.1, -7.6, 0.5, 0.32, 0.5, 'plum', 10], [4.25, 0.12, -8.45, 0.6, 0.36, 0.5, 'violet', 11]])
     s.add('stone', boulder(w, h, d, n * 3, 19), {at: [x, y, z], turn: [0, n, 0], ...ROCK[k]})
 
-  // the south end: great blocks stacked before the ends of the beds, for whoever comes out of Understone
-  for (const [x, y, z, w, h, d, k, n, turn] of [[4.85, 0.42, -3.68, 1.5, 0.98, 0.7, 'red', 5, 0.08], [4.82, 1.24, -3.72, 1.42, 0.82, 0.66, 'teal', 6, -0.1], [4.9, 1.96, -3.66, 1.5, 0.84, 0.72, 'orange', 7, 0.06], [4.66, 2.74, -3.62, 1.7, 1.0, 0.86, 'plum', 8, -0.03], [4.9, 3.5, -3.6, 1.45, 0.78, 0.76, 'violet', 9, 0.05]])
-    s.add('stone', rock(w, h, d, n, 0.3), {at: [x, y, z], turn: [0.05 * (n % 3) - 0.05, turn, 0.07 * (n % 2 ? 1 : -1)], ...ROCK[k]})
+  // the south end: blocks split off the beds and wedged before their ends, for whoever comes out of Understone. A large one and a small one to each bed
+  for (const [x, y, z, w, h, d, k, n, turn] of [
+    [4.98, 0.42, -3.7, 1.2, 0.98, 0.66, 'red', 5, 0.1], [4.24, 0.32, -3.66, 0.46, 0.66, 0.56, 'red', 15, -0.2],
+    [4.7, 1.22, -3.74, 1.16, 0.8, 0.6, 'teal', 6, -0.12], [5.28, 1.12, -3.6, 0.5, 0.54, 0.6, 'plum', 16, 0.2],
+    [5.08, 1.94, -3.68, 1.12, 0.82, 0.64, 'orange', 7, 0.1], [4.36, 1.88, -3.66, 0.6, 0.62, 0.6, 'orange', 17, -0.18],
+    [4.44, 2.74, -3.68, 1.12, 0.92, 0.66, 'plum', 8, -0.12], [5.18, 2.6, -3.62, 0.76, 0.72, 0.68, 'violet', 18, 0.16], [4.98, 3.08, -3.56, 0.66, 0.34, 0.6, 'pale', 28, 0.1],
+    [5.0, 3.5, -3.64, 1.2, 0.74, 0.66, 'violet', 9, 0.08], [4.36, 3.42, -3.7, 0.56, 0.52, 0.56, 'plum', 19, -0.2]])
+    s.add('stone', split(w, h, d, n), {at: [x, y, z], turn: [0.05 * (n % 3) - 0.05, turn, 0.06 * (n % 2 ? 1 : -1)], ...ROCK[k]})
 
   // ---------------------------------------------------------------- crystals: the great cluster in the crack, small ones along the seams
   const gems = [ICE_GEM, AMETHYST, PINK_GEM]

@@ -37,7 +37,7 @@ The recipes `ooze` and `silk` belong to this room alone (`goo` is used by other 
 
 ## Pieces
 
-Plan for the room: 260,000 triangles, 170 meshes. It is still over: about 351,000 triangles after [unseen.mjs](../../../park/src/style/pbr/unseen.mjs) drops faces no guest can see and equal materials are joined. Largest: tank 51,000, cabinet 45,000, stories 33,000, nightsilk, lamps, pipes and cups just under 30,000 each. If the park gets slow, thin the tank and the backs of the cups first. Give all metal and enamel `smooth: 40`, then it joins into few meshes.
+Plan for the room: 260,000 triangles, 170 meshes. Meshes are within it: `joined(group, {tones: true})` puts things of one recipe into one mesh even when their colors differ, and the look stays the same. Triangles are still over, about 360,000 after [unseen.mjs](../../../park/src/style/pbr/unseen.mjs) drops faces no guest can see. Largest: tank 51,000, cabinet 45,000, stories 33,000, nightsilk, lamps, pipes and cups just under 30,000 each. If the park gets slow, thin the tank and the backs of the cups first. Give all metal and enamel `smooth: 40`, then it joins into few meshes.
 
 **Shapes that flow or are cut:** [sculpt.mjs](../../../park/src/lands/pipe-row/falls-room/sculpt.mjs) has `board` (spots read off an enlarged cut of the picture become places on a slanted plane), `gem` (a body cut from corners, all edges planed off) and `melt` (strands of goo that flow into one skin with webs). Use `melt` for any goo larger than a hand.
 
@@ -141,7 +141,7 @@ Plan for the room: 260,000 triangles, 170 meshes. It is still over: about 351,00
 
 ### aisle · done, 12,000 triangles, 14 meshes
 
-- Iron panels, pipes and a claret post on the east wall, z −6…−13, and a frame with dark violet boards round the shelf run at x 3.24…4.16, z −6.9…−9.9. Boards keep their height and depth: the skins are 2 mm.
+- Iron panels, pipes and a claret post on the east wall, z −6…−13, and a frame with dark violet boards round the shelf run at x 3.24…4.16, z −6.9…−9.9. Boards keep their height and depth: the skins are 2 mm. `dressRun` does the same for the two shelf runs that stand alone, at z −0.9…−2.6 beside the cabinet and at z −10.9…−12.9.
 
 ### friends · done, 5,000 triangles, 13 meshes
 
@@ -150,6 +150,8 @@ Plan for the room: 260,000 triangles, 170 meshes. It is still over: about 351,00
 ## In the park
 
 The room is in `ROOMS` of `assembly/finished-rooms.mjs`. `CLEAR` in `index.mjs` hides the old pictures. A figure that a cart knocks over may show its old picture while it falls. The hourly act does not move the jaw: the monster bites by himself every 40 seconds.
+
+The falling drops of the park (`goo drips`) are gone, four drops in [hand.mjs](../../../park/src/lands/pipe-row/falls-room/hand.mjs) let go of the claws instead. Do not edit `park/src` while `shots.mjs` runs: the park reloads and the pictures fail. Run it from a copy.
 
 ## Notes from before the move
 

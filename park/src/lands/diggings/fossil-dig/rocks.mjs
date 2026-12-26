@@ -14,6 +14,30 @@ export function rock(w, h, d, seed, cut = 0.28) {
       }
   return hull(p)
 }
+/** A block split off a bed: the same broken box, but two or three ridges run over each side, so that no face stays flat. swell: how far they stand out. */
+export function split(w, h, d, seed, cut = 0.34, swell = 0.1) {
+  const r = random(seed * 5689 + 29),
+    p = []
+  r()
+  for (const x of [-1, 1])
+    for (const y of [-1, 1])
+      for (const z of [-1, 1]) {
+        const a = [r(), r(), r(), r()].map(v => 1 - cut * (0.2 + v))
+        p.push([x * w * 0.5, y * h * 0.5 * a[1], z * d * 0.5 * a[2]], [x * w * 0.5 * a[0], y * h * 0.5, z * d * 0.5 * a[1]], [x * w * 0.5 * a[3], y * h * 0.5 * a[0], z * d * 0.5])
+      }
+  const size = [w, h, d]
+  for (const axis of [0, 1, 2])
+    for (const side of [-1, 1])
+      for (let i = 0; i < (axis === 1 ? 1 : 3); i++) {
+        const q = [0, 0, 0],
+          [b, c] = [(axis + 1) % 3, (axis + 2) % 3]
+        q[axis] = side * (size[axis] * 0.5 + Math.min(w, h, d) * swell * (0.45 + r()))
+        q[b] = size[b] * (r() - 0.5) * 0.62
+        q[c] = size[c] * (r() - 0.5) * 0.62
+        p.push(q)
+      }
+  return hull(p)
+}
 /** A stone that lay in a river bed: a few flat cuts around an egg. Middle at 0. */
 export function boulder(w, h, d, seed, n = 17) {
   const r = random(seed * 613 + 5),
