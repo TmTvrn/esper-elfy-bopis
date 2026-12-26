@@ -319,6 +319,9 @@ export function build() {
   })
   const group = s.finish(),
     home = CREW.map((_, i) => bones[4 * i + 3].position.toArray()),
+    waver = CREW.findIndex(c => c.waves),
+    [side, , front] = [0, 1, 2].map(k => new T.Vector3().setFromMatrixColumn(places[waver], k)),
+    lean = new T.Quaternion(),
     ease = x => x * x * (3 - 2 * x)
   return {
     group,
@@ -336,8 +339,7 @@ export function build() {
           // up in the air, a quick stamp, up again
           const q = (t % 4.2) / 4.2,
             down = q > 0.55 && q < 0.8 ? ease(1 - Math.abs((q - 0.675) / 0.125)) : 0
-          arm.rotation.x = -0.75 * down
-          arm.rotation.z = 0.04 * sway(1.7, 0)
+          arm.quaternion.setFromAxisAngle(side, 0.95 * down).multiply(lean.setFromAxisAngle(front, -0.28 * down + 0.04 * sway(1.7, 0))) // forward and a little outward, past the face
           root.scale.y = 1 + 0.008 * Math.abs(Math.sin(t * 5)) * (Math.sin(t * 0.9) > 0 ? 1 : 0)
         }
         if (c.pen) {
