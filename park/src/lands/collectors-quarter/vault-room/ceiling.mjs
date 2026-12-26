@@ -53,10 +53,11 @@ function band(s, line) {
 /** An opal in its setting: a folded glass star of twelve cuts, and a brass ring. */
 function jewel(s, x, z, r, y = FIELD - 0.05) {
   const pos = [],
-    rim = i => [x + r * 0.9 * Math.cos((i / 12) * TAU), y - (i % 2 ? 0.004 : 0.016), z + r * 0.9 * Math.sin((i / 12) * TAU)]
-  for (let i = 0; i < 12; i++) pos.push(x, y - 0.022, z, ...rim(i), ...rim(i + 1))
+    cuts = r > 0.05 ? 12 : 8,
+    rim = i => [x + r * 0.9 * Math.cos((i / cuts) * TAU), y - (i % 2 ? 0.004 : 0.016), z + r * 0.9 * Math.sin((i / cuts) * TAU)]
+  for (let i = 0; i < cuts; i++) pos.push(x, y - 0.022, z, ...rim(i), ...rim(i + 1))
   s.add('lamp', new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(pos, 3)), OPAL)
-  const n = r > 0.05 ? 10 : 6
+  const n = r > 0.07 ? 10 : r > 0.05 ? 8 : 5
   s.add('brass', turned([[r * 1.2, 0], [r * 1.08, 0.022], [r * 0.86, 0.012]], n), {at: [x, y + 0.004, z], turn: [PI, 0, 0], ...BRASS})
 }
 /** Jewels along a band, as far apart as they are large. */
@@ -92,8 +93,8 @@ function clamp(s, [x, z, w], [u, v]) {
 }
 /** One lacquered plate, a little hollow like the inside of a lid. */
 function plate(x0, x1, z0, z1) {
-  const n = 8,
-    m = 8,
+  const n = 6,
+    m = 6,
     pos = [],
     at = (i, j) => {
       const [u, v] = [(i / n) * 2 - 1, (j / m) * 2 - 1]

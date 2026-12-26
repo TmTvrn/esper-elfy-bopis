@@ -1,4 +1,4 @@
-// Thirty collector boxes in the windows of the cabinet. In each pair one is the round edition, the other the true small one; below, the true ones come in threes.
+// Thirty collector boxes in the windows of the cabinet. In each pair one is the round edition, the other the true small one; below, two tiny eggs keep it company.
 // Column 7 is empty above. Below it stands the one that turned its head.
 import {Set3, block, turned, tube, hull, slab, ring, T, PI, TAU} from '../../../style/pbr/kit.mjs'
 import {orb} from '../../../style/pbr/sculpt.mjs'
@@ -9,7 +9,7 @@ import {stage, sides, bean, horn, cap, hit, print, stroke, eye, loop, pointing, 
 import {zippermaw} from './hero.mjs'
 import {chalkfiend, honeyknuckle, spiralReef} from './trio.mjs'
 import {thumbsquish, coralhammer, keybot} from './troupe.mjs'
-export const ready = false
+export const ready = true
 /** Which figure (0..6, left to right on the gallery) is in which column. Column 7 is the empty stand above, the figure that turned its head below. */
 export const WHO = [0, 0, 1, 1, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 6]
 const {CAST} = looks,
@@ -18,12 +18,12 @@ const {CAST} = looks,
   pair = fn => [-1, 1].forEach(fn)
 const TRUE = [chalkfiend, honeyknuckle, spiralReef, zippermaw, thumbsquish, coralhammer, keybot],
   HIGH = [0.205, 0.205, 0.19, 0.147, 0.2, 0.2, 0.225], // so that each is about 0.27 m
-  CARD = ['#b02a2c', '#1c7c78', '#6a3cb4', '#c86a18', '#7a34b8', '#d08a2a', '#2a7a6c'] // the disc on the card behind each
+  CARD = ['#e8403c', '#2cb4a8', '#9058e8', '#f08a24', '#a04ae0', '#ffc040', '#38b49c'] // the disc on the card behind each
 const Q = 2.7
 
 // ---------------------------------------------------------------- the round editions: an egg with a face, tiny hands and feet
 const EGG = orb([0, 0.53, 0], [0.46, 0.43, 0.42]),
-  shell = (from = 0, to = 1, k = 1, n = 16) => turned(Array.from({length: 8}, (_, i) => { const a = (from + ((to - from) * i) / 7) * PI; return [Math.max(0, 0.46 * k * Math.sin(a)), 0.53 - 0.43 * k * Math.cos(a)] }), n),
+  shell = (from = 0, to = 1, k = 1, n = 13) => turned(Array.from({length: 7}, (_, i) => { const a = (from + ((to - from) * i) / 6) * PI; return [Math.max(0, 0.46 * k * Math.sin(a)), 0.53 - 0.43 * k * Math.cos(a)] }), n),
   egg = (put, color, feet, hands) => {
     put('gloss', shell(), color, {size: [1, 1, 0.913]})
     pair(e => {
@@ -34,8 +34,8 @@ const EGG = orb([0, 0.53, 0], [0.46, 0.43, 0.42]),
   at = (x, y) => hit(EGG, [x, y, 1], [0, 0, -1]).at,
   line = (put, points, w, color, o = {}, closed) => { const l = stroke(points, w, closed); put('gloss', print(EGG, l.outline, {holes: l.holes, up: 0.016, cell: 0.3, ...o}), color) },
   patch = (put, outline, color, o = {}) => put('matte', print(EGG, outline, {up: 0.008, cell: 0.2, ...o}), color),
-  oval = (x, y, rx, ry, n = 14) => Array.from({length: n}, (_, i) => [x - rx * Math.sin((i / n) * TAU), y + ry * Math.cos((i / n) * TAU)])
-const EGGS = [
+  oval = (x, y, rx, ry, n = 10) => Array.from({length: n}, (_, i) => [x - rx * Math.sin((i / n) * TAU), y + ry * Math.cos((i / n) * TAU)])
+export const EGGS = [
   put => { // Chalkfiend
     egg(put, '#262536', '#1a1722', '#343449')
     for (const [x, r] of [[-0.16, 0.12], [0.15, 0.095]]) {
@@ -116,28 +116,30 @@ const EGGS = [
 ]
 
 // ---------------------------------------------------------------- the box
+// The room has sixteen lamps at most and none is left for the strip over each window. So what stands right under a strip is as pale as it would look there.
+const lit = (color, k) => new T.Color(color).multiplyScalar(k)
 const HALF = 0.166,
   TOP = 0.468,
   CUT = 0.055,
   hood = [[-HALF, 0.075], [-HALF, TOP - CUT], [-HALF + CUT, TOP], [HALF - CUT, TOP], [HALF, TOP - CUT], [HALF, 0.075]]
-function box(s, x, y, z, who, bare) {
+export function box(s, x, y, z, who, bare) {
   const front = z - 0.016,
     back = z - 0.2,
     p = ([a, b], d) => [x + a, y + b, d]
   // foot of brass with a blank plate and two screws
   s.add('brass', block(0.33, 0.066, 0.2, 0.008), {at: [x, y + 0.042, z - 0.112], ...OLD_BRASS})
   s.add('vinyl', slab([[-0.125, -0.019], [0.125, -0.019], [0.125, 0.019], [-0.125, 0.019]], 0.005, 0.0015), {at: [x, y + 0.043, z - 0.0135], ...MATTE, tint: '#e2b46a'})
-  for (const e of [-1, 1]) s.add('brass', stud(0.006, 0.004), {at: [x + e * 0.112, y + 0.043, z - 0.0085], turn: [PI / 2, 0, 0], ...BRASS})
-  for (const [a, w] of [[-0.03, 0.05], [0.04, 0.03]]) s.add('vinyl', block(w, 0.005, 0.002, 0.0008), {at: [x + a, y + 0.044, z - 0.0085], ...MATTE, tint: '#7a4a1c'})
+  for (const e of [-1, 1]) s.add('brass', turned([[0.006, 0], [0, 0.004]], 5), {at: [x + e * 0.112, y + 0.043, z - 0.0085], turn: [PI / 2, 0, 0], ...BRASS})
+  for (const [a, w] of [[-0.03, 0.05], [0.04, 0.03]]) s.add('vinyl', new T.PlaneGeometry(w, 0.005).translate(0, 0, 0.0005), {at: [x + a, y + 0.044, z - 0.0085], ...MATTE, tint: '#7a4a1c'})
   // the card behind, with a sun in the color of the figure
-  s.add('vinyl', slab(hood.map(([a, b]) => [a * 0.97, b - 0.004]).reverse(), 0.004, 0.001), {at: [x, y, back - 0.016], ...MATTE, tint: (a, b) => (b > 0.3 ? '#c87c3c' : '#6a3420')})
-  if (!bare) s.add('vinyl', turned([[0.118, 0], [0.116, 0.003], [0, 0.003]], 18).rotateX(PI / 2), {at: [x, y + 0.27, back - 0.0125], ...MATTE, tint: CARD[who]})
+  s.add('vinyl', slab(hood.map(([a, b]) => [a * 0.97, b - 0.004]).reverse(), 0.004, 0.001), {at: [x, y, back - 0.016], ...MATTE, tint: (a, b) => lit(b > 0.3 ? '#ffc070' : '#c87838', b > 0.3 ? 3 : 1.5)})
+  if (!bare) s.add('vinyl', turned([[0.118, 0.003], [0, 0.003]], 18).rotateX(PI / 2), {at: [x, y + 0.27, back - 0.0125], ...MATTE, tint: () => lit(CARD[who], 2.4)})
   // the clear hood with cut corners, its edges bound in foil
   const F = hood.map(q => p(q, front)),
     G = hood.map(([a, b]) => p([a * 0.86, b === 0.075 ? b : b - 0.014], z - 0.002)),
     B = hood.map(q => p(q, back))
-  s.add('glass', hull([...F, ...G, ...B]), {...looks.CLEAR, k: [0.03], gloss: 0.5})
-  s.add('brass', tube(G, 0.0032, {n: 4, straight: true}), BRASS)
+  s.add('glass', hull([...F, ...G, ...B]), {...looks.CLEAR, k: [0.02], gloss: 0.3, wear: 0, scale: 400})
+  s.add('brass', tube(G, 0.0032, {n: 3, straight: true}), BRASS)
   for (const i of [1, 2, 3, 4]) s.add('brass', tube([G[i], F[i], B[i]], 0.0026, {n: 3, straight: true}), BRASS)
 }
 export function build() {
@@ -152,22 +154,22 @@ export function build() {
         none = column === 7
       box(s, x, y, z, who, none)
       const turn = turns[(column + row * 4) % 15],
-        place = (dx, dz, k, a = turn, size = HIGH[who]) => stage(s, {at: [x + dx, up, mid + dz], turn: [0, a, 0], size: [size * k, size * k, size * k * 0.86]})
+        place = (dx, dz, k, a = turn, size = HIGH[who]) => stage(s, {at: [x + dx, up, mid + dz], turn: [0, a, 0], size: [size * k, size * k, size * k * 0.86], crush: k === 1 ? 0.08 : 0.12, least: k === 1 ? 0.06 : 0.1})
       if (none) {
         s.add('brass', turned([[0.125, 0], [0.13, 0.006], [0.13, 0.022], [0.12, 0.03], [0.112, 0.03]], 24), {at: [x, up, mid], size: [1, 1, 0.66], ...BRASS})
         s.add('vinyl', turned([[0.115, 0.026], [0.1, 0.038], [0.02, 0.034], [0, 0.034]], 20), {at: [x, up, mid], size: [1, 1, 0.66], ...MATTE, tint: '#8c1230'})
-        if (!row) return
+        if (row) return
         // the one that turned its head
         zippermaw(stage(s, {at: [x, up + 0.033, mid + 0.004], turn: [0, PI - 0.25, 0], size: [0.132, 0.132, 0.11]}), 1.9, {look: 2.35, gaze: [0.35, 0.1]})
         return
       }
       const round = column < 7 ? column % 2 === 0 : column % 2 === 1
       if (round) EGGS[who](place(0, 0.005, 1, turn * 1.4, 0.262))
-      else if (!row) TRUE[who](place(0, 0, 1), Q)
+      else if (row) TRUE[who](place(0, 0, 1), Q)
       else {
-        TRUE[who](place(0, -0.035, 0.94, turn), 3.4)
-        TRUE[who](place(-0.095, 0.028, 0.6, 0.3), 4)
-        TRUE[who](place(0.095, 0.028, 0.6, -0.3), 4)
+        // the true one in the middle, on both sides of it the two smallest eggs of the series
+        TRUE[who](place(0, -0.03, 0.96, turn), 3.4)
+        for (const e of [-1, 1]) EGGS[who](stage(s, {at: [x + e * 0.1, up, mid + 0.04], turn: [0, -e * 0.35, 0], size: [0.135, 0.135, 0.125], crush: 0.16, least: 0.14}))
       }
     })
   return {group: s.finish()}

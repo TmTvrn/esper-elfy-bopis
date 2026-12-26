@@ -3,7 +3,7 @@ import {Set3, turned, tube, block, hull, warp, slab, T, PI, TAU} from '../../../
 import {orb, limb, fuse, carve, sculpt} from '../../../style/pbr/sculpt.mjs'
 import {CAST, STEEL, BRASS, OLD_BRASS} from './looks.mjs'
 import {stand} from './gallery.mjs'
-import {stage, sides, bean, horn, cap, hit, print, cuff, eye, loop, oval, ribbed, pointing} from './cast.mjs'
+import {STAR, stage, sides, bean, horn, cap, hit, print, cuff, eye, loop, oval, ribbed, pointing} from './cast.mjs'
 import {spark} from './parts.mjs'
 export const ready = true
 const RED = '#bc1410',
@@ -66,6 +66,8 @@ export function zippermaw(put, q = 1, {gaze = [-0.12, -0.3], iris, look = 0} = {
   // the head: glossy, tilted down to whoever stands there
   const up = put.turned([0, 1.1, 0], [0.13, look, 0])
   up('gloss', sculpt(head, {lo: [-0.7, 0.72, -0.5], hi: [0.7, 1.96, 0.62], cell: c}), (x, y, z) => (z > 0.05 && ((x - MOUTH[0]) / 0.445) ** 2 + ((y - MOUTH[1]) / 0.262) ** 2 < 1 ? DEEP : RED))
+  // his throat is lit from the furnace below
+  up('lamp', new T.SphereGeometry(1, sides(20, q), 8, 0, TAU, 0, PI / 2).rotateX(-PI / 2).scale(0.43, 0.25, 0.4).scale(0.985, 0.985, 0.985), {a: '#3a0206', c: '#7a0c0c', k: [1.2, 0, 0, 1], smooth: 60, stuck: true, side: 'both'}, {at: [MOUTH[0], MOUTH[1], 0.52]})
   const lip = oval(skull, MOUTH, WIDE, fine ? 30 : 14, {sink: 0.012})
   up('gloss', loop(lip, 0.05, sides(8, q)), '#c81c14')
   // tongue, with the groove of a thing that is always out
@@ -109,7 +111,7 @@ export function zippermaw(put, q = 1, {gaze = [-0.12, -0.3], iris, look = 0} = {
 export function build() {
   const s = new Set3('hero'),
     {at} = stand(3)
-  zippermaw(stage(s, {at, turn: [0, -0.06, 0]}))
+  zippermaw(stage(s, {at, turn: [0, -0.06, 0]}), STAR)
   // the hang tag of the first one ever made, still on his wrist
   const t = [at[0] + 0.74, at[1] + 0.86, at[2] + 0.2]
   s.add('brass', tube([[t[0] - 0.02, t[1] + 0.22, t[2] - 0.06], [t[0] + 0.02, t[1] + 0.1, t[2] + 0.03], [t[0], t[1], t[2]]], 0.005, {n: 4}), {smooth: 35, ...OLD_BRASS})

@@ -12,9 +12,8 @@ export const LIGHT = {
   front: {from: [-0.3, 0.35, 1], color: '#ffe0c0', power: 1.6, pane: 0.25},
   lamps: [
     {at: [1.5, 3.95, -4.15], color: '#ffdba6', power: 6.8, size: 0.25}, // the faceted lamp of the crown
-    ...[-2.25, -1.16, -0.07, 1.5, 3.07, 4.16, 5.25].map((x, i) => ({at: [x, i === 3 ? 4.2 : 3.8, -6.5], color: '#ffdeb0', power: i === 3 ? 2.8 : 2.2, size: 0.12})), // the hoods
-    ...[-0.5, 1.5, 3.5].map(x => ({at: [x, 1.5, -3.12], color: '#ffdba6', power: 2.4, size: 0.15})), // light strips over the windows
-    {at: [1.5, 0.92, -3.1], color: '#ffdba6', power: 2.4, size: 0.15}, // and of the lower row
+    ...[-2.25, -1.16, -0.07, 1.5, 3.07, 4.16, 5.25].map((x, i) => ({at: [x, i === 3 ? 4.2 : 3.8, -6.5], color: '#ffdeb0', power: 2.2, size: 0.12})), // the hoods
+    ...[-0.95, 0.68, 2.32, 3.95].map(x => ({at: [x, 1.2, -2.88], color: '#ffd298', power: 2.3, size: 0.4})), // the light strips over the windows, both rows together
     {at: [-3.45, 3.45, -4.1], color: '#ffd08e', power: 2.4, size: 0.1}, // lantern on the west column
     {at: [-3.62, 2.7, -5.16], color: '#ffd08e', power: 1.1, size: 0.08}, // lantern in the bottle arch
     {at: [6.55, 3.75, -3.75], color: '#d9a8ff', power: 2.2, size: 0.12}, // over the giants, violet

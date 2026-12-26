@@ -3,7 +3,7 @@ import {Set3, turned, tube, block, hull, ring, warp, slab, ball, T, PI, TAU} fro
 import {orb, limb, fuse, carve, sculpt} from '../../../style/pbr/sculpt.mjs'
 import {CAST, BRASS as POLISHED, OLD_BRASS as OLD} from './looks.mjs'
 import {stand} from './gallery.mjs'
-import {stage, sides, bean, horn, cap, hit, print, stroke, cuff, eye, loop, oval, ribbed, pointing} from './cast.mjs'
+import {STAR, stage, sides, bean, horn, cap, hit, print, stroke, cuff, eye, loop, oval, ribbed, pointing} from './cast.mjs'
 import {stud, spark} from './parts.mjs'
 export const ready = true
 const BRASS = {smooth: 40, stuck: true, ...POLISHED},
@@ -243,6 +243,6 @@ export function spiralReef(put, q = 1) {
 }
 export function build() {
   const s = new Set3('trio')
-  ;[chalkfiend, honeyknuckle, spiralReef].forEach((fn, i) => fn(stage(s, {at: [stand(i).at[0], stand(i).at[1], stand(i).at[2] + 0.02], turn: [0, 0.16 - 0.08 * i, 0]})))
+  ;[chalkfiend, honeyknuckle, spiralReef].forEach((fn, i) => fn(stage(s, {at: [stand(i).at[0], stand(i).at[1], stand(i).at[2] + 0.02], turn: [0, 0.16 - 0.08 * i, 0]}), STAR))
   return {group: s.finish()}
 }

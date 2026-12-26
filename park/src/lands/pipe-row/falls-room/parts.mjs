@@ -82,10 +82,10 @@ export const bolt = (r = 0.016, n = 6) => turned([[r * 1.3, 0], [r * 1.22, r * 0
 export const rivet = (r = 0.012) => turned([[r, 0], [r * 0.8, r * 0.55], [0, r * 0.8]], 6)
 /** A band around a pipe of radius r, `wide` along +y, with a lip on both sides. */
 export const band = (r, wide = 0.1, thick = 0.025, n = 16) =>
-  turned([[r * 0.96, -wide / 2], [r + thick, -wide / 2], [r + thick * 1.25, -wide / 2 + thick * 0.3], [r + thick * 1.25, -wide * 0.27], [r + thick * 0.72, -wide * 0.2], [r + thick * 0.72, wide * 0.2], [r + thick * 1.25, wide * 0.27], [r + thick * 1.25, wide / 2 - thick * 0.3], [r + thick, wide / 2], [r * 0.96, wide / 2]], n)
+  turned([[r * 0.96, -wide / 2], [r + thick * 1.15, -wide / 2 + thick * 0.2], [r + thick * 1.25, -wide * 0.27], [r + thick * 0.72, -wide * 0.2], [r + thick * 0.72, wide * 0.2], [r + thick * 1.25, wide * 0.27], [r + thick * 1.15, wide / 2 - thick * 0.2], [r * 0.96, wide / 2]], n)
 /** The flange where two pipes meet: two thick discs with bolts all around. */
 export const flange = (r, {n = 16, bolts = 8, wide = 0.1, out = 0.06} = {}) => {
-  const R = r + out, h = wide / 2, disc = [[r * 0.96, -h * 1.5], [r + out * 0.25, -h * 1.5], [r + out * 0.4, -h], [R - 0.008, -h], [R, -h + 0.008], [R, -h * 0.16], [R - 0.014, 0], [R, h * 0.16], [R, h - 0.008], [R - 0.008, h], [r + out * 0.4, h], [r + out * 0.25, h * 1.5], [r * 0.96, h * 1.5]]
+  const R = r + out, h = wide / 2, disc = [[r * 0.96, -h * 1.5], [r + out * 0.35, -h], [R - 0.008, -h], [R, -h * 0.75], [R, -h * 0.16], [R - 0.014, 0], [R, h * 0.16], [R, h * 0.75], [R - 0.008, h], [r + out * 0.35, h], [r * 0.96, h * 1.5]]
   const b = Array.from({length: bolts}, (_, i) => { const a = (i / bolts) * TAU + 0.2, q = r + out * 0.68; return [[q * Math.sin(a), h, q * Math.cos(a)], [0, 0, 0]] })
   return join([turned(disc, n), ...b.flatMap(([p]) => [put(rivet(out * 0.24), p), put(rivet(out * 0.24), [p[0], -h, p[2]], [PI, 0, 0])])])
 }
@@ -93,7 +93,7 @@ export const flange = (r, {n = 16, bolts = 8, wide = 0.1, out = 0.06} = {}) => {
 export function pipe(s, points, r, look, {n = 14, bands = [], flanges = [], metal = COPPER, steps, wide = 0.1, material = 'enamel', smooth = 46, into} = {}) {
   s.add(material, tube(points, r, {n, steps, straight: !steps && points.length > 4}), {...look, smooth, along: 'uv', into})
   const c = new T.CatmullRomCurve3(points.map(p => V(p)), false, 'centripetal')
-  for (const [list, make] of [[bands, () => band(r, wide, r * 0.16 + 0.006, n + 2)], [flanges, () => flange(r, {n: n + 4, out: 0.03 + r * 0.22, wide: wide * 1.1})]])
+  for (const [list, make] of [[bands, () => band(r, wide, r * 0.16 + 0.006, n + 2)], [flanges, () => flange(r, {n: n + 2, out: 0.03 + r * 0.22, wide: wide * 1.1})]])
     for (const t of list) s.add('brass', make(), {matrix: aim(c.getPointAt(t).toArray(), c.getTangentAt(t).toArray()), ...metal, smooth: 40, into})
   return c
 }
@@ -109,7 +109,7 @@ export function rounded(points, r = 0.12, k = 3) {
   return out
 }
 /** A plate with rounded corners in the xy plane, w x h around 0. */
-export const roundRect = (w, h, r, k = 3) => {
+export const roundRect = (w, h, r, k = 2) => {
   const out = []
   for (const [x, y, a] of [[1, 1, 0], [-1, 1, 1], [-1, -1, 2], [1, -1, 3]]) for (let i = 0; i <= k; i++) { const t = ((a + i / k) * PI) / 2; out.push([x * (w / 2 - r) + r * Math.cos(t), y * (h / 2 - r) + r * Math.sin(t)]) }
   return out
@@ -127,7 +127,7 @@ export function chain(a, b, sag = 0.1, link = 0.05, r = 0.007) {
 /** A round lamp behind bars, looking along +z from 0. The lens is a lamp and gets its halo by itself. */
 export function portLamp(s, r, matrix, {into, bars = 3, body = COPPER} = {}) {
   const f = {matrix, into}, up = [PI / 2, 0, 0]
-  s.add('brass', turned([[r * 1.34, 0], [r * 1.34, 0.025], [r * 1.24, 0.052], [r * 1.08, 0.058], [r * 0.97, 0.02]], 20), {turn: up, ...f, ...body, smooth: 40})
+  s.add('brass', turned([[r * 1.34, 0], [r * 1.34, 0.025], [r * 1.24, 0.052], [r * 1.08, 0.058], [r * 0.97, 0.02]], 18), {turn: up, ...f, ...body, smooth: 40})
   for (let i = 0; i < 6; i++) { const a = ((i + 0.5) / 6) * TAU; s.add('brass', rivet(r * 0.1), {at: [Math.sin(a) * r * 1.22, Math.cos(a) * r * 1.22, 0.05], turn: up, ...f, ...GOLD, smooth: 40}) }
   s.add('lamp', turned([[r, 0.012], [r * 0.9, 0.028], [0, 0.05]], 16), {turn: up, ...f, ...SLOT, smooth: 60})
   for (let i = 0; i < bars; i++) {
@@ -190,12 +190,12 @@ export function splat(size = 1, depth = size * 0.04, {eyes = true} = {}) {
     const neck = b * 0.42, side = [Math.cos(a), -Math.sin(a)], w = neck / R, tip = on(a, R + l - b)
     const p = (q, k) => { const [x, y] = on(a, q); return [x + side[0] * k, y + side[1] * k] }
     out.push(on(a - w * 2.6, R), p(R * 1.1, -neck * 1.15), p(R + (l - b) * 0.55, -neck * 0.85))
-    for (let j = 0; j <= 7; j++) { const t = (j / 7 - 0.5) * 1.68 * PI, [x, y] = [Math.sin(t) * b, Math.cos(t) * b]; out.push([tip[0] + side[0] * x + Math.sin(a) * y, tip[1] + side[1] * x + Math.cos(a) * y]) }
+    for (let j = 0; j <= 5; j++) { const t = (j / 5 - 0.5) * 1.68 * PI, [x, y] = [Math.sin(t) * b, Math.cos(t) * b]; out.push([tip[0] + side[0] * x + Math.sin(a) * y, tip[1] + side[1] * x + Math.cos(a) * y]) }
     out.push(p(R + (l - b) * 0.55, neck * 0.85), p(R * 1.1, neck * 1.15), on(a + w * 2.6, R))
     const next = limb[(i + 1) % limb.length], to = next[0] - ((next[2] * 0.42) / R) * 2.6 + (i === 7 ? 0 : i === 3 ? TAU : 0), from = a + w * 2.6 + 0
     if (to - from > 0.25) out.push(on((from + to) / 2, R * 0.985))
   })
   const k = size / 1.04, holes = eyes ? [[-0.085, 0.03, 0.05], [0.095, 0.045, 0.04]].map(([x, y, r]) => Array.from({length: 9}, (_, i) => [k * (x + r * Math.cos((-i / 9) * TAU)), k * (y + r * Math.sin((-i / 9) * TAU))])) : []
-  return slab(out.map(([x, y]) => [x * k, y * k - size * 0.02]).reverse(), depth, Math.min(0.004, depth * 0.3), {holes})
+  return slab(out.map(([x, y]) => [x * k, y * k - size * 0.02]).reverse(), depth, depth > 0.0065 ? Math.min(0.004, depth * 0.3) : 0, {holes})
 }
 export {GOO, block, hull, turned, slab, tube, ring, ball, warp, join, T, V, PI, TAU}
