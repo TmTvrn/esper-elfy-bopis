@@ -31,13 +31,13 @@ export function build() {
   const L = y(180), base = f + 0.36
   s.part('core')
   s.add('lamp', turned([[0.085, base], [0.05, base + 0.4], [0.045, L]], 8), {...put, a: '#2cc8bc', c: '#d8fff8', k: [0.95]})
-  s.add('crystal', turned([[0.155, base], [0.15, y(560)], [0.13, y(330)], [0.095, y(260)], [0.075, L]], 6, {start: PI / 6}), {...put, ...gemLook('aqua', 0.75), a: '#66ece0'})
+  s.add('crystal', turned([[0.155, base], [0.15, y(560)], [0.13, y(330)], [0.095, y(260)], [0.075, L]], 6, {start: PI / 6}), {...put, ...gemLook('aqua', 1.7), a: '#a4fff4', b: '#1a8c90'})
   for (const [v, r, h] of [[770, 0.225, 0.165], [450, 0.185, 0.15]])
     for (let i = 0; i < 4; i++) {
       const a = (i / 4) * TAU + PI / 4 + (v < 500 ? PI / 4 : 0), q = r * 0.62
-      s.add('crystal', gem(r * 0.62, h, h, 4), {at: [x + q * sin(a), y(v), Z + q * cos(a)], turn: [0, a + PI / 4, 0], ...gemLook('aqua', 0.85), a: '#58e6d8'})
+      s.add('crystal', gem(r * 0.62, h, h, 4), {at: [x + q * sin(a), y(v), Z + q * cos(a)], turn: [0, a + PI / 4, 0], ...gemLook('aqua', 1.9), a: '#a4fff4', b: '#1c9498'})
     }
-  s.add('crystal', gem(0.135, 0.13, 0.17, 6), {at: [x, y(100), Z], ...gemLook('blue', 0.9), a: '#86a0ff'})
+  s.add('crystal', gem(0.135, 0.13, 0.17, 6), {at: [x, y(100), Z], ...gemLook('blue', 1.8), a: '#a8bcff'})
   s.add('brass', turned([[0.05, 0], [0.062, 0.01], [0.062, 0.03], [0.05, 0.04]], 12), {at: [x, L - 0.02, Z], ...RICH})
   for (const [v, r] of [[585, 0.2], [338, 0.165], [255, 0.15]]) {
     s.add('brass', turned([[r * 0.72, -0.028], [r, -0.03], [r * 1.03, 0], [r, 0.03], [r * 0.72, 0.028]], 24), {at: [x, y(v), Z], smooth: 24, ...RICH})
@@ -65,7 +65,7 @@ export function build() {
     }
     const e = p(1), hue = i % 4 === 2 ? 'violet' : 'pink'
     s.add('brass', ball(0.026, 1), {at: [e[0], e[1] + 0.02, e[2]], smooth: 60, ...RICH})
-    s.add('crystal', gem(0.062, 0.06, 0.085, 6), {at: [e[0], e[1] - 0.065, e[2]], ...gemLook(hue, 1.0)})
+    s.add('crystal', gem(0.062, 0.06, 0.085, 6), {at: [e[0], e[1] - 0.065, e[2]], ...gemLook(hue, 1.6)})
     drops.push(e)
   }
   // two little stands behind it and pads all round

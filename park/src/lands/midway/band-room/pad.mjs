@@ -33,7 +33,7 @@ export function build() {
   s.part('beatB')
   COLOR.forEach((row, j) => row.forEach((a, i) => {
     const p = [(i - 2) * w * 0.19, y0 - (j - 1) * h * 0.305, 0.05], lit = !/^#(4|6|7)/.test(a) || a === '#46c8f8'
-    s.add('lamp', block(w * 0.17, h * 0.265, 0.026, 0.007), {...o, at: p, a, c: lit ? '#ffffff' : a, k: [lit ? 0.42 : 0.2], ...(lit && (i + j) % 2 ? {into: 'beatA'} : lit ? {into: 'beatB'} : {})})
+    s.add('lamp', block(w * 0.17, h * 0.265, 0.026, 0.007), {...o, at: p, a, c: a, k: [lit ? 0.3 : 0.12], ...(lit && (i + j) % 2 ? {into: 'beatA'} : lit ? {into: 'beatB'} : {})})
   }))
   // the cross and the stick
   const q = 0.036, l = 0.105, X = [[-q, -l], [q, -l], [q, -q], [l, -q], [l, q], [q, q], [q, l], [-q, l], [-q, q], [-l, q], [-l, -q], [-q, -q]].map(([x, y]) => [x * 1.05, y * 1.05])

@@ -12,6 +12,7 @@ The finished picture (`<room>/target.webp`: [Little Lagoon](little-lagoon/target
 | --- | --- | --- | --- |
 | Little Lagoon | [last jobs](https://github.com/TmTvrn/esper-elfy-bopis/issues/193) | `park/src/lands/tide-court/lagoon/` | `look.mjs table` · `at.mjs .5,.3@-4.2` |
 | Grin Theatre | [twelve jobs](https://github.com/TmTvrn/esper-elfy-bopis/issues/207) | `park/src/lands/grin/theatre-room/` | `look.mjs grin-theatre/arch` · `at.mjs grin-theatre .5,.3@-10` |
+| Midway Band | finished | `park/src/lands/midway/band-room/` | `look.mjs midway-band/horn` |
 
 The **top text of your issue is the whole job**: your files, the places, the list and the commands. Older comments below it are history. The examples on this page come from the lagoon.
 
@@ -20,6 +21,8 @@ The owner's words, for every room:
 - **Nothing from Earth's animals, on land or in the sea**, also not as cushion, carving, plant or crust. The pictures are full of them. Take their place, size and color, not their shape.
 - **Alien, charming, lived in, premium.** Things look grown or made by hand, never like an ordinary Earth toy or building.
 - In the lagoon, one sign replaces all shells: `emblem()` from [emblem.mjs](../../park/src/lands/tide-court/lagoon/emblem.mjs), a drop landing in three ripples.
+
+To see a room from places of your own, add cameras behind the piece: `look.mjs midway-band/all "0,1.7,3>0,2,-4>60"` (where it stands > what it looks at > angle, in the room's frame). The pictures land in `sheets/views.webp`.
 
 ## 1 · Set up and claim
 
