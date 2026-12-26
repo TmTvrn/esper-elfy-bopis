@@ -11,8 +11,11 @@ The finished picture (`<room>/target.webp`: [Little Lagoon](little-lagoon/target
 | Room | Jobs | Code | Commands |
 | --- | --- | --- | --- |
 | Little Lagoon | [last jobs](https://github.com/TmTvrn/esper-elfy-bopis/issues/193) | `park/src/lands/tide-court/lagoon/` | `look.mjs table` · `at.mjs .5,.3@-4.2` |
-| Grin Theatre | [twelve jobs](https://github.com/TmTvrn/esper-elfy-bopis/issues/207) | `park/src/lands/grin/theatre-room/` | `look.mjs grin-theatre/arch` · `at.mjs grin-theatre .5,.3@-10` |
+| Grin Theatre | finished, [twelve jobs](https://github.com/TmTvrn/esper-elfy-bopis/issues/207) | `park/src/lands/grin/theatre-room/` | `look.mjs grin-theatre/arch` · `at.mjs grin-theatre .5,.3@-10` |
 | Midway Band | finished | `park/src/lands/midway/band-room/` | `look.mjs midway-band/horn` |
+| Crystal Choir | finished | `park/src/lands/cloud-garden/choir-room/` | `look.mjs crystal-choir/gate` |
+
+Parts that come back in every room (gears, stars, gems, cloth, fringe) are in `park/src/style/pbr/parts.mjs`, cut capitals for signs in `park/src/style/pbr/lettering.mjs`.
 
 The **top text of your issue is the whole job**: your files, the places, the list and the commands. Older comments below it are history. The examples on this page come from the lagoon.
 

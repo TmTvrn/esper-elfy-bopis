@@ -3,7 +3,7 @@ import {Set3, turned, tube, block, hull, ring, slab, T, PI, TAU} from '../../../
 import {orb, limb, bough, brick, fuse, carve, sculpt} from '../../../style/pbr/sculpt.mjs'
 import {CAST, STEEL as STEEL_, BRASS as POLISHED, OLD_BRASS as OLD} from './looks.mjs'
 import {stand} from './gallery.mjs'
-import {stage, sides, bean, horn, cap, hit, print, stroke, eye, loop, oval, ribbed, pointing} from './cast.mjs'
+import {STAR, stage, sides, bean, horn, cap, hit, print, stroke, eye, loop, oval, ribbed, pointing} from './cast.mjs'
 import {stud, keyhole, almond, spark} from './parts.mjs'
 export const ready = true
 const BRASS = {smooth: 40, stuck: true, ...POLISHED},
@@ -188,14 +188,14 @@ export function keybot(put, q = 1, {ring: turning} = {}) {
 export function build() {
   const s = new Set3('troupe'),
     spot = i => ({at: [stand(i).at[0], stand(i).at[1], stand(i).at[2] + 0.02], turn: [0, [-0.1, -0.16, -0.2][i - 4], 0]})
-  thumbsquish(stage(s, spot(4)))
-  coralhammer(stage(s, spot(5)))
+  thumbsquish(stage(s, spot(4)), STAR)
+  coralhammer(stage(s, spot(5)), STAR)
   // the ring turns: a part of its own around its bolt
   const p = spot(6),
     c = new T.Vector3(0.64, 0.45, 0.04).applyEuler(new T.Euler(0, p.turn[1], 0)),
     key = s.part('winder', [p.at[0] + c.x, p.at[1] + c.y, p.at[2] + c.z])
   key.rotation.order = 'YXZ'
   key.rotation.y = p.turn[1]
-  keybot(stage(s, p), 1, {ring: stage(s, {at: [-0.64, -0.45, -0.04], into: 'winder'})})
+  keybot(stage(s, p), STAR, {ring: stage(s, {at: [-0.64, -0.45, -0.04], into: 'winder'})})
   return {group: s.finish(), tick: t => (key.rotation.x = 0.35 * t)}
 }
