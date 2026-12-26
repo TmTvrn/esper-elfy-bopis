@@ -1,14 +1,14 @@
 // Floor, cart track, muddy tracks and the gantry to the Relay Works.
 // The floor is eight by eight burnished slabs with thin brass seams, a diamond plate at every crossing. All of it is flush: carts drive here.
 import {Set3, T, block, tube, turned, ring, slab, hull, PI, TAU} from '../../../style/pbr/kit.mjs'
-import {BLUE, HAZARD, TRUSS, BRASS, IRON, FLOOR, FLOOR_B, TIMBER, BONE, LEATHER, AMETHYST, ICE_GEM} from './looks.mjs'
+import {BLUE, HAZARD, TRUSS, BRASS, IRON, FLOOR, FLOOR_B, TIMBER, BONE, LEATHER, AMETHYST, ICE_GEM, DARK_WOOD, CASE, GOO, TOOTH} from './looks.mjs'
 import {random} from './rocks.mjs'
 import {bell, HOOD} from './lamps.mjs'
 export const ready = true
 /** The middle of the ore-cart track: [how far from x -1.4 to either side, z]. */
 const RAILS = [[3.17, 1.64], [3.17, -3.9], [3.3, -4.5], [3.64, -5.02], [5.3, -6.2], [5.66, -6.64], [5.84, -7.2], [5.84, -8.8]]
 const MUD = {a: '#42211e', b: '#241014', c: '#5c3228', rough: 0.6, wear: 0} // stone: wet clay in the prints
-const MUD_RIM = {a: '#8c5a50', b: '#5a342e', c: '#ac7a68', rough: 0.6, wear: 0} // stone: what the foot pushed up
+const MUD_RIM = {a: '#74443e', b: '#4a2824', c: '#8c5a4c', rough: 0.6, wear: 0} // stone: what the foot pushed up
 const flat = list => new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(list, 3))
 
 /** A flat band beside a path on the floor: d0 and d1 are its edges to the right of the path, y its top. */
@@ -197,16 +197,16 @@ export function build() {
   // ---------------------------------------------------------------- the gantry
   const Z = -9.95,
     FACE = Z + 0.075
-  s.add('enamel', block(13.9, 0.3, 0.13, 0.012), {at: [-1.41, 4.97, Z], ...BLUE})
-  for (const y of [4.803, 5.137]) s.add('enamel', block(13.94, 0.046, 0.25, 0.012), {at: [-1.41, y, Z], ...BLUE})
+  s.add('enamel', block(15.1, 0.3, 0.13, 0.012), {at: [-2.01, 4.97, Z], ...BLUE})
+  for (const y of [4.803, 5.137]) s.add('enamel', block(15.14, 0.046, 0.25, 0.012), {at: [-2.01, y, Z], ...BLUE})
   for (const x of [-7.75, -7.0, -5.5, -4.6, -3.7, -2.8, -1.9, -1.0, -0.1, 0.8, 1.7, 2.45, 3.8, 4.6]) rivet(s, [x, 4.97, FACE - 0.01])
   for (const x of [-7.22, -5.35, -2.9, -0.7, 1.4, 2.55, 3.84, 4.9]) s.add('enamel', block(0.07, 0.29, 0.22, 0.01), {at: [x, 4.97, Z], ...BLUE})
   // hazard stripes: painted plates, bent over the lower flange
   const stripe = slab([[-0.14, -0.14], [0.02, -0.14], [0.14, 0.14], [-0.02, 0.14]], 0.012, 0.003)
   for (const x of [-6.6, -6.25, -5.9, 2.8, 3.12, 3.44]) s.add('enamel', stripe, {at: [x, 4.97, FACE - 0.011], ...HAZARD})
   // teal truss
-  for (const y of [4.4, 4.735]) s.add('enamel', block(13.9, 0.045, 0.07, 0.01), {at: [-1.41, y, Z - 0.02], ...TRUSS})
-  for (let i = 0; i < 34; i++) {
+  for (const y of [4.4, 4.735]) s.add('enamel', block(15.1, 0.045, 0.07, 0.01), {at: [-2.01, y, Z - 0.02], ...TRUSS})
+  for (let i = -3; i < 34; i++) {
     const x = -8.3 + i * 0.408
     for (const [a, b] of [[4.41, 4.725], [4.725, 4.41]]) {
       const x0 = x + (a > b ? 0.204 : 0)
@@ -250,8 +250,48 @@ export function build() {
   }
   for (const [x, R] of [[-1.9, 0.13], [-1.05, 0.1]]) {
     hook(x, 4.05)
-    s.add('brass', ring(R, 0.016, {n: 20, m: 6}), {at: [x, 4.05 - R, -9.82], turn: [0, 0.2, 0], smooth: 60, ...BRASS})
+    s.add('brass', ring(R, 0.016, {n: 18, m: 5}), {at: [x, 4.05 - R, -9.82], turn: [0, 0.2, 0], smooth: 60, ...BRASS})
     for (let k = -2; k <= 2; k++) s.add('steel', tube([[x + k * R * 0.38, 4.05 - R - Math.sqrt(1 - (k * 0.38) ** 2) * R, -9.82], [x + k * R * 0.38, 4.05 - R + Math.sqrt(1 - (k * 0.38) ** 2) * R, -9.82]], 0.004, {n: 4, straight: true}), IRON)
+  }
+
+  // the crew's wall over the way out to the Relay Works, from head height up: dark boards, two shelves of old finds, pipes with their gauges
+  {
+    const [x0, x1, y0, y1] = [-9.9, -4.5, 2.36, 4.78], n = 9, h = (y1 - y0) / n
+    for (let i = 0; i < n; i++) s.add('wood', block(x1 - x0 + 0.05 * dice(), h + 0.012, 0.035, 0.008), {at: [(x0 + x1) / 2, y0 + (i + 0.5) * h, -10.07 + 0.016 * (i % 2)], ...DARK_WOOD})
+    // and the same boards on behind the finds rack and the helmets, so that lamplight has something to fall on
+    for (const [a, b, from] of [[-4.5, 2.42, -1], [2.42, 5.3, 0]]) for (let i = from; i < n; i++) s.add('wood', block(b - a + 0.05 * dice(), h + 0.012, 0.035, 0.008), {at: [(a + b) / 2, y0 + (i + 0.5) * h, -10.075 + 0.016 * (i % 2)], ...DARK_WOOD})
+    for (const [y, a, b] of [[2.52, -7.1, -5.45], [3.12, -6.95, -5.45], [3.12, -9.2, -7.4], [2.52, -9.0, -7.4]]) {
+      s.add('wood', block(b - a, 0.04, 0.26, 0.01), {at: [(a + b) / 2, y, -9.92], ...TIMBER})
+      s.add('brass', block(b - a, 0.02, 0.012, 0.004), {at: [(a + b) / 2, y, -9.784], ...BRASS})
+      for (const x of [a + 0.12, b - 0.12]) s.add('brass', tube([[x, y - 0.02, -9.82], [x, y - 0.1, -9.9], [x, y - 0.2, -10.03]], 0.012, {n: 5, steps: 5}), {smooth: 60, ...BRASS})
+      for (let x = a + 0.13, k = Math.round(y * 10 - a); x < b - 0.1; k++) {
+        const w = 0.1 + 0.05 * dice(), at = [x + w / 2, y + 0.02, -9.91]
+        if (k % 3 === 0) {
+          const H = 0.17 + 0.1 * dice()
+          s.add('enamel', block(w * 1.2, H, 0.17, 0.012), {at: [at[0], at[1] + H / 2, at[2]], tint: ['#2f8a86', '#b8482e', '#6a4aa8', '#c08024'][k % 4], ...CASE})
+          s.add('brass', block(w * 1.24, 0.018, 0.18, 0.004), {at: [at[0], at[1] + H * 0.72, at[2]], ...BRASS})
+        } else {
+          s.add('goo', turned([[0, 0.004], [w * 0.48, 0.004], [w * 0.5, 0.03], [w * 0.5, 0.15], [w * 0.34, 0.19], [0, 0.19]], 14), {at, smooth: 50, ...GOO[k % 4]})
+          s.add('brass', turned([[w * 0.36, 0.18], [w * 0.4, 0.19], [w * 0.4, 0.225], [w * 0.3, 0.235], [0, 0.235]], 12), {at, smooth: 40, ...BRASS})
+        }
+        x += w * 1.25 + 0.06 + 0.05 * dice()
+      }
+    }
+    const COPPER = {...BRASS, a: '#c07848', wear: 0.5}
+    for (const [y, r] of [[3.72, 0.04], [3.9, 0.026], [2.84, 0.022]]) s.add('brass', tube([[x0, y, -9.97], [-6.4, y, -9.97], [x1, y, -9.97]], r, {n: 8, steps: 6}), {smooth: 60, ...COPPER})
+    for (const x of [-7.9, -6.55, -5.75, -4.8]) {
+      s.add('brass', turned([[0.04, -0.05], [0.062, -0.045], [0.062, 0.045], [0.04, 0.05]], 12), {at: [x, 3.72, -9.97], turn: [0, 0, PI / 2], smooth: 40, ...BRASS})
+      s.add('brass', tube([[x, 3.72, -9.97], [x, 4.4, -9.98]], 0.02, {n: 6, straight: true}), {smooth: 60, ...COPPER})
+    }
+    // a hand wheel and two dials without a word on them
+    s.add('brass', ring(0.12, 0.016, {n: 22, m: 6}), {at: [-7.62, 3.72, -9.84], smooth: 60, ...BRASS})
+    for (let k = 0; k < 5; k++) s.add('brass', tube([[-7.62, 3.72, -9.86], [-7.62 + 0.12 * Math.sin(k * 1.257), 3.72 + 0.12 * Math.cos(k * 1.257), -9.84]], 0.009, {n: 5, straight: true}), BRASS)
+    for (const [x, y, R] of [[-6.15, 3.98, 0.17], [-5.0, 3.35, 0.2]]) {
+      s.add('brass', turned([[0, 0], [R, 0], [R * 1.08, 0.02], [R * 1.08, 0.06], [R * 0.94, 0.075], [R * 0.9, 0.05], [0, 0.05]], 26).rotateX(PI / 2), {at: [x, y, -9.98], smooth: 40, ...BRASS})
+      s.add('ivory', turned([[R * 0.88, 0], [R * 0.86, 0.006], [0, 0.006]], 24).rotateX(PI / 2), {at: [x, y, -9.93], ...TOOTH, smooth: 30})
+      for (let k = 0; k < 7; k++) s.add('vinyl', block(0.012, R * 0.16, 0.006, 0.002), {at: [x + R * 0.68 * Math.sin(k * 0.7 - 2.1), y + R * 0.68 * Math.cos(k * 0.7 - 2.1), -9.921], turn: [0, 0, 2.1 - k * 0.7], ...LEATHER})
+      s.add('vinyl', block(0.016, R * 0.7, 0.008, 0.003), {at: [x + 0.03, y + 0.03, -9.917], turn: [0, 0, -0.8], ...LEATHER})
+    }
   }
 
   // ---------------------------------------------------------------- the golden spot rail under the tent

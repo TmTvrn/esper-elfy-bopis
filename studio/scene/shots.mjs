@@ -2,6 +2,7 @@
 //   node studio/scene/shots.mjs <view> <folder> "-29,3,65>-30,5,76>50" "…>night"
 // `@.7,.9` behind a camera also names what lies under that spot of the picture, counted from the upper left corner.
 // A camera is where it stands > what it looks at > its angle, and `night` if wanted. Places are x, up, north: north is minus z of the world.
+// The first picture always shows the view itself, whatever its camera says.
 import {mkdirSync, writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {inPark} from '../../park/tools/lib/browser.mjs'

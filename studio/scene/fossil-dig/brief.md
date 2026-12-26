@@ -2,13 +2,11 @@
 
 A field lab under a circus-red tent, where the crew digs a giant out of an alien world and sells the kits for it. Warm sun through worn canvas, cool light from the works behind. Code: `park/src/lands/diggings/fossil-dig/`, one file for each piece. Draw with `node studio/scene/look.mjs fossil-dig/<piece>`.
 
-**Done: all twelve pieces.** The room does not stand in the park yet: it still has to be added to `ROOMS` in `park/src/assembly/finished-rooms.mjs`. A trial of that worked, with two things to mend first:
-- Two old bell lamps (`pendant_dig`) hang in front of the west wall again. `CLEAR` takes them away, but `hanging()` in `park/src/motion/sway-and-steam.mjs` sets every lamp anew each frame. It should skip a lamp whose scale is 0.
-- The old painted light `Fossil dust` is now in `CLEAR`. That line and the bigger `INSIDE` were written after the trial; the line has not been seen in the park.
+**Done: all twelve pieces, and the room stands in the park** (`ROOMS` in `park/src/assembly/finished-rooms.mjs`). It was looked at there from the front, the sides and by night, with real products.
 
 **Sculpting.** Bones, creatures and casts are bodies melted together with `park/src/style/pbr/sculpt.mjs` (`fuse`, `carve`, `hewn`, `bough` …) in the material `bone` (looks `OLD_BONE`, `RIB_BONE`, `TUSK`). `index.mjs` joins equal materials of all pieces into one mesh, so reuse the looks: a new look costs a mesh, an old one does not. `counter.mjs` exports nothing, but `skeleton.mjs` has `vertebra(n, cell)` and `skull.mjs` has `tooth(w, h, d)`.
 
-**Look, after the first art direction.** Light comes from the upper left (`front`), shade stays cool, the air is clear: haze turns every yellow into pink. `ROCK` uses the number `k: [1]` of the recipe `stone`: thin beds, cracks and dents. The slide's sheets use the recipe `brass` in steel colors, because the hair lines of `steel` flicker on it. Ribs are beams with one twig: two tines look like legs.
+**Look, after the first art direction.** Light comes from the upper left (`front`), shade stays cool, the air is clear: haze turns every yellow into pink. `ROCK` uses `k: [0, 3]` of the recipe `stone`: about 3 broken faces per meter with worn edges. The canopy has a torn hole (`torn()` in `canopy.mjs`) and its cloth glows round it (`k` of `cloth` above 1). A wall of boards with shelves stands over the way out and hides the neighbors' signs. The slide's sheets use the recipe `brass` in steel colors, because the hair lines of `steel` flicker on it. Ribs are beams with one twig: two tines look like legs.
 
 **Frame.** Meters, 0 on the floor under the camera, x right, y up, -z ahead. World = room + [-9.6, 0.08, -60]. Camera [0, 1.6, 0.15] looks at [-1.27, 2.83, -5.6], 68 degrees. It is the park's own view, 15 cm further back.
 
@@ -34,7 +32,7 @@ A field lab under a circus-red tent, where the crew digs a giant out of an alien
 | tube slide | **the Forgotten** (below): it was always a slide-like wave, and stays a named friend |
 
 ## For every piece
-Budget is triangles / meshes. The room may have 260,000 / 170 together. It stands at **311,000 / 170**, so it is about 50,000 triangles over and at the limit of meshes. Each piece: canopy 40,500, shell 35,400, westwall 33,900, eastrock 9,700, skeleton 41,800, skull 16,000, tray 22,500, counter 39,400, forgotten 11,800, table 28,000, tools 16,600, usher 23,700. Cheapest places to save: the vertebrae (`skeleton.mjs`), the skull's `cell`, the shelves of `counter.mjs`. A bar many meters long and only millimeters thin can turn the whole room black (bad numbers in the reflections): cut it into short pieces. All stone things use `stone` with looks, `smooth` only on round ones. Lamps only at the places in `light.mjs`: all 16 are in use, one of them is the caged bulb inside the Forgotten.
+Budget is triangles / meshes. The room may have 260,000 / 170 together. It stands at **310,000 / 172**, so it is about 50,000 triangles and 2 meshes over. Each piece: shell 43,200, counter 39,400, canopy 33,000, westwall 32,900, skeleton 32,000, table 28,300, usher 22,600, tray 22,500, tools 19,200, skull 16,000, forgotten 11,400, eastrock 9,300. Cheapest places to save: the small brass of table, counter and shell. A bar many meters long and only millimeters thin can turn the whole room black (bad numbers in the reflections): cut it into short pieces. All stone things use `stone` with looks, `smooth` only on round ones. Lamps only at the places in `light.mjs`: all 16 are in use, one of them is the caged bulb inside the Forgotten.
 
 ### Lot 1: the building
 **shell** · floor, gantry, posts · 22,000 / 14

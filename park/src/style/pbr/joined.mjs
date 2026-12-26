@@ -4,7 +4,7 @@ import {T, mergeGeometries} from './kit.mjs'
 export function joined(group) {
   const heap = new Map(), all = new T.Group()
   for (const piece of group.children)
-    for (const m of piece.children) {
+    for (const m of piece.userData.moves ? [] : piece.children) { // moves: a piece that its own tick shifts or scales as a whole
       const g = m.geometry
       if (!m.isMesh || m.isInstancedMesh || m.userData.moving || g?.index || !g?.attributes.rim3 || m.children.length || m.position.lengthSq() || !m.name.startsWith(piece.name)) continue
       const key = m.material.uuid + Object.keys(g.attributes).sort()

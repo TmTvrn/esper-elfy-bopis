@@ -41,15 +41,15 @@ function word(s, text, wide, high, at) {
 // ---------------------------------------------------------------- the explorers
 // they sit between the light strips of their case, closer than any lamp of the room can reach, so their colors are laid on brighter
 const lit = tint => (typeof tint === 'function' ? (x, y, z) => new T.Color(tint(x, y, z)).multiplyScalar(2.7) : new T.Color(tint).multiplyScalar(2.7))
-const dome = (r, n = 16) => put(turned([[r, -r * 0.5], [r, 0], [r * 0.87, r * 0.5], [r * 0.5, r * 0.87], [0, r]], n), [0, 0, 0], [PI / 2, 0, 0])
+const dome = (r, n = 11) => put(turned([[r, -r * 0.5], [r, 0], [r * 0.87, r * 0.5], [r * 0.5, r * 0.87], [0, r]], n), [0, 0, 0], [PI / 2, 0, 0])
 /** One goo explorer, standing at 0 and looking at you. who: which of the ten; into: a part that can move. */
 function explorer(s, who, m, into) {
   const [c, deep, pale] = [PINK, TEAL, AMBER][who % 3], w = [0.185, 0.17, 0.165][who % 3], h = [0.27, 0.3, 0.31][who % 3], f = {matrix: m, into}
-  const gel = (g, tint, o) => s.add('vinyl', g, {...f, ...GEL, tint: lit(tint), ...o}), round = (r, at, tint = c, size = 1, d = 1) => gel(ball(r, r < 0.0135 ? 0 : d), tint, {at, size}), bar = (p, r, tint, o = {}) => gel(tube(p, r, {n: 6, steps: p.length > 2 ? 6 : 1, ...o}), tint)
+  const gel = (g, tint, o) => s.add('vinyl', g, {...f, ...GEL, tint: lit(tint), ...o}), round = (r, at, tint = c, size = 1, d = 1) => gel(ball(r, r < 0.0135 ? 0 : d), tint, {at, size}), bar = (p, r, tint, o = {}) => gel(tube(p, r, {n: 5, steps: p.length > 2 ? 5 : 1, ...o}), tint)
   const C = new T.Color(c), D = new T.Color(deep), P = new T.Color(pale)
   // the body sits in its own puddle, dark and thick below, thin and pale on the crown
   const side = [[0, 0.004], [1.18, 0.0], [1.26, 0.035], [1.1, 0.07], [0.88, 0.1], [0.92, 0.2], [1.02, 0.36], [1.03, 0.54], [0.93, 0.73], [0.72, 0.89], [0.4, 0.985], [0, 1.01]]
-  gel(warp(turned(side.map(([r, y]) => [r * w, y * h]), 20), (x, y, z) => { const a = Math.atan2(x, z), k = 1 + (y < 0.1 * h ? 0.1 * Math.sin(a * 3 + who) + 0.05 * Math.sin(a * 5 + who * 2) : 0); return [x * k, y, z * k * 0.94] }), (x, y) => (y > 0.55 * h ? C.clone().lerp(P, ((y / h - 0.55) / 0.46) ** 2 * 0.55) : D.clone().lerp(C, Math.min(1, 0.35 + y / h / 0.55 * 0.65))))
+  gel(warp(turned(side.map(([r, y]) => [r * w, y * h]), 16), (x, y, z) => { const a = Math.atan2(x, z), k = 1 + (y < 0.1 * h ? 0.1 * Math.sin(a * 3 + who) + 0.05 * Math.sin(a * 5 + who * 2) : 0); return [x * k, y, z * k * 0.94] }), (x, y) => (y > 0.55 * h ? C.clone().lerp(P, ((y / h - 0.55) / 0.46) ** 2 * 0.55) : D.clone().lerp(C, Math.min(1, 0.35 + y / h / 0.55 * 0.65))))
   for (const e of [-1, 1]) {
     round(0.052, [e * w * 0.58, 0.032, w * 0.92], c, [1.1, 0.75, 1.15]) // feet
     const up = who % 2 ? 0.35 + 0.4 * (e > 0) : 0.3 + 0.12 * e, hand = [e * (w + 0.055), h * up + 0.02, 0.075]
@@ -63,7 +63,7 @@ function explorer(s, who, m, into) {
   const eyes = who === 5 ? [-0.075, 0, 0.075] : [-0.066, 0.066], R = who === 5 ? 0.03 : 0.038
   for (const x of eyes) {
     const y = h * 0.6 + (who === 5 && !x ? 0.035 : 0), a = Math.asin(Math.min(0.9, x / (w * 0.98))), z = Math.cos(a) * w * 0.96 * Math.sqrt(1 - ((y / h - 0.45) / 0.62) ** 2 * 0.42)
-    s.add('eye', dome(R, 18), {...f, at: [x, y, z - 0.012], size: [0.92, 1.18, 0.6], ...EYE})
+    s.add('eye', dome(R, 12), {...f, at: [x, y, z - 0.012], size: [0.92, 1.18, 0.6], ...EYE})
     round(R * 0.33, [x - R * 0.28, y + R * 0.52, z + 0.0125], '#ffffff', [1, 1.1, 0.4]), round(R * 0.17, [x + R * 0.32, y - R * 0.45, z + 0.0125], pale, [1, 1, 0.4])
   }
   if (who % 3 === 1) round(0.022, [0, h * 0.37, w * 0.945], INK, [1, 0.9, 0.5])
@@ -127,7 +127,7 @@ export function build() {
       edge(slab(cut(0.36, 0.48, 0.05), 0.026, 0.008, {holes: [cut(0.31, 0.43, 0.04).reverse()]}), at(x, 0.625, -0.01))
       s.add('paper', slab(cut(0.312, 0.432, 0.04), 0.012, 0.002), {...at(x, 0.625, -0.011), a: ['#6a2358', '#5a5230', '#4a2464'][i], b: '#2a1024', c: '#a86a4a', wear: 0.5, smooth: 40})
       const gel = (g, tint, a, b, z, size = 1) => s.add('vinyl', g, {at: [a, b, z], size, matrix: place(x, 0.6, 0.0), ...GEL, tint})
-      gel(dome(0.1, 20), deep, 0, -0.105, 0, [1.12, 0.75, 0.24]), gel(dome(0.1, 20), c, 0, 0.0, 0.004, [1.05, 1, 0.34])
+      gel(dome(0.1, 14), deep, 0, -0.105, 0, [1.12, 0.75, 0.24]), gel(dome(0.1, 14), c, 0, 0.0, 0.004, [1.05, 1, 0.34])
       for (const e of [-1, 1]) {
         gel(tube([[e * 0.03, 0.08, 0.006], [e * 0.05, 0.12, 0.01], [e * (0.066 + 0.008 * b), 0.145 + 0.012 * (i === 1 ? e : -e), 0.012]], 0.009, {n: 5, steps: 5}), c, 0, 0, 0), gel(ball(0.02, 1), pale, e * (0.066 + 0.008 * b), 0.155 + 0.012 * (i === 1 ? e : -e), 0.012)
         s.add('eye', dome(0.02, 10), {at: [e * 0.04, 0.012, 0.032], size: [0.9, 1.25, 0.5], matrix: place(x, 0.6, 0.0), ...EYE}), gel(dome(0.006, 6), '#ffffff', e * 0.04 - 0.005, 0.024, 0.042)

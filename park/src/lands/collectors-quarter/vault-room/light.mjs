@@ -10,7 +10,7 @@ export const LIGHT = {
   fill: {above: '#2c6068', below: '#6a3ca0', power: 1.25},
   glint: {color: '#ffe0a0', power: 3.6}, // long bright windows in the brass
   halo: {power: 0.11}, // so many bulbs: each keeps its glow to itself
-  front: {from: [-0.3, 0.35, 1], color: '#ffe0c0', power: 1.35, pane: 0.25},
+  front: {from: [-0.3, 0.35, 1], color: '#ffe0c0', power: 1.8, pane: 0.25},
   lamps: [
     {at: [1.5, 3.95, -4.15], color: '#ffdba6', power: 6.8, size: 0.25}, // the faceted lamp of the crown
     ...[-2.25, -1.16, -0.07, 1.5, 3.07, 4.16, 5.25].map((x, i) => ({at: [x, i === 3 ? 4.2 : 3.8, -6.5], color: '#ffdeb0', power: i === 3 ? 2.2 : 3, size: 0.12})), // the hoods
@@ -18,10 +18,10 @@ export const LIGHT = {
     {at: [-3.45, 3.45, -4.1], color: '#ffd08e', power: 1.15, size: 0.1}, // lantern on the west column
     {at: [-3.62, 2.7, -5.16], color: '#ffd08e', power: 1.9, size: 0.08}, // lantern in the bottle arch
     {at: [6.55, 3.75, -3.75], color: '#ffc4a0', power: 2.3, size: 0.12}, // over the giants, violet
-    {at: [1.5, 3.02, -6.93], color: '#ffa040', power: 3.4, size: 0.3}, // the ring of light in the sun behind the hero
+    {at: [1.5, 3.02, -6.93], color: '#ff9a34', power: 7, size: 0.3}, // the ring of light in the sun behind the hero
   ],
 }
 /** How the lens looks at this room: no drawn edges, dark that stays warm. */
-export const LENS = {wear: [0, 0], air: [0.0008, 0.0004, 0.03, 0.0004], glow: 0.22, sat: 1.03, expose: 1.22, dusk: 0, shade: [0.98, 0.95, 1.24], light: [1.03, 1, 1]}
+export const LENS = {wear: [0, 0], air: [0.0008, 0.0004, 0.03, 0.0004], glow: 0.22, sat: 1.08, expose: 1.22, dusk: 0, shade: [0.98, 0.95, 1.24], light: [1.03, 1.01, 0.95]}
 /** How light the park keeps this land (render/light.mjs, 80 is as painted). */
 export const KEY = {storeys: [1], key: 24}

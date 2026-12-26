@@ -2,7 +2,7 @@
 // in the straps and shackles of the crew. Upper left hang three baskets of older ribs that nobody has found a place for yet.
 import {Set3, T, join, tube, turned, ring, block, slab, PI, TAU} from '../../../style/pbr/kit.mjs'
 import {sculpt, orb, limb, bough, fuse, carve, hewn, lumpy} from '../../../style/pbr/sculpt.mjs'
-import {OLD_BONE, RIB_BONE, TUSK, MARROW, PINK_GEM, BRASS, IRON, LEATHER, ROPE, BULB, joint} from './looks.mjs'
+import {OLD_BONE, RIB_BONE, TUSK, MARROW, PINK_GEM, BRASS, IRON, LEATHER, ROPE, BULB, joint, grained} from './looks.mjs'
 import {random, shard} from './rocks.mjs'
 export const ready = true
 const V3 = p => new T.Vector3(...p)
@@ -17,7 +17,7 @@ const frame = (t, size = [1, 1, 1], lean = 0) => {
 // where the vertebrae hang along the spine, and how big they are against the joint's r
 const LIST = [[-0.42, 0.42], [0.02, 0.6], [0.5, 0.7], [1.05, 0.78], [1.7, 0.84], [2.5, 0.88], [3.42, 0.9], [4.38, 0.92], [5.4, 0.92], [6.5, 0.95], [7.7, 0.95], [8.88, 0.97], [9.98, 0.97], [11.04, 0.98], [12.05, 1.0]]
 /** One vertebra around 0: about 0.95 high, 1 long. */
-export function vertebra(n, cell = n < 5 ? 0.082 : 0.073) {
+export function vertebra(n, cell = n < 5 ? 0.088 : 0.075) {
   const r = random(n * 131 + 9),
     j = (a, b = 0) => b + (r() - 0.5) * 2 * a
   r()
@@ -52,10 +52,10 @@ function rib(n) {
   const j = Math.sin(n * 7.3) * 0.03,
     beam = [[0.02, -0.16, -0.06], [0.08, -0.34, -0.22], [0.19 + j, -0.54, -0.42], [0.32 + j, -0.74, -0.62], [0.47 + j, -0.93, -0.8]],
     swell = k => (0.105 - 0.062 * Math.sqrt(k) + 0.026 * Math.exp(-(((k - 0.5) / 0.09) ** 2)) + 0.03 * Math.exp(-(((k - 0.93) / 0.06) ** 2)) + 0.004 * Math.sin(k * 31 + n)) * (k > 0.985 ? 0.72 : 1)
-  return join([
-    tube(beam, swell, {n: 9, steps: 15}),
+  return grained(join([
+    tube(beam, swell, {n: 8, steps: 12}),
     tube([beam[2], [0.33 + j, -0.56, -0.41], [0.45 + j, -0.5, -0.34], [0.52 + j, -0.4, -0.27]], k => 0.066 - 0.044 * k, {n: 7, steps: 7}),
-  ])
+  ]))
 }
 /** A strap laid round an oval of half axes a (up) and b (deep), w wide, with cut edges. It runs around x. */
 function strap(a, b, w, thick = 0.02, n = 26) {
@@ -169,23 +169,23 @@ export function build() {
 
   // the three hanging baskets of ribs, upper left: tusk-like half rings, every other one with a branch
   ;[[-6.27, -1.12, 1.08], [-3.32, -1.04, 0.91], [-0.39, -1.18, 0.77]].forEach(([x, z, w], b) => {
-    const M = 5, spot = (i, a, out = 0) => {
+    const M = 4, spot = (i, a, out = 0) => {
       const R = w - 0.05 * i + out, D = 0.96 - 0.05 * i + out
-      return [x + 0.082 * i - R * Math.cos(a), 4.84 - 0.045 * i - D * Math.sin(a), z - 0.235 * i + 0.05 * Math.sin(a * 2 + i)]
+      return [x + 0.1 * i - R * Math.cos(a), 4.84 - 0.05 * i - D * Math.sin(a), z - 0.31 * i + 0.05 * Math.sin(a * 2 + i)]
     }
     for (let i = 0; i < M; i++) {
       const a0 = -0.06, a1 = PI + 0.08 - 0.12 * (i % 2)
-      s.add('bone', tube(Array.from({length: 11}, (_, j) => spot(i, a0 + ((a1 - a0) * j) / 10)), k => (0.056 + 0.034 * Math.sin(PI * k) + 0.012 * Math.sin(k * 23 + i * 2)) * (k > 0.97 ? 0.8 : 1), {n: 9, steps: 16}), {smooth: 50, ...TUSK})
-      if (i % 2 === 0) s.add('bone', tube([spot(i, 2.2), spot(i, 2.42, 0.1), spot(i, 2.68, 0.16)].map((p, q) => [p[0], p[1], p[2] - 0.03 * q]), k => 0.055 - 0.035 * k, {n: 7, steps: 6}), {smooth: 50, ...TUSK})
+      s.add('bone', grained(tube(Array.from({length: 11}, (_, j) => spot(i, a0 + ((a1 - a0) * j) / 10)), k => (0.045 + 0.03 * Math.sin(PI * k) + 0.007 * Math.sin(k * 23 + i * 2)) * (k > 0.97 ? 0.8 : 1), {n: 8, steps: 13})), {smooth: 50, ...TUSK})
+      if (i % 2 === 0) s.add('bone', grained(tube([spot(i, 2.2), spot(i, 2.42, 0.1), spot(i, 2.68, 0.16)].map((p, q) => [p[0], p[1], p[2] - 0.03 * q]), k => 0.055 - 0.035 * k, {n: 7, steps: 6})), {smooth: 50, ...TUSK})
     }
     for (const a of [0.85, 2.05]) {
-      const line = Array.from({length: M}, (_, i) => spot(i, a, i % 2 ? 0.095 : -0.095))
+      const line = Array.from({length: M}, (_, i) => spot(i, a, i % 2 ? 0.08 : -0.08))
       s.add('rope', tube([[line[0][0], 5.3, line[0][2] + 0.25], [line[0][0], line[0][1] + 0.2, line[0][2] + 0.12], ...line, [line[M - 1][0] + 0.05, 5.35, line[M - 1][2] - 0.35]], 0.021, {n: 6, steps: 26}), ROPE)
-      for (const i of [0, 2, 4]) {
+      for (const i of [0, 2, 3]) {
         // a brass clamp around the rib where the rope passes
         const p = V3(spot(i, a)), dir = V3(spot(i, a + 0.05)).sub(V3(spot(i, a - 0.05))).normalize(),
           m = new T.Matrix4().compose(p, new T.Quaternion().setFromUnitVectors(new T.Vector3(1, 0, 0), dir), new T.Vector3(1, 1, 1))
-        s.add('brass', strap(0.102, 0.102, 0.085, 0.14, 16), {matrix: m, smooth: 40, ...BRASS})
+        s.add('brass', strap(0.088, 0.088, 0.085, 0.14, 16), {matrix: m, smooth: 40, ...BRASS})
       }
     }
   })

@@ -6,7 +6,7 @@ import {melt} from './sculpt.mjs'
 export const ready = true
 const GUM = {a: '#ffffff', b: '#d0b8a0', c: '#ffffff', wear: 0, rough: 0.24, coat: 0.9, smooth: 60}, DARKEYE = {a: '#0c0612', b: '#050208', smooth: 62}, GOLDEN = '#ffcc1e', DEEP = '#e8960c', VIOLET = '#5e22a8', LIME = '#b8ee2a', TEALISH = '#1c8a88',
   BRONZE = {a: '#8a5230', b: '#22120b', c: '#4a6a60', wear: 0.55, rough: 0.3, smooth: 40}, EDGE = {...GOLD, smooth: 40}, IRON = {...DARK_IRON, smooth: 40}
-const dome = (r, n = 16) => put(turned([[r, -r * 0.5], [r, 0], [r * 0.87, r * 0.5], [r * 0.5, r * 0.87], [0, r]], n), [0, 0, 0], [PI / 2, 0, 0])
+const dome = (r, n = 12) => put(turned([[r, -r * 0.5], [r, 0], [r * 0.87, r * 0.5], [r * 0.5, r * 0.87], [0, r]], n), [0, 0, 0], [PI / 2, 0, 0])
 
 /** Pim the Scout, a vinyl toy half a meter high. Three eyes, because one has to watch the drop. */
 function pim(s) {
@@ -78,12 +78,12 @@ function mop(s) {
   s.add('ooze', puddle(0.26, 6, 0.014), {at: [B[0] - 0.1, T0 + 0.002, B[2] + 0.22], size: [1, 1, 0.5], ...GOO, k: [2.2, 0.35, 0]}), s.add('ooze', puddle(0.05, 9, 0.008), {at: [1.6, T0 + 0.001, -3.27], ...GOO, k: [2.2, 0.35, 0]}), s.add('ooze', puddle(0.03, 3, 0.008), {at: [1.5, T0 + 0.001, -3.25], ...GOO, k: [2.2, 0.35, 0]})
   // the mop leans on the rim. Its stick is old wood, dark where hands hold it
   const foot = V(1.585, T0 + 0.23, -3.47), top = V(1.93, 1.66, -3.52), way = top.clone().sub(foot).normalize(), m = aim(foot.toArray(), way.toArray()), long = top.distanceTo(foot)
-  s.add('wood', turned([[0.021, 0], [0.0225, long * 0.3], [0.0205, long * 0.7], [0.0215, long * 0.96], [0.017, long * 0.99], [0, long]], 14), {matrix: m, a: '#a87444', b: '#4a2814', c: '#dcae74', wear: 0.5, along: 'y', smooth: 40})
+  s.add('wood', turned([[0.021, 0], [0.0225, long * 0.3], [0.0205, long * 0.7], [0.0215, long * 0.96], [0.017, long * 0.99], [0, long]], 14), {matrix: m, a: '#cf9a62', b: '#5c3418', c: '#f0c890', wear: 0.5, along: 'y', smooth: 40})
   s.add('steel', turned([[0.031, 0.1], [0.036, 0.095], [0.036, 0.03], [0.042, 0.022], [0.042, 0.004], [0.06, -0.012], [0.09, -0.028], [0.096, -0.044], [0.09, -0.056], [0.06, -0.06]], 24), {matrix: m, ...IRON, a: '#4c5866'})
   const d = dice(5), cords = []
   for (let i = 0; i < 66; i++) {
     const a = (i / 66) * TAU * 3 + d(-0.1, 0.1), row = i % 3, far = (0.17 + 0.055 * row + d(-0.02, 0.05)) * (Math.sin(a) > 0.1 && Math.cos(a) < 0.55 ? 0.55 : 1), x0 = foot.x - 0.012 + Math.sin(a) * (0.035 + 0.018 * row), z0 = foot.z + Math.cos(a) * (0.035 + 0.018 * row), tight = Math.sin(a) > 0.1 ? 0.62 : 1, curl = tight * d(0.02, 0.055) * (d() < 0.5 ? -1 : 1), c = Math.cos(a), q = Math.sin(a), low = T0 + 0.013 + 0.008 * (2 - row)
-    cords.push(tube([[x0, foot.y - 0.045, z0], [x0 + q * far * 0.22, foot.y - 0.1, z0 + c * far * 0.22], [x0 + q * far * 0.5 + c * curl * 0.5, T0 + 0.082 + 0.014 * (2 - row), z0 + c * far * 0.5 - q * curl * 0.5], [x0 + q * far * 0.78 - c * curl * 0.35, low + 0.012, z0 + c * far * 0.76 + q * curl * 0.35], [x0 + q * far * 1.0 + c * curl * 0.7, low, z0 + c * far * 0.96 - q * curl * 0.7], [x0 + q * far * 1.06 + c * curl * 1.5, low + 0.004, z0 + c * far * 1.0 - q * curl * 1.5]], t => 0.0118 * (0.72 + 0.4 * Math.sin(Math.min(1, t * 1.1) * PI * 0.9) + 0.06 * Math.sin(t * 40 + i)), {n: 6, steps: 10}))
+    cords.push(tube([[x0, foot.y - 0.045, z0], [x0 + q * far * 0.22, foot.y - 0.1, z0 + c * far * 0.22], [x0 + q * far * 0.5 + c * curl * 0.5, T0 + 0.082 + 0.014 * (2 - row), z0 + c * far * 0.5 - q * curl * 0.5], [x0 + q * far * 0.78 - c * curl * 0.35, low + 0.012, z0 + c * far * 0.76 + q * curl * 0.35], [x0 + q * far * 1.0 + c * curl * 0.7, low, z0 + c * far * 0.96 - q * curl * 0.7], [x0 + q * far * 1.06 + c * curl * 1.5, low + 0.004, z0 + c * far * 1.0 - q * curl * 1.5]], t => 0.0118 * (0.72 + 0.4 * Math.sin(Math.min(1, t * 1.1) * PI * 0.9) + 0.06 * Math.sin(t * 40 + i)), {n: 5, steps: 8}))
   }
   s.add('rope', join(cords.filter((_, i) => i % 3)), {a: '#ffe6a8', b: '#c89a5c', c: '#fff2c8', smooth: 60}), s.add('rope', join(cords.filter((_, i) => i % 3 === 0)), {a: '#eacb88', b: '#a07a44', c: '#f6dca0', smooth: 60})
 }
@@ -97,7 +97,7 @@ function boots(s) {
   // one boot, toe toward +z, sole at 0
   const boot = (at, turn, tint, sole, k = 1, bent = 0, marked = false) => {
     const m = new T.Matrix4().makeRotationY(turn).scale(V(k, k, k)).setPosition(...at), gum = (g, t, o = {}) => s.add('vinyl', g, {matrix: m, ...GUM, tint: t, ...o})
-    gum(warp(turned([[0.056, 0.05], [0.066, 0.075], [0.064, 0.12], [0.057, 0.17], [0.061, 0.24], [0.07, 0.31], [0.078, 0.314], [0.082, 0.328], [0.077, 0.342], [0.068, 0.344], [0.062, 0.33], [0.052, 0.24], [0, 0.23]], 16), (x, y, z) => [x * 0.94 + bent * (y / 0.34) ** 3, y - 0.03 * (z / 0.08) * (y > 0.28), z * 1.08 + 0.012 * Math.sin(y * 34) * (y < 0.2) + (y < 0.1 ? 0.01 : 0)]), tint)
+    gum(warp(turned([[0.056, 0.05], [0.066, 0.075], [0.064, 0.12], [0.057, 0.17], [0.061, 0.24], [0.07, 0.31], [0.078, 0.314], [0.082, 0.328], [0.077, 0.342], [0.068, 0.344], [0.062, 0.33], [0.052, 0.24], [0, 0.23]], 12), (x, y, z) => [x * 0.94 + bent * (y / 0.34) ** 3, y - 0.03 * (z / 0.08) * (y > 0.28), z * 1.08 + 0.012 * Math.sin(y * 34) * (y < 0.2) + (y < 0.1 ? 0.01 : 0)]), tint)
     gum(warp(ball(1, 2), (x, y, z) => { const f = (z + 1) / 2; return [x * (0.056 + 0.018 * f), Math.max(0.018, 0.058 + y * (0.058 - 0.006 * f)), 0.064 + z * 0.125] }), tint)
     gum(slab(Array.from({length: 16}, (_, i) => { const a = (i / 16) * TAU, f = (1 - Math.cos(a)) / 2; return [Math.sin(a) * (0.062 + 0.02 * f) * (1 - 0.14 * Math.sin(f * PI)), -(0.064 - Math.cos(a) * 0.134)] }).reverse(), 0.026, 0.006), sole, {turn: [-PI / 2, 0, 0], size: [1, 1, 1]})
     gum(block(0.112, 0.022, 0.08, 0.007), sole, {at: [0, -0.006, -0.02]})

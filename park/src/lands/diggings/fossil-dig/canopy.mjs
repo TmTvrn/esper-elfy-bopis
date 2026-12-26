@@ -1,5 +1,5 @@
 // The tent over the dig: eight rows of heavy canvas, each hung like a festoon behind the one before, so that no gap shows the stone slab.
-// Every row has knots where a rope gathers it up. Folds run in bows from knot to knot. A sun window with a wooden lattice stands open at the upper left.
+// Every row has knots where a rope gathers it up. Folds run in bows from knot to knot. At the upper left the old canvas has torn, and the sun falls through the roof laths.
 import {Set3, T, tube, block, ring, rope, turned, PI} from '../../../style/pbr/kit.mjs'
 import {CANVAS, CANVAS_DEEP, CANVAS_SUN, PATCH, SUN, ROPE, BRASS, TIMBER, IRON} from './looks.mjs'
 import {random} from './rocks.mjs'
@@ -30,10 +30,9 @@ function cloth(r, b, u, v) {
     id = r * 5 + b * 3,
     bow = Math.pow(Math.sin(PI * Math.min(1, Math.max(0, u))), 0.72),
     skew = 0.12 * Math.sin(id * 2.1),
-    window_ = r === 3 && b === 1, // this one hangs behind the sun window and starts later
-    start = window_ ? z - 1.85 * bow - 0.1 : z,
-    end = z - long * (0.5 + 0.5 * bow) - (window_ ? 0.22 * bow : 0),
-    folds = (window_ ? 2 : 3) + (id % 3),
+    start = z,
+    end = z - long * (0.5 + 0.5 * bow),
+    folds = (r === 3 && b === 1 ? 2 : 3) + (id % 3),
     lie = v + 0.05 * Math.sin(u * 5 + id) * bow * (1 - v)
   let y = TOP - 0.03 * bow - (0.1 + (sag - 0.1) * bow) * Math.pow(v, 1.25),
     depth = start + (end - start) * v
@@ -49,6 +48,22 @@ const sheet = (at, n, m) => {
   const p = []
   for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) for (const q of [[i, j], [i, j + 1], [i + 1, j + 1], [i, j], [i + 1, j + 1], [i + 1, j]]) p.push(...at(q[0] / n, q[1] / m))
   return new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(p, 3))
+}
+/** The bow with the hole: old canvas that gave way. The cloth runs from a ragged edge, whose tatters hang, out to the four sides of the bow. */
+const HOLE = {u: 0.4, v: 0.62, ru: 0.33, rv: 0.36}
+function torn(r, b) {
+  const N = 48, M = 7,
+    at = (i, j) => {
+      const a = (i / N) * 2 * PI, c = Math.cos(a), d = Math.sin(a), k = j / M,
+        tear = 1 + 0.1 * Math.sin(a * 3 + 1) + 0.09 * Math.sin(a * 7) - 0.16 * Math.max(0, Math.sin(a * 11 + 0.6)) ** 3,
+        [u0, v0] = [HOLE.u + HOLE.ru * c * tear, HOLE.v + HOLE.rv * d * tear],
+        far = Math.min(c > 0 ? (1 - HOLE.u) / c : c < 0 ? -HOLE.u / c : 99, d > 0 ? (1 - HOLE.v) / d : d < 0 ? -HOLE.v / d : 99),
+        [u, v] = [u0 + (HOLE.u + far * c - u0) * k, v0 + (HOLE.v + far * d - v0) * k],
+        p = cloth(r, b, Math.min(1, Math.max(0, u)), Math.min(1, Math.max(0, v))),
+        lip = Math.exp(-k * 9)
+      return [p[0] - 0.03 * c * lip, p[1] - lip * (0.05 + 0.06 * Math.max(0, Math.sin(a * 11 + 0.6)) ** 3), p[2] + 0.03 * d * lip]
+    }
+  return sheet((i, j) => at(i * N, j * M), N, M)
 }
 /** A thread bar from a to b: three sides, no ends, because there are eight hundred of them. */
 const stitch = (s, a, b, r = 0.007, o) => {
@@ -80,10 +95,10 @@ export function build() {
         wide = row.knots[b + 1] - row.knots[b],
         n = Math.round(5 + wide * 2.1),
         moving = r === 5 && b === 1 ? {into: 'billow'} : {}
-      s.add('cloth', sheet((u, v) => cloth(r, b, u, v), n, r < 3 ? 10 : 16), {...look, side: 'both', smooth: 62, wear: 0.2, ...moving})
+      s.add('cloth', sun ? torn(r, b) : sheet((u, v) => cloth(r, b, u, v), n, r < 3 ? 8 : 13), {...look, side: 'both', smooth: 62, wear: 0.2, ...moving})
       // the rolled hem and its seam
       const hem = Array.from({length: n + 1}, (_, i) => cloth(r, b, i / n, 1))
-      s.add('cloth', tube(hem, 0.017, {n: 4, straight: true}), {...look, smooth: 62, wear: 0.2, ...moving})
+      s.add('cloth', tube(hem, 0.017, {n: 3, straight: true}), {...look, smooth: 62, wear: 0.2, ...moving})
       if (row.seam) {
         const count = Math.round(wide / 0.15)
         for (let i = 1; i < count - 1; i++) {
@@ -107,10 +122,16 @@ export function build() {
   s.add('cloth', block(15.4, 0.02, 13, 0.004), {at: [-2, 5.545, -3.5], ...CANVAS_DEEP, k: [150, 0, 0.25]})
 
   // the sun window: warm sky behind a lattice of old roof laths
-  const W = {x: -3.86, z: -2.7, w: 2.9, d: 1.6}
-  s.add('lamp', block(W.w, 0.02, W.d, 0.004), {at: [W.x, 5.52, W.z], ...SUN})
-  for (let i = 0; i < 9; i++) s.add('wood', block(0.05, 0.045, W.d + 0.1, 0.01), {at: [W.x - W.w / 2 + 0.12 + i * 0.285, 5.475, W.z], turn: [0, 0.5, 0], along: 'z', ...TIMBER, wear: 0.2})
-  for (let i = 0; i < 4; i++) s.add('wood', block(W.w + 0.1, 0.05, 0.06, 0.012), {at: [W.x, 5.43, W.z - 0.5 + i * 0.33], turn: [0, 0.03 * (i - 1), 0], ...TIMBER, wear: 0.2})
+  const W = {x: -4.35, z: -2.7, w: 2.6, d: 1.7}
+  // in shallow steps that look down toward the guest, because light seen at a slant looks dull
+  const sky = [], S = 15
+  for (let i = 0; i < S; i++) {
+    const [x0, x1, z0, z1] = [W.x - W.w / 2, W.x + W.w / 2, W.z - W.d / 2 + (i * W.d) / S, W.z - W.d / 2 + ((i + 1) * W.d) / S], y0 = 5.545, y1 = 5.415
+    sky.push(x0, y1, z0, x1, y1, z0, x1, y0, z1, x0, y1, z0, x1, y0, z1, x0, y0, z1, x1, y1, z0, x0, y1, z0, x0, y0, z0, x1, y1, z0, x0, y0, z0, x1, y0, z0)
+  }
+  s.add('lamp', new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(sky, 3)), SUN)
+  for (let i = 0; i < 7; i++) s.add('wood', block(0.034, 0.045, W.d + 0.1, 0.01), {at: [W.x - W.w / 2 + 0.2 + i * 0.48, 5.38, W.z], turn: [0, 0.5, 0], along: 'z', ...TIMBER, wear: 0.2})
+  for (let i = 0; i < 3; i++) s.add('wood', block(W.w + 0.1, 0.05, 0.045, 0.012), {at: [W.x, 5.34, W.z - 0.62 + i * 0.6], turn: [0, 0.03 * (i - 1), 0], ...TIMBER, wear: 0.2})
 
   // the patch on the third row, sewn on in a hurry
   const at = (a, b) => {
@@ -131,7 +152,7 @@ export function build() {
   }
 
   // ropes, their knots and the brass rings they run through
-  const line = (a, b, sag, r = 0.017) => s.add('rope', rope(a, b, sag, r, {n: 6, steps: 16}), ROPE)
+  const line = (a, b, sag, r = 0.017) => s.add('rope', rope(a, b, sag, r, {n: 5, steps: 12}), ROPE)
   const eye = (p, turn = [0, 0, 0], R = 0.06) => s.add('brass', ring(R, 0.017, {n: 16, m: 7}), {at: p, turn, smooth: 60, ...BRASS})
   // two long ones to brass rings on the west beam
   for (const [a, k, b, sag] of [[[-5.0, 5.42, -2.5], [-5.39, 5.0, -2.74], [-9.43, 4.5, -4.6], 0.16], [[-4.95, 5.42, -2.95], [-5.6, 5.0, -3.25], [-9.43, 4.5, -5.8], 0.2]]) {
@@ -171,7 +192,7 @@ export function build() {
   // valances to the west and to the east: pleated, with a scalloped edge and a tassel of brass at every tip
   for (const [x, y0, side] of [[-9.8, 4.3, 1], [5.6, 4.32, -1]]) {
     const z0 = side > 0 ? -0.4 : -3.2,
-      n = 92,
+      n = 70,
       f = (u, v) => {
         const z = z0 + (-10 - z0) * u,
           t = mod(z, 1.2) / 1.2,
@@ -180,9 +201,9 @@ export function build() {
       }
     s.add('cloth', sheet(f, n, 5), {...CANVAS_DEEP, side: 'both', smooth: 62, wear: 0.2})
     s.add('cloth', tube(Array.from({length: n + 1}, (_, i) => f(i / n, 1)), 0.016, {n: 4, straight: true}), {...CANVAS_DEEP, side: 'both', smooth: 62, wear: 0.2})
-    for (let i = 0; i < 88; i++) {
-      const a = f((i + 0.2) / 88, 0.9),
-        b = f((i + 0.75) / 88, 0.9)
+    for (let i = 0; i < 60; i++) {
+      const a = f((i + 0.2) / 60, 0.9),
+        b = f((i + 0.75) / 60, 0.9)
       stitch(s, [a[0] + side * 0.012, a[1], a[2]], [b[0] + side * 0.012, b[1], b[2]], 0.007)
     }
   }

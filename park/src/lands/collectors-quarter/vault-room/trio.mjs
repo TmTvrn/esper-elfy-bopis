@@ -91,7 +91,7 @@ export function chalkfiend(put, q = 1) {
 }
 
 // ---------------------------------------------------------------- Honeyknuckle
-const AMBER = '#ff9218',
+const AMBER = '#ffa01c',
   RUBBER = '#1c1822',
   BONE = CAST.bone
 const belly = orb([0, 0.44, 0], [0.37, 0.32, 0.31])

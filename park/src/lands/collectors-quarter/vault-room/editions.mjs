@@ -125,7 +125,7 @@ const glowing = (x, y) => {
   const down = Math.max(0, TOP - y),
     k = Math.exp(-down / 0.045) * Math.exp(-((x / 0.11) ** 2)),
     soft = Math.exp(-down / 0.17)
-  return new T.Color('#8a4a20').multiplyScalar(2.6).lerp(new T.Color('#f0a050').multiplyScalar(6.5), soft).add(new T.Color('#ffcf8c').multiplyScalar(14 * k))
+  return new T.Color('#8f5a1c').multiplyScalar(3).lerp(new T.Color('#f0b048').multiplyScalar(7), soft).add(new T.Color('#ffdc8c').multiplyScalar(14 * k))
 }
 /** A standing sheet with enough corners to carry that light. cut: with the cut corners of the hood. */
 function sheet(w, y0, y1, n, m, cut) {
