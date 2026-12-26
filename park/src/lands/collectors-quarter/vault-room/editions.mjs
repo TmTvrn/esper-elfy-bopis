@@ -20,7 +20,7 @@ const TRUE = [chalkfiend, honeyknuckle, spiralReef, zippermaw, thumbsquish, cora
   HIGH = [0.205, 0.205, 0.19, 0.147, 0.2, 0.2, 0.225], // so that each is about 0.27 m
   CARD = ['#e8403c', '#2cb4a8', '#9058e8', '#f08a24', '#a04ae0', '#ffc040', '#38b49c'], // the disc on the card behind each
   BIGGER = [1.12, 1.24, 1.16, 1.14, 1.22, 1.2, 1.16] // they fill their boxes
-const Q = 3.2
+const Q = 3.7
 
 // ---------------------------------------------------------------- the round editions: an egg with a face, tiny hands and feet
 const EGG = orb([0, 0.53, 0], [0.46, 0.43, 0.42]),
@@ -125,7 +125,7 @@ const glowing = (x, y) => {
   const down = Math.max(0, TOP - y),
     k = Math.exp(-down / 0.045) * Math.exp(-((x / 0.11) ** 2)),
     soft = Math.exp(-down / 0.17)
-  return new T.Color('#8a4a20').multiplyScalar(1.5).lerp(new T.Color('#e89a50').multiplyScalar(4), soft).add(new T.Color('#ffcf8c').multiplyScalar(14 * k))
+  return new T.Color('#8a4a20').multiplyScalar(2.6).lerp(new T.Color('#f0a050').multiplyScalar(6.5), soft).add(new T.Color('#ffcf8c').multiplyScalar(14 * k))
 }
 /** A standing sheet with enough corners to carry that light. cut: with the cut corners of the hood. */
 function sheet(w, y0, y1, n, m, cut) {
@@ -171,7 +171,7 @@ export function build() {
         none = column === 7
       box(s, x, y, z, who, none)
       const turn = turns[(column + row * 4) % 15],
-        place = (dx, dz, k, a = turn, size = HIGH[who] * BIGGER[who]) => stage(s, {at: [x + dx, up, mid + dz], turn: [0, a, 0], size: [size * k * 1.08, size * k * 1.08, size * k * 0.78], crush: k === 1 ? 0.12 : 0.18, least: k === 1 ? 0.09 : 0.14})
+        place = (dx, dz, k, a = turn, size = HIGH[who] * BIGGER[who]) => stage(s, {at: [x + dx, up, mid + dz], turn: [0, a, 0], size: [size * k * 1.08, size * k * 1.08, size * k * 0.78], crush: k === 1 ? 0.14 : 0.19, least: k === 1 ? 0.1 : 0.15})
       if (none) {
         s.add('brass', turned([[0.125, 0], [0.13, 0.006], [0.13, 0.022], [0.12, 0.03], [0.112, 0.03]], 24), {at: [x, up, mid], size: [1, 1, 0.66], ...BRASS})
         s.add('vinyl', turned([[0.115, 0.026], [0.1, 0.038], [0.02, 0.034], [0, 0.034]], 20), {at: [x, up, mid], size: [1, 1, 0.66], ...MATTE, tint: '#8c1230'})

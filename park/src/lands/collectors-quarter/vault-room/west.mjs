@@ -8,7 +8,7 @@ const {WINE, PLUM, CRIMSON, CLEAR, TIMBER} = looks,
   OLD_BRASS = {smooth: 35, ...looks.OLD_BRASS},
   GREEN = {smooth: 35, ...looks.BOTTLE},
   NIGHT = {smooth: 35, ...looks.NIGHT},
-  DARK = {smooth: 35, ...looks.NIGHT, a: '#0a2420', b: '#030a0a', c: '#071a18', wear: 0, rough: 0.95, coat: 0, gloss: 0.05}, // the back of the bays
+  DARK = {smooth: 35, ...looks.NIGHT, a: '#134038', b: '#04100f', c: '#0c2c28', wear: 0, rough: 0.95, coat: 0, gloss: 0.05}, // the back of the bays
   THREAD = {a: '#d9a04a', b: '#7a4a1c', c: '#ffdc94', k: [160], wear: 0.1},
   BREW = {a: '#10b48c', b: '#043c36', c: '#8affdc', k: [0.7, 0.6, 0, 0.7], smooth: 70}, // goo: what glows green in the bottles
   FERN = {a: '#e42c70', b: '#7a1040', c: '#ff8ab0', wear: 0}, // leaf
@@ -70,6 +70,7 @@ function bay(s, z0, z1, n) {
   }
   // back
   s.add('enamel', block(0.02, 2.36, 2 * half, 0.003), {at: [BACK, 2.42, mid], ...DARK})
+  if (n) for (let i = 1; i < 9; i++) s.add('enamel', mold([[-0.014, 0], [0.014, 0], [0.008, 0.012], [-0.008, 0.012]], [BACK + 0.01, 1.25, z0 - 0.1 - (2 * half * i) / 9], [BACK + 0.01, 3.56, z0 - 0.1 - (2 * half * i) / 9], [0, 0, 1], front), DARK) // boards side by side, not one empty sheet
   // counter: wine panels between brass stiles, a thick brass-edged board
   const deep = n ? 0.38 : 0.24
   s.add('enamel', block(0.16, 0.98, 2 * half, 0.01), {at: [-3.905, 0.69, mid], ...WINE, smooth: 35})
@@ -106,15 +107,15 @@ function bigFlask(s) {
     P = t => {
       const a = -0.6 + t * 1.75 * TAU,
         r = t < 0.62 ? 0.05 + 0.125 * Math.cos((t / 0.62) * (PI / 2)) : 0.05
-      return [Math.min(r, 0.085) * Math.cos(a), 0.17 + 0.74 * t, r * Math.sin(a)]
+      return [Math.min(r, 0.062) * Math.cos(a), 0.17 + 0.74 * t, r * Math.sin(a)]
     },
     N = 46
-  s.add('vinyl', tube(Array.from({length: N}, (_, i) => P(i / (N - 1))), t => 0.07 - 0.04 * t ** 0.8, {n: 8, straight: true}), {...o, a: '#e8628c', b: '#9c2450', c: '#ffc4d4', rough: 0.25, coat: 0.8, wear: 0, smooth: 50})
+  s.add('vinyl', tube(Array.from({length: N}, (_, i) => P(i / (N - 1))), t => 0.084 - 0.045 * t ** 0.8, {n: 8, straight: true}), {...o, a: '#e8628c', b: '#9c2450', c: '#ffc4d4', rough: 0.25, coat: 0.8, wear: 0, smooth: 50})
   for (let i = 4; i < 26; i += 1.5) {
     const t = i / 30,
       [x, y, z] = P(t),
       l = Math.hypot(x, z),
-      out = 1 + (0.056 - 0.034 * t ** 0.8) / l
+      out = 1 + (0.068 - 0.038 * t ** 0.8) / l
     s.add('brass', ball(0.0085 - 0.003 * t, 0), {...o, at: [x * out, y, z * out], ...BRASS})
   }
   const tip = P(1)

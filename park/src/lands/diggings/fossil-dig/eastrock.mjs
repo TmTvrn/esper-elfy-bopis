@@ -2,7 +2,7 @@
 // Above it runs a blue beam with a knee block. Its south end is what everybody sees who comes out of Understone.
 import {Set3, block, turned, tube, slab, PI} from '../../../style/pbr/kit.mjs'
 import {BLUE, HAZARD, ROCK, BRASS, BONE, AMETHYST, ICE_GEM, PINK_GEM, IRON, TIMBER, ROPE} from './looks.mjs'
-import {bed, boulder, seal, cluster, shard, touch, random} from './rocks.mjs'
+import {bed, rock, boulder, seal, cluster, shard, touch, random} from './rocks.mjs'
 export const ready = true
 /** From the foot up: color, height of its upper border at z -6, x of its nose, bulge, length of the blocks. */
 const BEDS = [
@@ -36,6 +36,10 @@ export function build() {
   // what broke off: blocks at the foot, close to the wall, and a stepped south end
   for (const [x, y, z, w, h, d, k, n] of [[4.16, 0.14, -3.5, 0.5, 0.42, 0.42, 'red', 3], [4.72, 0.22, -3.45, 0.6, 0.5, 0.4, 'plum', 4], [4.22, 0.14, -4.9, 0.6, 0.42, 0.62, 'plum', 8], [4.24, 0.13, -6.35, 0.62, 0.4, 0.7, 'red', 9], [4.2, 0.1, -7.6, 0.5, 0.32, 0.5, 'plum', 10], [4.25, 0.12, -8.45, 0.6, 0.36, 0.5, 'violet', 11]])
     s.add('stone', boulder(w, h, d, n * 3, 19), {at: [x, y, z], turn: [0, n, 0], ...ROCK[k]})
+
+  // the south end: great blocks stacked before the ends of the beds, for whoever comes out of Understone
+  for (const [x, y, z, w, h, d, k, n, turn] of [[4.85, 0.42, -3.68, 1.5, 0.98, 0.7, 'red', 5, 0.08], [4.82, 1.24, -3.72, 1.42, 0.82, 0.66, 'teal', 6, -0.1], [4.9, 1.96, -3.66, 1.5, 0.84, 0.72, 'orange', 7, 0.06], [4.66, 2.74, -3.62, 1.7, 1.0, 0.86, 'plum', 8, -0.03], [4.9, 3.5, -3.6, 1.45, 0.78, 0.76, 'violet', 9, 0.05]])
+    s.add('stone', rock(w, h, d, n, 0.3), {at: [x, y, z], turn: [0.05 * (n % 3) - 0.05, turn, 0.07 * (n % 2 ? 1 : -1)], ...ROCK[k]})
 
   // ---------------------------------------------------------------- crystals: the great cluster in the crack, small ones along the seams
   const gems = [ICE_GEM, AMETHYST, PINK_GEM]

@@ -78,7 +78,7 @@ function mop(s) {
   s.add('ooze', puddle(0.26, 6, 0.014), {at: [B[0] - 0.1, T0 + 0.002, B[2] + 0.22], size: [1, 1, 0.5], ...GOO, k: [2.2, 0.35, 0]}), s.add('ooze', puddle(0.05, 9, 0.008), {at: [1.6, T0 + 0.001, -3.27], ...GOO, k: [2.2, 0.35, 0]}), s.add('ooze', puddle(0.03, 3, 0.008), {at: [1.5, T0 + 0.001, -3.25], ...GOO, k: [2.2, 0.35, 0]})
   // the mop leans on the rim. Its stick is old wood, dark where hands hold it
   const foot = V(1.585, T0 + 0.23, -3.47), top = V(1.93, 1.66, -3.52), way = top.clone().sub(foot).normalize(), m = aim(foot.toArray(), way.toArray()), long = top.distanceTo(foot)
-  s.add('wood', turned([[0.021, 0], [0.0225, long * 0.3], [0.0205, long * 0.7], [0.0215, long * 0.96], [0.017, long * 0.99], [0, long]], 14), {matrix: m, a: '#a87444', b: '#4a2814', c: '#dcae74', wear: 0.5, along: 'y', smooth: 40})
+  s.add('wood', turned([[0.021, 0], [0.0225, long * 0.3], [0.0205, long * 0.7], [0.0215, long * 0.96], [0.017, long * 0.99], [0, long]], 14), {matrix: m, a: '#cf9a62', b: '#5c3418', c: '#f0c890', wear: 0.5, along: 'y', smooth: 40})
   s.add('steel', turned([[0.031, 0.1], [0.036, 0.095], [0.036, 0.03], [0.042, 0.022], [0.042, 0.004], [0.06, -0.012], [0.09, -0.028], [0.096, -0.044], [0.09, -0.056], [0.06, -0.06]], 24), {matrix: m, ...IRON, a: '#4c5866'})
   const d = dice(5), cords = []
   for (let i = 0; i < 66; i++) {
