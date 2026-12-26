@@ -1,0 +1,9 @@
+{
+  "title": "Tide Court · Under the Keel",
+  "view": "frontKeel",
+  "module": "/src/lands/tide-court/keel-room/index.mjs",
+  "origin": [0, 0, 15.0],
+  "box": [-6.2, -0.5, -9.0, 6.2, 7.2, 14.2],
+  "packs": false,
+  "camera": {"at": [0, 1.62, -6.5], "look": [0, 3.4, 13.0], "fov": 62}
+}

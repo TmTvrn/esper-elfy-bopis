@@ -1,0 +1,25 @@
+// Shared procedural PBR material recipes for Tide Court · Under the Keel (The Sixth Boat Entrance).
+export const HULL_COPPER = {a: '#b66238', b: '#5e2812', c: '#ec9c68', metal: 0.72, rough: 0.38}
+export const HULL_BRONZE = {a: '#8c4c34', b: '#421e14', c: '#c8805c', metal: 0.68, rough: 0.42}
+export const HULL_PATINA = {a: '#3e8e84', b: '#184a4c', c: '#78ccc0', metal: 0.35, rough: 0.56}
+export const KEEL_TIMBER = {a: '#5a2e34', b: '#2a1218', c: '#8c5258', rough: 0.64}
+export const RIB_TIMBER = {a: '#6e422c', b: '#361c10', c: '#a46c4c', rough: 0.66}
+export const BRASS = {a: '#dfa848', b: '#784c14', c: '#ffe492', metal: 0.86, rough: 0.26}
+export const GOLD_TRIM = {a: '#f0be58', b: '#8c5818', c: '#fff0ae', metal: 0.9, rough: 0.22}
+export const TIDE_STONE = {a: '#dcd2c0', b: '#948876', c: '#f8f2e6', rough: 0.62}
+export const TIDE_STONE_DARK = {a: '#9a928a', b: '#544e4c', c: '#c8c0b8', rough: 0.64}
+export const SEA_SLATE = {a: '#4c5c6c', b: '#222c38', c: '#8294a6', rough: 0.58}
+export const DEEP_NAVY = {a: '#24304c', b: '#101628', c: '#4c6088', rough: 0.52}
+export const AQUA_GLOW = {a: '#56f2e6', b: '#148e96', c: '#d8fffc', k: [1.5, 0, 0, 0]}
+export const WATER_BED = {a: '#1e8a92', b: '#0c4654', c: '#66dce0', rough: 0.32}
+export const WATER_SURFACE = {a: '#68ece8', b: '#1c8c98', c: '#ffffff', k: [0.42, 0, 0, 0]}
+export const LANTERN_WARM = {a: '#ffd87c', b: '#c47c18', c: '#fff8dc', k: [1.55, 0, 0, 0]}
+export const TOTEM_CYAN = {a: '#64f4f0', b: '#1a94a0', c: '#e0ffff', k: [1.45, 0, 0, 0]}
+export const BLOSSOM_PINK = {a: '#ff74c4', b: '#a82274', c: '#ffd8f0', k: [1.4, 0, 0, 0]}
+export const FERN_LEAF = {a: '#2ea874', b: '#12543e', c: '#78e8b0', rough: 0.54}
+export const FERN_TEAL = {a: '#288e88', b: '#0e484a', c: '#72d8d0', rough: 0.52}
+export const CREAM = {a: '#f6ead4', b: '#b09c7c', c: '#fffaf0', rough: 0.54}
+export const SKIN_MINT = {a: '#76e0bc', b: '#2a846c', c: '#c4ffec', rough: 0.54}
+export const SKIN_LILAC = {a: '#be9ef6', b: '#6848a4', c: '#ecdeff', rough: 0.54}
+export const COAT_CORAL = {a: '#e25c52', b: '#822422', c: '#ff9c90', rough: 0.62}
+export const COAT_TEAL = {a: '#2c7e82', b: '#124248', c: '#68bcc0', rough: 0.62}
