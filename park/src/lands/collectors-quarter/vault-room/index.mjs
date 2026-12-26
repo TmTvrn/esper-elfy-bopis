@@ -28,7 +28,7 @@ export const CLEAR = [
   {box: [-4.01, 0.05, -7.66, 7.01, 0.1, 0.36], only: /pave_collect/}, // the old paving of this room only
   {box: [-1.8, 0, -3.42, 4.8, 1.85, -3.05], only: /fit1>/, not: STAYS}, // front of the cabinet with its cards. Its back is a stocked shelf
   {box: [-1.7, 1.4, -4.2, 4.7, 1.9, -3.1], only: /fit1>box/}, // its top board
-  {box: [1.1, 1.65, -3.8, 1.9, 2.3, -3.5], only: /fit1>(post|box)/}, // the round sign that carried the old wheel
+  {box: [1.1, 1.55, -3.8, 1.9, 2.3, -3.5], only: /fit1>(post|box)/}, // the round sign that carried the old wheel
   {box: [1.4, 0.2, -3.8, 1.6, 1.9, -3.4], only: /fit1>box/}, // its middle partition
   {box: [-1.8, 0, -4.2, -1.465, 1.9, -3.05], only: /fit1>box/}, // its ends
   {box: [4.465, 0, -4.2, 4.8, 1.9, -3.05], only: /fit1>box/},

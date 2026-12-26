@@ -4,7 +4,7 @@ import {Set3, block, turned, tube, rope, ring, slab, ball, T, PI, TAU} from '../
 import * as looks from './looks.mjs'
 import {sweep, mold, stud, keyhole, spark, almond} from './parts.mjs'
 export const ready = true
-const AMBER = {a: '#5e3818', b: '#281408', c: '#7a4a22', wear: 0.1, rough: 0.4, gloss: 0.5} // enamel: warm sides of the windows, which throw the light back
+const AMBER = {a: '#8a5424', b: '#3a1e0c', c: '#a0662e', wear: 0.1, rough: 0.4, gloss: 0.5} // enamel: warm sides of the windows, which throw the light back
 const {NIGHT, RED, CRIMSON, STEEL, TIMBER, BULB} = looks,
   BRASS = {smooth: 35, ...looks.BRASS},
   OLD_BRASS = {smooth: 35, ...looks.OLD_BRASS}
@@ -29,7 +29,8 @@ function body(s) {
   }
   // rails: a dark brass body with a bright lip above and below
   for (const [y, h] of [[0.925, 0.1], [1.53, 0.085]]) {
-    s.add('brass', mold([[-3.43, y], [-3.19, y], [-3.176, y + 0.012], [-3.176, y + h - 0.012], [-3.19, y + h], [-3.43, y + h]], a, b), OLD_BRASS)
+    s.add('brass', mold([[-3.43, y], [-3.19, y], [-3.176, y + 0.012], [-3.176, y + h - 0.012], [-3.19, y + h], [-3.43, y + h]], a, b), {smooth: 35, ...NIGHT})
+    s.add('brass', mold([[-3.18, y + h / 2 - 0.004], [-3.172, y + h / 2 - 0.003], [-3.172, y + h / 2 + 0.003], [-3.18, y + h / 2 + 0.004]], a, b), OLD_BRASS)
     for (const q of [y + 0.012, y + h - 0.012]) s.add('brass', mold([[-3.18, q - 0.008], [-3.17, q - 0.007], [-3.165, q], [-3.17, q + 0.007], [-3.18, q + 0.008]], a, b), BRASS)
   }
   // the top: a black board with a round nose, brass under it and a brass line let into it
@@ -39,11 +40,11 @@ function body(s) {
   // windows: lining, posts, floor, a brass frame with cut corners, a strip of light
   s.add('enamel', block(6, 1.2, 0.01, 0.002), {at: [1.5, 1.0, -3.434], ...NIGHT, rough: 0.62, coat: 0.2})
   s.add('enamel', block(6, 0.02, 0.24, 0.003), {at: [1.5, 0.42, -3.31], ...AMBER})
-  for (let c = 0; c <= 15; c++) for (const y of [0.675, 1.28]) s.add('enamel', block(0.036, 0.51, 0.235, 0.006), {at: [-1.5 + 0.4 * c + (c ? (c > 14 ? -0.018 : 0) : 0.018), y, -3.312], ...AMBER})
+  for (let c = 0; c <= 15; c++) for (const y of [0.675, 1.28]) s.add('enamel', block(0.036, 0.51, 0.235, 0.006), {at: [-1.5 + 0.4 * c + (c ? (c > 14 ? -0.018 : 0) : 0.018), y, -3.312], ...NIGHT})
   for (let c = 0; c < 15; c++) for (const r of [0, 1]) {
     const [x, y, z] = cell(c, r),
       [w, h, k] = [0.183, 0.497, 0.035]
-    s.add('brass', slab([[-w, 0], [w, 0], [w, h], [-w, h]], 0.012, 0.003, {holes: [[[-w + 0.009, 0.008], [-w + 0.009, h - 0.009 - k], [-w + 0.009 + k, h - 0.009], [w - 0.009 - k, h - 0.009], [w - 0.009, h - 0.009 - k], [w - 0.009, 0.008]]]}), {at: [x, y, z + 0.008], ...OLD_BRASS})
+    s.add('brass', slab([[-w, 0], [w, 0], [w, h], [-w, h]], 0.012, 0.003, {holes: [[[-w + 0.009, 0.008], [-w + 0.009, h - 0.009 - k], [-w + 0.009 + k, h - 0.009], [w - 0.009 - k, h - 0.009], [w - 0.009, h - 0.009 - k], [w - 0.009, 0.008]]]}), {at: [x, y, z + 0.008], ...BRASS})
     s.add('brass', block(0.17, 0.012, 0.05, 0.004), {at: [x, y + h - 0.008, z - 0.03], ...OLD_BRASS})
     s.add('lamp', block(0.14, 0.012, 0.028, 0.004), {at: [x, y + h - 0.016, z - 0.03], ...BULB, k: [0.7]})
   }
@@ -62,6 +63,9 @@ function end(s, q) {
     s.add('brass', sweep([[x(-0.03), 1.44], [x(lean(1.44) + 0.012), 1.42], [x(lean(1.6) + 0.018), 1.61], ...arc(0.018, 1.618).slice(1), [x(-0.03), 1.718]], frames(z0, z1)), BRASS)
     s.add('brass', sweep([[x(-0.036), 1.425], [x(lean(1.4) + 0.02), 1.4], [x(lean(1.4) + 0.026), 1.412], [x(lean(1.44) + 0.022), 1.44], [x(-0.036), 1.452]], frames(z0 + 0.006, z1 - 0.006)), OLD_BRASS)
   }
+  // a raised field with a spark on the front of the shoulder
+  s.add('brass', slab([[-0.052, 0], [0.052, 0], [0.052, 0.15], [0.02, 0.19], [-0.052, 0.19]].map(([u, v]) => [q * u, v]), 0.012, 0.005, {holes: [[[-0.04, 0.012], [0.04, 0.012], [0.04, 0.145], [0.014, 0.177], [-0.04, 0.177]].map(([u, v]) => [q * u, v])]}), {at: [x(0.062), 1.475, -3.13], ...OLD_BRASS})
+  s.add('brass', spark(0.045, 0.012), {at: [x(0.058), 1.565, -3.128], ...OLD_BRASS})
   s.add('brass', sweep([[x(-0.02), 0.088], [x(0.188), 0.088], [x(0.188), 0.13], [x(0.18), 0.36], [x(0.172), 0.385], [x(-0.02), 0.385]], frames(-3.132, -4.12)), OLD_BRASS)
   s.add('brass', sweep([[x(-0.024), 0.375], [x(0.186), 0.375], [x(0.192), 0.39], [x(0.18), 0.408], [x(-0.024), 0.41]], frames(-3.126, -4.122)), BRASS)
   // a groove and rivets on the front of the cheek

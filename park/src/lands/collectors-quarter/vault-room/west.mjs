@@ -8,11 +8,11 @@ const {WINE, PLUM, CRIMSON, CLEAR, TIMBER} = looks,
   OLD_BRASS = {smooth: 35, ...looks.OLD_BRASS},
   GREEN = {smooth: 35, ...looks.BOTTLE},
   NIGHT = {smooth: 35, ...looks.NIGHT},
-  DARK = {smooth: 35, ...looks.NIGHT, a: '#0e101c', b: '#050508', c: '#0a0c16', rough: 0.95, coat: 0, gloss: 0.12}, // the back of the bays
+  DARK = {smooth: 35, ...looks.NIGHT, a: '#0b0c2c', b: '#050510', c: '#080a20', wear: 0, rough: 0.95, coat: 0, gloss: 0.12}, // the back of the bays
   THREAD = {a: '#d9a04a', b: '#7a4a1c', c: '#ffdc94', k: [160], wear: 0.1},
   BREW = {a: '#10b48c', b: '#043c36', c: '#8affdc', k: [0.7, 0.6, 0, 0.7], smooth: 70}, // goo: what glows green in the bottles
   FERN = {a: '#e42c70', b: '#7a1040', c: '#ff8ab0', wear: 0}, // leaf
-  AMETHYST = {a: '#8a3ae0', b: '#2c0a68', c: '#ff9cf4', k: [1.9, 1, 1], wear: 0} // crystal: cut violet stones
+  AMETHYST = {a: '#a04cf4', b: '#4a14a0', c: '#ffb8ff', k: [3.2, 1, 1], wear: 0} // crystal: cut violet stones
 export const COLUMNS = [0.15, -1.97, -4.1, -6.22]
 const BACK = -3.985, // the dark behind the glass
   FACE = -3.86, // the front of the arcade
@@ -109,7 +109,7 @@ function bigFlask(s) {
       return [Math.min(r, 0.085) * Math.cos(a), 0.17 + 0.74 * t, r * Math.sin(a)]
     },
     N = 46
-  s.add('vinyl', tube(Array.from({length: N}, (_, i) => P(i / (N - 1))), t => 0.058 - 0.034 * t ** 0.8, {n: 6, straight: true}), {...o, a: '#e8628c', b: '#9c2450', c: '#ffc4d4', rough: 0.25, coat: 0.8, wear: 0, smooth: 50})
+  s.add('vinyl', tube(Array.from({length: N}, (_, i) => P(i / (N - 1))), t => 0.07 - 0.04 * t ** 0.8, {n: 8, straight: true}), {...o, a: '#e8628c', b: '#9c2450', c: '#ffc4d4', rough: 0.25, coat: 0.8, wear: 0, smooth: 50})
   for (let i = 4; i < 26; i += 1.5) {
     const t = i / 30,
       [x, y, z] = P(t),

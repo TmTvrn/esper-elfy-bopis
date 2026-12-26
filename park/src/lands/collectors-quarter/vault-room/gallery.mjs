@@ -81,7 +81,7 @@ function sun(s) {
       [b, c] = [[-w, l * 0.62, 0], [w, l * 0.62, 0]],
       f = [0, l * 0.62, k[2]],
       tri = [p, m, b, m, f, b, b, f, e, m, q, c, m, c, f, f, c, e].flat()
-    s.add(long ? 'enamel' : 'brass', new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(tri.map((v, j) => v), 3)), {at: [x, y, z - (long ? 0 : 0.018)], turn: [0, 0, -a], ...(long ? {a: '#f0a02c', b: '#5a3010', c: '#c87818', wear: 0.3, coat: 0.3, gloss: 0.4} : {...looks.OLD_BRASS, smooth: 35})})
+    s.add(long ? 'enamel' : 'brass', new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(tri.map((v, j) => v), 3)), {at: [x, y, z - (long ? 0 : 0.018)], turn: [0, 0, -a], ...(long ? {a: '#d8942a', b: '#5a3010', c: '#a86a18', wear: 0.3, rough: 0.18, gloss: 0.9} : {...looks.OLD_BRASS, smooth: 35})})
   }
   s.add('lamp', ring(0.4, 0.02, {n: 40, m: 6}), {at: [x, y, z + 0.06], a: '#ffb040', c: '#ffe6a8', k: [1.2, 0, 0, 1]}) // the light that stands behind him
   s.add('brass', ring(0.5, 0.028, {n: 44, m: 8}), {at: [x, y, z + 0.035], ...BRASS})
