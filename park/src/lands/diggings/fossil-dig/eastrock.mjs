@@ -67,7 +67,7 @@ export function build() {
         return [0.5 * long * Math.cos(a), 0.17 * Math.sin(a) * Math.sqrt(Math.abs(Math.sin(a)) + 0.02)]
       })
     for (const k of [-1, 1]) s.add('stone', slab(out.map(([x, y]) => [x, y * 0.62]), 0.085, 0.03, {curve: 2}), {at: [p[0], p[1] + k * 0.062, p[2]], turn: [0.25 * k, -PI / 2, 0.22], smooth: 34, ...BONE})
-    for (let i = -4; i <= 4; i++) s.add('stone', turned([[0.017, -0.045], [0.022, 0], [0.017, 0.045]], 6), {at: [p[0] - 0.075, p[1] - i * 0.048 * 0.22 * -1, p[2] + i * 0.048], turn: [0, 0, 0], smooth: 34, ...BONE})
+    for (let i = -4; i <= 4; i++) s.add('stone', turned([[0.017, -0.045], [0.022, 0], [0.017, 0.045]], 6), {at: [p[0] - 0.1, p[1] - i * 0.048 * 0.22 * -1, p[2] + i * 0.048], turn: [0, 0, 0], smooth: 34, ...BONE})
   }
   // the crew at work: a chisel in the crack, and a string between brass pins that marks the next bed
   const w = at(2.02 + lie(-6.9, 2.0), -6.9, 0.05)

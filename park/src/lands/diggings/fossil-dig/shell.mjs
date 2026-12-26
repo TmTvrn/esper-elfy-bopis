@@ -58,9 +58,12 @@ function dent(s, x, z, w, d, turn, tip = 0) {
   s.add('stone', flat(mud), {smooth: 60, ...MUD})
   s.add('stone', flat(lip), {smooth: 70, ...MUD_RIM})
 }
+/** The middle of both tracks as points, to keep feet off the sleepers. */
+const TRACK = [-1, 1].flatMap(side => new T.CatmullRomCurve3(RAILS.map(([w, z]) => new T.Vector3(-1.4 + side * w, 0, z)), false, 'centripetal').getSpacedPoints(60))
 /** Six kinds of guests who walked here before you. Each is a list of dents [x, z, wide, deep, turn, tip] for a foot of size 1. */
 const FEET = {
-  drops: [[0, 0.02, 0.3, 0.24, 0], [-0.42, -0.5, 0.13, 0.24, 0.5, 1], [0, -0.66, 0.14, 0.27, 0, 1], [0.42, -0.5, 0.13, 0.24, -0.5, 1]],
+  // three drops that point away from each other around a dot: no paw has that
+  drops: [[0, 0, 0.13, 0.13, 0], [0, -0.5, 0.16, 0.3, 0, 1], [-0.43, 0.25, 0.16, 0.3, 2.09, 1], [0.43, 0.25, 0.16, 0.3, -2.09, 1]],
   crescents: [[-0.26, 0, 0.16, 0.5, 0.18, 0.6], [0.26, 0, 0.16, 0.5, -0.18, 0.6]],
   dots: [[-0.72, 0.16, 0.13, 0.15, 0], [-0.37, -0.06, 0.15, 0.17, 0], [0, -0.14, 0.17, 0.19, 0], [0.37, -0.06, 0.15, 0.17, 0], [0.72, 0.16, 0.13, 0.15, 0]],
   slit: [[-0.24, 0.1, 0.2, 0.46, 0.35, 1], [0.24, 0.1, 0.2, 0.46, -0.35, 1]],
@@ -77,6 +80,7 @@ function trail(s, kind, points, step, size, wide) {
       a = Math.atan2(-t.x, -t.z),
       o = (i % 2 ? 1 : -1) * wide,
       [x, z] = [p.x + o * Math.cos(a), p.z - o * Math.sin(a)]
+    if (TRACK.some(q => Math.hypot(q.x - x, q.z - z) < 0.24 + size * 0.75)) continue
     for (const [u, v, w, d, r, tip] of FEET[kind]) dent(s, x + size * (u * Math.cos(a) + v * Math.sin(a)), z + size * (-u * Math.sin(a) + v * Math.cos(a)), w * size, d * size, a + r, -(tip || 0))
   }
 }

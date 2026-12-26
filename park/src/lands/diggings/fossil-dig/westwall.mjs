@@ -20,7 +20,7 @@ const BEDS = [
   ['red', 0.22, -9.44, 0.06],
   ['plum', 0.46, -9.34, 0.15],
   ['violet', 0.24, -9.42, 0.06],
-  ['violet', 0.42, -9.33, 0.12],
+  ['violet', 0.42, -9.47, 0.08],
 ]
 /** One ring of the ear bone, as a skin: three broad lobes, a hollow line along its back, nine deep notches. It looks to +x. */
 function earRing(R, wide, high, shift, turn) {
@@ -64,7 +64,7 @@ export function build() {
   })
   s.add('stone', block(0.2, 3.9, 8.3, 0.02), {at: [-9.98, 2.35, -5.25], ...ROCK.violet})
   // the split rock around the ear bone: one more bed, bent into a ring
-  for (const [r0, h, x, look, seed] of [[1.12, 0.34, -9.35, 'plum', 7], [1.42, 0.2, -9.43, 'violet', 9]]) {
+  for (const [r0, h, x, look, seed] of [[0.99, 0.46, -9.35, 'plum', 7], [1.42, 0.2, -9.43, 'violet', 9]]) {
     const g = bed({z0: 1.25 * TAU, z1: 0, lo: () => 0, hi: z => h + 0.07 * Math.sin(z * 3.1 + seed) + 0.05 * Math.sin(z * 1.2), front: z => x + 0.02 * Math.sin(z * 2.3), back: -9.8, seed, nose: 0.12, rough: 0.035, jump: 0.03, long: [0.7, 1.5], step: 0.3})
     const P = g.attributes.position
     for (let i = 0; i < P.count; i++) {

@@ -1,16 +1,16 @@
 // The colors and the shared places of the Fossil Dig. Use: s.add('brass', shape, {at: […], ...BRASS}). Only the lead changes this.
-export const BRASS = {a: '#e8a045', b: '#4a2712', c: '#6a6a48', wear: 0.35} // brass: rims, corners, rivets, buckles
+export const BRASS = {a: '#ecc062', b: '#4a2712', c: '#6a6a48', wear: 0.35} // brass: rims, corners, rivets, buckles
 export const IRON = {a: '#5a5560', b: '#1d1820', c: '#6a3a20', wear: 0.4} // steel: cable clamps, chains, lamp hoods
 export const SLIDE = {a: '#b2b8c4', b: '#34343f', c: '#8a5a3c', rough: 0.2, wear: 0.45} // steel: where children slide
 export const BLUE = {a: '#2450a0', b: '#30202a', c: '#1a3274', wear: 0.25, coat: 0.5, rough: 0.34} // enamel: all beams and curbs
 export const HAZARD = {a: '#ffc21a', b: '#3a2320', c: '#e09a10', wear: 0.5, coat: 0.4} // enamel: stripes, helmets
 export const TRUSS = {a: '#1f7f8c', b: '#1c2c38', c: '#125a66', wear: 0.4, coat: 0.4} // enamel: the thin teal truss
-export const BONE = {a: '#e2bf90', b: '#7a4a2c', c: '#f7e3bc', rough: 0.55} // stone: every bone of the giant, pale
+export const BONE = {a: '#d0ac80', b: '#6a3c24', c: '#f0d8ac', rough: 0.55} // stone: every bone of the giant, pale
 export const MARROW_BONE = {a: '#b8703c', b: '#5a2c18', c: '#e0a468', rough: 0.55} // stone: the hanging ribs, red-brown
 export const MARROW = {a: '#4fd6cf', b: '#174a72', c: '#b6fff2', k: [0.5, 1]} // crystal: the marrow of the giant, teal
-export const AMETHYST = {a: '#b48af0', b: '#5a3aa8', c: '#ffd6ff', k: [0.8, 1, 1], wear: 0} // crystal: clusters, smooth: 0
-export const PINK_GEM = {a: '#f09ad6', b: '#a04ab0', c: '#ffe6fa', k: [0.8, 1, 1], wear: 0} // crystal
-export const ICE_GEM = {a: '#8adcf0', b: '#3a7ac0', c: '#f0ffff', k: [0.8, 1, 1], wear: 0} // crystal
+export const AMETHYST = {a: '#c49cff', b: '#6a44c8', c: '#ffe0ff', k: [1.8, 1, 1], wear: 0} // crystal: clusters, smooth: 0
+export const PINK_GEM = {a: '#f09ad6', b: '#a04ab0', c: '#ffe6fa', k: [1.6, 1, 1], wear: 0} // crystal
+export const ICE_GEM = {a: '#9ae4ff', b: '#3f84d8', c: '#f0ffff', k: [1.7, 1, 1], wear: 0} // crystal
 // Six bands of rock from the foot up. Shared by both walls and by the Forgotten.
 export const ROCK = {
   red: {a: '#863436', b: '#34121e', c: '#cc6a50', rough: 0.68, wear: 0.65},

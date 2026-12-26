@@ -11,7 +11,7 @@ export const REGIONS = {
   skeleton: {crop: [[0.04, 0, 0.8, 0.42]], replaces: [{box: [-7.7, 3, -5.6, 1.15, 5.45, -0.5], only: OLD}]},
   skull: {crop: [[0.62, 0, 1, 0.27]], focus: [0.2, 3.2, -3.9, 3.5, 5.2, -1.8], from: [[0, 0.05], [0.7, 0], [-0.7, 0], [Math.PI, 0.1]], replaces: [{box: [0.3, 3, -3.4, 3.8, 5.45, -0.9], only: OLD}, {box: [1.1, 3, -4.6, 3.8, 5.45, -0.9], only: OLD}]},
   forgotten: {crop: [[0.73, 0.5, 0.99, 0.95]], from: [[0, 0.15], [-0.9, 0.3], [-1.57, 0.1], [Math.PI, 0.3]], replaces: [{only: /fig_the_forgotten/}]},
-  table: {crop: [[0.16, 0.69, 0.74, 1]], replaces: [{box: [-3.8, -0.1, -4.4, 1.2, 1.5, -2.6], only: OLD}, {box: [-3.8, 1.38, -4.4, -2.45, 1.72, -2.6], only: OLD}, {box: [-3.7, -0.1, -4.2, 0.9, 2.6, -2.7], only: SHELVES}]},
+  table: {crop: [[0.16, 0.69, 0.74, 1]], replaces: [{box: [-3.8, -0.1, -4.4, 1.2, 1.5, -2.6], only: OLD}, {box: [-3.8, 1.38, -4.4, -2.45, 1.72, -2.6], only: OLD}, {box: [-3.7, -0.1, -4.2, 0.9, 2.8, -2.7], only: SHELVES}]},
   tray: {crop: [[0.27, 0.48, 0.67, 0.72]], replaces: [{box: [-2.6, 1.42, -4.4, 1, 2.7, -2.6], only: OLD}, {box: [-2.35, 1.45, -4.2, 1, 2.6, -2.7], only: /^:props0>(box|post|stone)/}]},
   tools: {crop: [[0.21, 0.44, 0.33, 0.72], [0.6, 0.52, 0.74, 0.83]], replaces: [{box: [-3.7, 1.4, -4.2, -2.35, 2.6, -2.7], only: /^:(props0|details0|fit0)>(box|post|stone)/}, {box: [0.2, 0.9, -3.4, 1, 2.4, -2.6], only: /details0|props0>(box|post|stone)/}]},
   counter: {crop: [[0.29, 0.44, 0.38, 0.68], [0.68, 0.44, 0.8, 0.82]], replaces: [{box: [-5.9, -0.05, -10, 5.4, 3.4, -8.65], only: OLD}, {box: [-5.7, -0.1, -10, 5.2, 3.3, -8.9], only: SHELVES}]},
