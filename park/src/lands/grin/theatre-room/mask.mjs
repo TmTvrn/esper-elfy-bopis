@@ -1,29 +1,18 @@
 // Grin Theatre — the two-faced guardian mask (half violet calm + turquoise eye, half lacquer red sly + orange eye),
-// curved jester-cap horns with gold balls, carved violet 4-finger hands gripping a 3-tube golden ring,
+// pointed caps with brass bands, long carved violet hands over a 3-tube golden ring,
 // gathered velvet curtains inside the ring, and pulsing eyes in tick(t).
-import {Set3, T, block, slab, tube, ring, ball, PI} from '../../../style/pbr/kit.mjs'
-import {GOLD, DARK_GOLD, IRON, VELVET, LACQUER, VIOLET, WOOD} from './looks.mjs'
-import {
-  halfFaceShell,
-  eyeHollowCup,
-  taperedScroll,
-  jesterHorn,
-  addGrippingHand,
-  ellipsePoints,
-  gatheredRingCurtain,
-} from './mask/sculpt.mjs'
+import {Set3, T, block, tube, ring, ball, PI} from '../../../style/pbr/kit.mjs'
+import {GOLD, DARK_GOLD, IRON, VELVET, WOOD} from './looks.mjs'
+import {ellipsePoints, gatheredRingCurtain} from './mask/sculpt.mjs'
+import {addFaces, addHands} from './mask/faces.mjs'
 
 export const ready = true
 
 const GOLD_POLISHED = {...GOLD, a: '#f8cb6e', wear: 0.72}
-const VIOLET_CLEAN = {...VIOLET, wear: 0.1}
-const LACQUER_CLEAN = {...LACQUER, wear: 0.1}
-const HOLLOW_BLACK = {a: '#07040a', b: '#020104', wear: 0, rough: 0.96}
 
 /** Create one small almond glowing eye lens (fills ~1/3 of the deep black hollow) pulsing via `uGlow`. */
 function makeLivingEye({at, turn, colorA, colorB}) {
-  const geo = new T.SphereGeometry(0.115, 14, 10)
-  geo.scale(1.25, 0.50, 0.36)
+  const geo = new T.SphereGeometry(1, 20, 12)
   const mat = new T.ShaderMaterial({
     uniforms: {
       uA: {value: new T.Color(colorA)},
@@ -115,17 +104,13 @@ export function build() {
     addRingClamp(s, {cx, cy, cz, rx: rxMid, ry: ryMid, ang: (deg * PI) / 180})
   }
 
-  s.add('brass', ring(0.34, 0.072, {n: 18, m: 8}), {
-    at: [-9.08, 4.98, cz],
-    turn: [0, 0.14, 0],
+  s.add('brass', ring(0.36, 0.062, {n: 40, m: 10, arc: PI * 1.62}), {
+    at: [-8.92, 5.22, cz],
+    turn: [0, 0.14, -0.5],
+    size: [0.86, 1.15, 1],
+    smooth: 60,
     ...GOLD,
   })
-  s.add('brass', block(0.18, 0.24, 0.18, 0.015), {
-    at: [-8.84, 4.74, cz],
-    turn: [0, 0, 0.65],
-    ...GOLD,
-  })
-
   // ---------------------------------------------------------------------------
   // 2. GATHERED VELVET CURTAIN inside the ring (keeps x in [-8.9, -5.9] up to y 3.6 free!)
   // ---------------------------------------------------------------------------
@@ -137,255 +122,17 @@ export function build() {
   // ---------------------------------------------------------------------------
   const mx = -7.45, my = 5.25, mz = -9.38
 
-  // Smooth sculpted cheeks & faces with low wear (0.1) so seams and outlines stay clean!
-  s.add('enamel', halfFaceShell(-1), {at: [mx - 0.012, my, mz], smooth: 80, ...VIOLET_CLEAN})
-  s.add('enamel', halfFaceShell(1), {at: [mx + 0.012, my, mz], smooth: 80, ...LACQUER_CLEAN})
-
-  // Crisp narrow gold dividing ridge down the central seam between the two faces
-  s.add(
-    'brass',
-    taperedScroll(
-      [
-        [mx, my + 0.62, mz + 0.44],
-        [mx, my + 0.12, mz + 0.51],
-        [mx, my - 0.48, mz + 0.46],
-        [mx, my - 0.88, mz + 0.24],
-      ],
-      {maxR: 0.026, minR: 0.008, steps: 14},
-    ),
-    {smooth: 60, ...GOLD},
-  )
-
-  // Solid dark timber mounting back behind mask
-  s.add('wood', block(1.85, 1.45, 0.14, 0.03), {at: [mx, my + 0.08, mz - 0.14], ...WOOD})
-
-  // Crisp cut brow ridges & sleek tapered carved nose bridges (smooth: 0 for crisp cuts!)
-  s.add(
-    'enamel',
-    tube(
-      [
-        [mx - 0.08, my + 0.28, mz + 0.46],
-        [mx - 0.46, my + 0.35, mz + 0.47],
-        [mx - 0.88, my + 0.20, mz + 0.33],
-      ],
-      0.060,
-      {n: 5, steps: 6},
-    ),
-    VIOLET_CLEAN,
-  )
-  s.add(
-    'enamel',
-    tube(
-      [
-        [mx - 0.08, my + 0.26, mz + 0.48],
-        [mx - 0.11, my - 0.10, mz + 0.58],
-        [mx - 0.09, my - 0.36, mz + 0.55],
-      ],
-      0.066,
-      {n: 5, steps: 5},
-    ),
-    VIOLET_CLEAN,
-  )
-
-  s.add(
-    'enamel',
-    tube(
-      [
-        [mx + 0.08, my + 0.24, mz + 0.46],
-        [mx + 0.46, my + 0.43, mz + 0.47],
-        [mx + 0.90, my + 0.33, mz + 0.32],
-      ],
-      0.060,
-      {n: 5, steps: 6},
-    ),
-    LACQUER_CLEAN,
-  )
-  s.add(
-    'enamel',
-    tube(
-      [
-        [mx + 0.08, my + 0.24, mz + 0.48],
-        [mx + 0.11, my - 0.10, mz + 0.58],
-        [mx + 0.09, my - 0.36, mz + 0.55],
-      ],
-      0.066,
-      {n: 5, steps: 5},
-    ),
-    LACQUER_CLEAN,
-  )
-
-  // Pointed curved jester-cap horns (NOT cat ears!) with crisp cuts (smooth: 0) & gold balls at tips
-  const hornL = jesterHorn(-1)
-  const hornR = jesterHorn(1)
-  s.add('enamel', hornL.geo, {at: [mx, my, mz], ...VIOLET_CLEAN})
-  s.add('enamel', hornR.geo, {at: [mx, my, mz], ...LACQUER_CLEAN})
-  for (const [h, side] of [
-    [hornL, -1],
-    [hornR, 1],
-  ]) {
-    s.add('brass', ring(0.28, 0.034, {n: 12, m: 5}), {
-      at: [mx + h.base[0], my + h.base[1], mz + h.base[2]],
-      turn: [PI / 2 - 0.2, side * 0.35, 0],
-      ...GOLD,
-    })
-    s.add('brass', ball(0.095, 2), {
-      at: [mx + h.tip[0], my + h.tip[1] - 0.075, mz + h.tip[2]],
-      ...GOLD,
-    })
-  }
-
-  // Bolder tapering brushstroke gold scrollwork (swelling & thinning, raised 1.5–2 cm proud):
-  // 1) Big curl on the violet forehead
-  s.add(
-    'brass',
-    taperedScroll(
-      [
-        [mx - 0.08, my + 0.32, mz + 0.52],
-        [mx - 0.26, my + 0.64, mz + 0.50],
-        [mx - 0.64, my + 0.68, mz + 0.42],
-        [mx - 0.84, my + 0.46, mz + 0.33],
-        [mx - 0.66, my + 0.34, mz + 0.40],
-      ],
-      {maxR: 0.044, minR: 0.008, steps: 20},
-    ),
-    {smooth: 60, ...GOLD},
-  )
-  // 2) Big curl on the outer red cheek
-  s.add(
-    'brass',
-    taperedScroll(
-      [
-        [mx + 0.56, my + 0.56, mz + 0.45],
-        [mx + 0.88, my + 0.34, mz + 0.34],
-        [mx + 0.92, my - 0.06, mz + 0.32],
-        [mx + 0.72, my - 0.34, mz + 0.42],
-        [mx + 0.54, my - 0.22, mz + 0.49],
-      ],
-      {maxR: 0.046, minR: 0.009, steps: 22},
-    ),
-    {smooth: 60, ...GOLD},
-  )
-  // 3) Tapering gold brushstroke line along the violet jaw
-  s.add(
-    'brass',
-    taperedScroll(
-      [
-        [mx - 0.88, my - 0.02, mz + 0.32],
-        [mx - 0.74, my - 0.42, mz + 0.39],
-        [mx - 0.42, my - 0.72, mz + 0.40],
-        [mx - 0.08, my - 0.88, mz + 0.28],
-      ],
-      {maxR: 0.036, minR: 0.008, steps: 16},
-    ),
-    {smooth: 60, ...GOLD},
-  )
-  // 4) Tapering gold brushstroke line along the red jaw
-  s.add(
-    'brass',
-    taperedScroll(
-      [
-        [mx + 0.88, my - 0.02, mz + 0.32],
-        [mx + 0.74, my - 0.42, mz + 0.39],
-        [mx + 0.42, my - 0.72, mz + 0.40],
-        [mx + 0.08, my - 0.88, mz + 0.28],
-      ],
-      {maxR: 0.036, minR: 0.008, steps: 16},
-    ),
-    {smooth: 60, ...GOLD},
-  )
-
-  // Aged wood cracks + prominent red cheek crack mended with a gleaming gold bow-tie wedge
-  s.add(
-    'wood',
-    tube(
-      [
-        [mx - 0.56, my - 0.08, mz + 0.48],
-        [mx - 0.52, my - 0.34, mz + 0.51],
-        [mx - 0.44, my - 0.58, mz + 0.44],
-      ],
-      0.012,
-      {n: 4, steps: 5},
-    ),
-    WOOD,
-  )
-  s.add(
-    'wood',
-    tube(
-      [
-        [mx + 0.46, my - 0.08, mz + 0.50],
-        [mx + 0.40, my - 0.36, mz + 0.54],
-        [mx + 0.32, my - 0.64, mz + 0.45],
-      ],
-      0.014,
-      {n: 4, steps: 5},
-    ),
-    WOOD,
-  )
-  const wedgeGeo = slab(
-    [
-      [-0.14, -0.065],
-      [-0.04, -0.03],
-      [0.04, -0.03],
-      [0.14, -0.065],
-      [0.14, 0.065],
-      [0.04, 0.03],
-      [-0.04, 0.03],
-      [-0.14, 0.065],
-    ],
-    0.032,
-    0.006,
-  )
-  s.add('brass', wedgeGeo, {
-    at: [mx + 0.40, my - 0.36, mz + 0.55],
-    turn: [0.14, 0.25, -0.22],
-    ...GOLD,
+  s.add('wood', block(1.5, 1.2, 0.14, 0.03), {at: [mx, my, mz - 0.26], ...WOOD}) // it hangs on this board
+  const [eyeL, eyeR] = addFaces(s).map(e => {
+    const x = makeLivingEye({at: e.at, turn: e.turn, colorA: e.colors[0], colorB: e.colors[1]})
+    x.mesh.scale.set(...e.size)
+    return s.own(x.mesh), x
   })
-
-  // DEEP BLACK ALMOND EYE HOLLOWS (~1.7x wider, 9 cm deep) with crisp rims & small 1/3 glowing eyes inside!
-  const eyeHollowGeo = eyeHollowCup({rx: 0.35, ry: 0.16, depth: 0.09, segs: 22})
-  // Left calm slanted hollow
-  const leftEyeAt = [mx - 0.49, my + 0.11, mz + 0.38]
-  const leftEyeTurn = [0.05, -0.22, -0.14]
-  s.add('enamel', eyeHollowGeo, {at: leftEyeAt, turn: leftEyeTurn, ...HOLLOW_BLACK})
-  s.add('steel', ring(0.35, 0.026, {n: 20, m: 5}), {
-    at: [leftEyeAt[0], leftEyeAt[1], leftEyeAt[2] + 0.005],
-    turn: leftEyeTurn,
-    size: [1.0, 0.46, 1.0],
-    ...IRON,
-  })
-
-  // Right sly slanted hollow
-  const rightEyeAt = [mx + 0.49, my + 0.14, mz + 0.38]
-  const rightEyeTurn = [0.05, 0.22, 0.20]
-  s.add('enamel', eyeHollowGeo, {at: rightEyeAt, turn: rightEyeTurn, ...HOLLOW_BLACK})
-  s.add('steel', ring(0.35, 0.026, {n: 20, m: 5}), {
-    at: [rightEyeAt[0], rightEyeAt[1], rightEyeAt[2] + 0.005],
-    turn: rightEyeTurn,
-    size: [1.0, 0.46, 1.0],
-    ...IRON,
-  })
-
-  // Small eerie glowing eyes recessed inside the deep black hollows (filling ~1/3 of each hollow!)
-  const eyeL = makeLivingEye({
-    at: [leftEyeAt[0] + 0.02, leftEyeAt[1] - 0.005, leftEyeAt[2] - 0.035],
-    turn: leftEyeTurn,
-    colorA: '#0ea8b0',
-    colorB: '#98fff6',
-  })
-  const eyeR = makeLivingEye({
-    at: [rightEyeAt[0] - 0.02, rightEyeAt[1] - 0.005, rightEyeAt[2] - 0.035],
-    turn: rightEyeTurn,
-    colorA: '#e03e08',
-    colorB: '#ffc244',
-  })
-  s.own(eyeL.mesh)
-  s.own(eyeR.mesh)
 
   // ---------------------------------------------------------------------------
-  // 4. TWO FULL CARVED VIOLET HANDS gripping the ring at [-8.75, 3.96, -9.4] & [-5.76, 4.0, -9.4]
+  // 4. TWO LONG CARVED HANDS over the ring
   // ---------------------------------------------------------------------------
-  addGrippingHand(s, {at: [-8.75, 3.96, -9.42], side: -1, look: VIOLET_CLEAN})
-  addGrippingHand(s, {at: [-5.76, 4.00, -9.42], side: 1, look: VIOLET_CLEAN})
+  addHands(s)
 
   const group = s.finish()
   return {
