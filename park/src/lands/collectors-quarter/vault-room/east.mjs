@@ -8,7 +8,7 @@ const {WINE, PLUM, MOULD} = looks,
   OLD_BRASS = {smooth: 35, ...looks.OLD_BRASS},
   GREEN = {smooth: 35, ...looks.BOTTLE},
   MOULD2 = {...MOULD, a: '#4e5e80', b: '#1e2640', c: '#6c7ea0'},
-  HOLLOW = {a: '#1a0e1e', b: '#08040c', c: '#120816', wear: 0, rough: 0.8, coat: 0}, // enamel: the inside of a cast mouth
+  HOLLOW = {a: '#1a0e1e', b: '#08040c', c: '#120816', wear: 0, rough: 0.8, gloss: 0.1}, // enamel: the inside of a cast mouth
   THREAD = {a: '#d9a04a', b: '#7a4a1c', c: '#ffdc94', k: [160], wear: 0.1}, // cloth
   VIOLET = {a: '#a83cff', c: '#eac8ff', k: [1.1]} // lamp
 export const COLUMNS = [-3.12, -5.3, -7.45]
@@ -39,7 +39,7 @@ function drum(s, z, r, top, out) {
     half = (profile, n = 18) => turned(profile, n, {arc: PI, start: PI}), // the half that looks into the room
     flat = (g, k) => warp(g, (a, b, c) => [a * k, b, c]),
     k = 0.23 / r
-  s.add('enamel', flat(half([[r * 0.96, 0.09], [r * 0.96, 0.3], [r * 0.9, 0.34], [r * 0.9, top - 0.42], [r * 0.94, top - 0.38], [r * 0.94, top - 0.3]]), k), {...o, ...WINE, smooth: 35})
+  s.add('enamel', flat(half([[r * 0.96, 0.09], [r * 0.96, 0.3], [r * 0.9, 0.34], [r * 0.9, top - 0.42], [r * 0.94, top - 0.38], [r * 0.94, top - 0.3], [r * 0.7, top - 0.285]]), k), {...o, ...WINE, smooth: 35})
   for (const [y, h, e] of [[0.09, 0.09, 0.05], [0.31, 0.05, 0.04], [top * 0.52, 0.06, 0.02], [top - 0.44, 0.06, 0.05]]) s.add('brass', flat(half([[r * 0.9, y], [r * (0.93 + e), y], [r * (0.95 + e), y + h * 0.3], [r * (0.95 + e), y + h * 0.7], [r * (0.93 + e), y + h], [r * 0.9, y + h]]), k), {...o, ...OLD_BRASS})
   // corbel and ledge reach further out than the drum
   s.add('brass', turned([[0, top - 0.33], [0.7, top - 0.32], [0.72, top - 0.28], [0.74, top - 0.22], [0.86, top - 0.13], [0.95, top - 0.1], [0.95, top - 0.085]], 20, {arc: PI, start: PI}), {...o, size: [out * 0.98, 1, r * 1.08], ...OLD_BRASS})

@@ -40,6 +40,7 @@ export function mat(name, o = {}) {
     clearcoatRoughness: 0.08,
     envMap: room.mirror,
     envMapIntensity: 1,
+    specularIntensity: o.gloss ?? 1, // below 1 the material and its lacquer shine less, so that a dark wall keeps its color beside a lamp
   })
   const home = room,
     own = {
@@ -117,7 +118,7 @@ export function mat(name, o = {}) {
           '#include <lights_physical_fragment>',
           `#include <lights_physical_fragment>
           #ifdef USE_CLEARCOAT
-          ${r.high==='return 0.;'?'material.specularColorBlended*=smoothstep(.01,.08,dot(diffuseColor.rgb,vec3(.33)));':''}material.clearcoat=gC;material.clearcoatRoughness=clamp(.05+gR*.35,.04,1.);
+          ${r.high==='return 0.;'?'material.specularColorBlended*=smoothstep(.01,.08,dot(diffuseColor.rgb,vec3(.33)));':''}material.clearcoat=gC*specularIntensity;material.clearcoatRoughness=clamp(.05+gR*.35,.04,1.);
           #ifdef STREAKS
           roughnessFactor=mix(gR,1.,.42); // how strongly the lens mirrors the room in it
           #endif

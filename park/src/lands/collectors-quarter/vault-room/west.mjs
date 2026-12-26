@@ -8,9 +8,9 @@ const {WINE, PLUM, CRIMSON, CLEAR, TIMBER} = looks,
   OLD_BRASS = {smooth: 35, ...looks.OLD_BRASS},
   GREEN = {smooth: 35, ...looks.BOTTLE},
   NIGHT = {smooth: 35, ...looks.NIGHT},
-  DARK = {smooth: 35, ...looks.NIGHT, a: '#110c18', rough: 0.62, coat: 0.2}, // the back of the bays
+  DARK = {smooth: 35, ...looks.NIGHT, a: '#12241e', b: '#060c0a', c: '#0e1c18', rough: 0.95, coat: 0, gloss: 0.12}, // the back of the bays
   THREAD = {a: '#d9a04a', b: '#7a4a1c', c: '#ffdc94', k: [160], wear: 0.1},
-  BREW = {a: '#0f9276', b: '#053c36', c: '#5cf0c0', k: [0.4], smooth: 40}, // crystal: what glows green in the bottles
+  BREW = {a: '#0f9276', b: '#053c36', c: '#5cf0c0', k: [0.32], smooth: 70}, // crystal: what glows green in the bottles
   FERN = {a: '#e42c70', b: '#7a1040', c: '#ff8ab0', wear: 0}, // leaf
   AMETHYST = {a: '#8a3ae0', b: '#2c0a68', c: '#ff9cf4', k: [1.1, 1, 1], wear: 0} // crystal: cut violet stones
 export const COLUMNS = [0.15, -1.97, -4.1, -6.22]
@@ -97,23 +97,23 @@ function bigFlask(s) {
   const at = [-3.79, 1.24, -4.95]
   s.add('brass', warp(turned([[0.43, 0], [0.435, 0.02], [0.4, 0.05], [0.37, 0.06], [0.35, 0.085], [0.26, 0.09]], 20), (a, b, c) => [a * 0.44, b, c]), {at, ...BRASS})
   bottle(s, 'glass', [[0, 0.07], [0.22, 0.075], [0.33, 0.15], [0.385, 0.27], [0.395, 0.36], [0.36, 0.48], [0.25, 0.6], [0.14, 0.68], [0.105, 0.76], [0.1, 0.98], [0.13, 1.0], [0.13, 1.03], [0.1, 1.04]], at, {...CLEAR, k: [0.07]}, {n: 20})
-  bottle(s, 'crystal', [[0, 0.085], [0.21, 0.09], [0.315, 0.16], [0.368, 0.27], [0.374, 0.335], [0, 0.345]], at, BREW, {n: 18, flat: FLAT - 0.014})
+  bottle(s, 'crystal', [[0, 0.085], [0.21, 0.09], [0.315, 0.16], [0.368, 0.27], [0.374, 0.335], [0, 0.345]], at, BREW, {n: 28, flat: FLAT - 0.014})
   stopper(s, [at[0], 2.28, at[2]], 1.35)
   // the corkroot: a seedling that winds itself upward. Square stem, seeds along its edge, two first leaves, a bud that glows
   const g = s.part('corkroot', [at[0], at[1], at[2]]),
     o = {into: 'corkroot'},
     P = t => {
-      const a = t * 2.3 * TAU,
-        r = 0.105 * (1 - 0.45 * t)
-      return [r * Math.cos(a), 0.2 + 0.68 * t, r * Math.sin(a)]
+      const a = -0.6 + t * 1.75 * TAU,
+        r = t < 0.62 ? 0.05 + 0.125 * Math.cos((t / 0.62) * (PI / 2)) : 0.05
+      return [Math.min(r, 0.085) * Math.cos(a), 0.17 + 0.74 * t, r * Math.sin(a)]
     },
-    N = 34
-  s.add('vinyl', tube(Array.from({length: N}, (_, i) => P(i / (N - 1))), t => 0.043 - 0.018 * t, {n: 5, straight: true}), {...o, a: '#e8628c', b: '#9c2450', c: '#ffc4d4', rough: 0.25, coat: 0.8, wear: 0, smooth: 30})
+    N = 46
+  s.add('vinyl', tube(Array.from({length: N}, (_, i) => P(i / (N - 1))), t => 0.058 - 0.034 * t ** 0.8, {n: 6, straight: true}), {...o, a: '#e8628c', b: '#9c2450', c: '#ffc4d4', rough: 0.25, coat: 0.8, wear: 0, smooth: 50})
   for (let i = 4; i < 26; i += 1.5) {
     const t = i / 30,
       [x, y, z] = P(t),
       l = Math.hypot(x, z),
-      out = 1 + (0.041 - 0.017 * t) / l
+      out = 1 + (0.056 - 0.034 * t ** 0.8) / l
     s.add('brass', ball(0.0085 - 0.003 * t, 0), {...o, at: [x * out, y, z * out], ...BRASS})
   }
   const tip = P(1)
@@ -178,9 +178,9 @@ function fern(s, [x, y, z]) {
     // a strap: folded along its middle, rising, then falling over
     const n = 7,
       at = (t, q) => {
-        const w = 0.05 * Math.sin(PI * Math.min(1, 0.12 + 0.86 * t)) ** 0.7 * (1 + 0.15 * (i % 3)),
-          out = l * (0.62 * bend + 0.12) * t ** 1.25,
-          up = l * (1.05 * t - bend * 0.85 * t * t)
+        const w = 0.056 * Math.sin(PI * Math.min(1, 0.12 + 0.86 * t)) ** 0.7 * (1 + 0.15 * (i % 3)),
+          out = l * (0.5 * bend + 0.18) * t ** 1.35,
+          up = l * (1.45 * t - bend * 1.1 * t * t)
         return [q * w, up + Math.abs(q) * w * 0.5, out]
       },
       pos = [],
@@ -246,11 +246,11 @@ export function build() {
   s.add('brass', tube([[-3.86, 3.55, mid], [-3.72, 3.56, mid], [-3.62, 3.5, mid]], 0.014, {n: 6}), BRASS)
   lantern(s, [-3.62, 2.7, mid], {size: 0.78, chain: 0.56})
   // banner
-  const flag = s.part('banner', [-3.66, 4.5, -6.46]),
-    o = banner(s, {at: [0, 0, 0], turn: [0, 0.86, 0], wide: 0.86, high: 1.3, into: 'banner', look: PLUM, thread: THREAD})
+  const flag = s.part('banner', [-3.66, 4.5, -6.4]),
+    o = banner(s, {at: [0, 0, 0], turn: [0, 1.05, 0], wide: 1.0, high: 1.42, into: 'banner', look: PLUM, thread: THREAD})
   eye(s, o, -0.52, 0.95)
   for (const [u, v, r] of [[-0.28, -0.24, 0.075], [0.27, -0.3, 0.07], [-0.27, -0.72, 0.06], [0.22, -0.82, 0.065]]) s.add('brass', spark(r, 0.012), {...o, at: [u, v, 0.03], ...BRASS})
-  s.add('brass', tube([[-3.86, 4.36, -6.46], [-3.78, 4.36, -6.46], [-3.7, 4.42, -6.46], [-3.66, 4.5, -6.46]], 0.014, {n: 6}), BRASS)
+  s.add('brass', tube([[-3.86, 4.36, -6.4], [-3.78, 4.36, -6.4], [-3.7, 4.42, -6.4], [-3.66, 4.5, -6.4]], 0.014, {n: 6}), BRASS)
   for (const [y0, y1] of [[1.34, 2.72], [0.3, 1.08]]) onWall(s, 'brass', slab([[-0.4, y0], [0.4, y0], [0.4, y1], [-0.4, y1]], 0.012, 0.004, {holes: [[[-0.385, y0 + 0.015], [-0.385, y1 - 0.015], [0.385, y1 - 0.015], [0.385, y0 + 0.015]]]}), -3.932, 0, -6.88, OLD_BRASS)
   // velvet ropes in the two bays that hold glass, on hooks of the columns
   const X = -3.758,
