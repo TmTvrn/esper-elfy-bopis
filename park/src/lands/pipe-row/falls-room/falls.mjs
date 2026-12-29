@@ -56,7 +56,7 @@ export function build() {
   s.add('ooze', join(foam), FOAM)
   s.add('ooze', join(ride), GOO)
   // what Quiver Glop stands on: a copper lid on the tank, with goo that crept over its edge
-  s.add('brass', turned([[0, 1.2], [0.66, 1.2], [0.7, 1.24], [0.7, 1.38], [0.64, 1.44], [0, 1.45]], 24), {at: [-4.62, 0, -11.15], ...COPPER, smooth: 40})
+  s.add('brass', turned([[0, 1.2], [0.66, 1.2], [0.7, 1.24], [0.7, 1.38], [0.64, 1.44], [0, 1.45]], 24), {at: [-4.62, 0, -11.12], size: [1, 1, 1.24], ...COPPER, smooth: 40})
   // the gutter
   const line = [0, 0.25, 0.5, 0.75, 1].map(t => { const z = -7.1 + t * -9.15; return [-4.88, gutter(z), z] })
   pipe(s, line, 0.2, CLARET, {n: 14, bands: [0.02, 0.33, 0.44, 0.55, 0.98], wide: 0.12})

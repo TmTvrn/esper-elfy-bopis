@@ -109,7 +109,16 @@ export function sculpt(f, {lo, hi, cell, feel = cell * 2.2}) {
     F = new Float32Array(nx * ny * nz),
     id = new Int32Array(nx * ny * nz).fill(-1),
     V = [], U = [], out = [], uv = []
-  for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) F[at(i, j, k)] = f(lo[0] + i * cell, lo[1] + j * cell, lo[2] + k * cell)
+  // Four points at a time in every direction: far from the skin the middle of the block speaks for all of them. 6 cells are more than twice as far as its corners, for bodies whose number grows faster than the distance.
+  for (let c = 0; c < nz; c += 4)
+    for (let b = 0; b < ny; b += 4)
+      for (let a = 0; a < nx; a += 4) {
+        const mid = f(lo[0] + (a + 1.5) * cell, lo[1] + (b + 1.5) * cell, lo[2] + (c + 1.5) * cell),
+          far = Math.abs(mid) > 6 * cell
+        for (let k = c; k < Math.min(nz, c + 4); k++)
+          for (let j = b; j < Math.min(ny, b + 4); j++)
+            for (let i = a; i < Math.min(nx, a + 4); i++) F[at(i, j, k)] = far ? mid : f(lo[0] + i * cell, lo[1] + j * cell, lo[2] + k * cell)
+      }
   const e = cell * 0.2,
     slope = (x, y, z) => {
       const g = [f(x + e, y, z) - f(x - e, y, z), f(x, y + e, z) - f(x, y - e, z), f(x, y, z + e) - f(x, y, z - e)],

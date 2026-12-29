@@ -14,11 +14,7 @@ import * as vault from '../lands/collectors-quarter/vault-room/index.mjs'
 import * as checkouts from '../lands/star-post/checkouts/index.mjs'
 import * as falls from '../lands/pipe-row/falls-room/index.mjs'
 import * as dig from '../lands/diggings/fossil-dig/index.mjs'
-import * as atticLamps from '../lands/attic/lamps-room/index.mjs'
-import * as skyCanteen from '../lands/canopy-market/canteen-room/index.mjs'
 import * as clockworkGarden from '../lands/clockwork-garden/garden-room/index.mjs'
-import * as opalAtelier from '../lands/cloud-garden/atelier-room/index.mjs'
-import * as quietGarden from '../lands/cloud-garden/quiet-room/index.mjs'
 import * as listeningRoom from '../lands/collectors-quarter/listening-room/index.mjs'
 import * as skyGate from '../lands/collectors-quarter/sky-gate-room/index.mjs'
 import * as boltCrew from '../lands/diggings/workshop-room/index.mjs'
@@ -31,9 +27,10 @@ import * as arrivalDock from '../lands/station-north/dock-room/index.mjs'
 import * as relayWorks from '../lands/switchyard/relay-room/index.mjs'
 import * as skywayLaunch from '../lands/switchyard/skyway-room/index.mjs'
 import * as beach from '../lands/tide-court/beach-room/index.mjs'
-import * as tumbleYard from '../lands/tumble-yard/yard-room/index.mjs'
 import * as arrival from '../outdoors/arrival-room/index.mjs'
 
+// Five finished rooms wait: attic/lamps-room, canopy-market/canteen-room, cloud-garden/atelier-room, cloud-garden/quiet-room and tumble-yard/yard-room.
+// Their ORIGIN took the north of a view for the world's z, which is its negative. They would stand outside the building and the wrong way round.
 const ROOMS = [
   lagoon,
   theatre,
@@ -45,11 +42,7 @@ const ROOMS = [
   falls,
   dig,
   dining,
-  atticLamps,
-  skyCanteen,
   clockworkGarden,
-  opalAtelier,
-  quietGarden,
   listeningRoom,
   skyGate,
   boltCrew,
@@ -62,7 +55,6 @@ const ROOMS = [
   relayWorks,
   skywayLaunch,
   beach,
-  tumbleYard,
   arrival,
 ]
 const inside = new T.Vector3()
@@ -83,11 +75,14 @@ export async function setFinishedRooms(world, renderer) {
     return {room, group, inside: put(room.INSIDE)}
   })
   return {
-    light(renderer) {
+    async light(renderer) {
+      const done = []
       for (const {room, group, inside: b} of list) {
-        room.light(renderer, world, group)
+        done.push(room.light(renderer, world, group))
         keyRoom([b[0], b[2], b[3], b[5]], room.KEY)
+        if (done.length % 3 === 0) await Promise.all(done) // each room looks around in a thread of its own; three at a time, for small machines
       }
+      await Promise.all(done)
     },
     /** Lets the lens look the way the room wants while the camera stands in it. Returns how to put it back. */
     look(lens, cam) {

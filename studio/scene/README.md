@@ -22,6 +22,8 @@ The finished picture (`<room>/target.webp`: [Little Lagoon](little-lagoon/target
 | Figure Vault | finished | `park/src/lands/collectors-quarter/vault-room/` | `look.mjs figure-vault/case` |
 | Goo Falls | finished | `park/src/lands/pipe-row/falls-room/` | `look.mjs goo-falls/monster` · `peek.mjs goo-falls <folder> 0,0,1,1` |
 
+A view in the park is `[x, up, north]`, and north is **minus** z. So `origin` in `room.json` and `ORIGIN` in the room have z = −north, for the camera and for what it looks at. Attic lamps, Sky Canteen, Opal Atelier, Quiet garden and Tumble Yard have it the other way round and are not in the park until they are captured and fitted again.
+
 Parts that come back in every room (gears, stars, gems, cloth, fringe) are in `park/src/style/pbr/parts.mjs`, cut capitals for signs in `park/src/style/pbr/lettering.mjs`.
 
 The **top text of your issue is the whole job**: your files, the places, the list and the commands. Older comments below it are history. The examples on this page come from the lagoon.

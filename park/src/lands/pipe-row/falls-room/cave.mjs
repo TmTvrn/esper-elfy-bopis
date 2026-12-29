@@ -32,6 +32,10 @@ export function build() {
   r([-4.3, 10.6, 0.4], [0, 0, -16.9], [5.5, 0, 0], 12, 4, 0.4, 7) // slot, lid
   r([-4.4, 5.0, -16.45], [5.7, 0, 0], [0, 5.6, 0], 5, 5, 0.3, 8) // slot, far end over the gate
 
+  // behind the lip on both sides, where shoulder and slot meet: seen steeply from below, a gap would show the floor above
+  r([-4.44, 5.0, 0.4], [0, 0, -16.9], [0, 1.7, 0], 10, 2, 0.05, 9)
+  r([1.36, 5.0, -16.5], [0, 0, 16.9], [0, 1.7, 0], 10, 2, 0.05, 10)
+
   // slabs: at, size, turn. Every one leans to the same side, as layers of rock do
   let n = 0
   const slabs = (list, k = 0) => { for (let [at, size, turn = [0, 0, 0]] of list) {

@@ -157,7 +157,7 @@ export function build() {
     for (const u of [-0.2, 0.2]) s.add('cloth', block(0.05, 0.262, 0.39, 0.008), {...at(x + u, y + 0.125, z), a: VIOLET, b: '#2a0c4a', c: '#a86ae0', smooth: 40})
     s.add('paper', splat(0.15, 0.008), {...at(x, y + 0.098, z + 0.169), a: '#6a2a80', b: '#2a1028', wear: 0.3, smooth: 40})
   }
-  // ---- the crown: the sign over the far bay, a lower ledge with bulbs over the near one, so that the park's round mark on the wall stays in view
+  // ---- the crown: the sign over the far bay, a lower ledge with bulbs over the near one
   const X = -0.78, arch = (w, h, up, c, n = 12) => [[-w / 2, h - c], [-w / 2, c], [-w / 2 + c, 0], [w / 2 - c, 0], [w / 2, c], [w / 2, h - c], [w / 2 - c, h], ...Array.from({length: n - 1}, (_, i) => { const t = 1 - ((i + 1) / n) * 2; return [t * (w / 2 - c), h + up * (1 - t * t)] }), [-w / 2 + c, h]]
   const tilt = FRONT.clone().multiply(new T.Matrix4().makeTranslation(X, 2.4, 0.03)).multiply(new T.Matrix4().makeRotationX(-0.03)), SIGN = {matrix: tilt}
   wood(slab(arch(1.6, 0.6, 0.075, 0.07), 0.14, 0.034, {curve: 2}), {...SIGN, at: [0, 0, -0.12], ...CLARET, a: '#7a1c4c', smooth: 40})

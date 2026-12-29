@@ -19,7 +19,7 @@ export const {build, warm} = room
 /** Lights the room and, in the park, hands the coaches over to the trains; the two shown here are for the workbench. */
 export function light(renderer, world, group, around) {
   if (coaches.ride(world)) group.getObjectByName('coaches')?.removeFromParent()
-  room.light(renderer, world, group, around)
+  return room.light(renderer, world, group, around)
 }
 
 // What the park takes away here, in the room's own frame, and where the camera has to stand for the room's own lens.

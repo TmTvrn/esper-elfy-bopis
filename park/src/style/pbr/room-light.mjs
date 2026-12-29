@@ -81,79 +81,130 @@ const RAYS = Array.from({length: 22}, (_, i) => {
     a = i * 2.39996
   return [r * Math.cos(a), y, r * Math.sin(a)]
 })
+const AIR = 9 // empty cubes around the grid: no ray of 8 cubes leaves it, so none has to ask
+/** The part of shadeRoom that takes long. It stands by itself, with nothing from outside, so that a second thread can run it. ways: which cubes a ray meets, counted from where it starts, `takes.length` for each ray. spots: places on the dome. */
+function lookAround({full, size: [nx, ny, nz], air, ways, takes, spots}) {
+  const X = nx + 2 * air,
+    Y = X * (ny + 2 * air),
+    out = new Uint8Array(nx * ny * nz * 2).fill(255),
+    beside = [-2, -1, 0, 1, 2].flatMap(q => [q, q * X, q * Y]),
+    deep = takes.length
+  for (let k = 0; k < nz; k++)
+    for (let j = 0; j < ny; j++)
+      for (let i = 0; i < nx; i++) {
+        const at = i + air + X * (j + air) + Y * (k + air)
+        let near = 0
+        for (let q = 0; q < beside.length && !near; q++) near = full[at + beside[q]]
+        if (!near) continue
+        let hit = 0
+        for (let w = 0; w < ways.length; w += deep)
+          for (let r = 0; r < deep; r++)
+            if (full[at + ways[w + r]]) {
+              hit += takes[r]
+              break
+            }
+        let seen = 0
+        for (const [sx, sy, sz] of spots) {
+          const x = sx - i,
+            y = sy - j,
+            z = sz - k
+          if (y <= 0) continue
+          const l = Math.sqrt(x * x + y * y + z * z)
+          let free = 1
+          for (let r = 2; r < l; r++) {
+            const a = i + 0.5 + (x * r) / l,
+              b = j + 0.5 + (y * r) / l,
+              c = k + 0.5 + (z * r) / l
+            if (b >= ny || a < 0 || c < 0 || a >= nx || c >= nz) break // out of the room, and it never comes back
+            if (full[(a | 0) + air + X * ((b | 0) + air) + Y * ((c | 0) + air)]) {
+              free = 0
+              break
+            }
+          }
+          seen += free
+        }
+        // a flat floor or wall takes about 7.5 of the rays, and still counts as open
+        const to = 2 * (i + nx * (j + ny * k))
+        out[to] = 255 * Math.min(1, Math.max(0, 1 - (hit - 7.5) / 8.5))
+        out[to + 1] = (255 * seen) / spots.length
+      }
+  return out
+}
+/** Runs lookAround in a second thread, so that the page keeps moving, or here where there is none. */
+function lookAside(job) {
+  return new Promise((done, no) => {
+    const file = URL.createObjectURL(new Blob([`onmessage=e=>postMessage((${lookAround})(e.data))`], {type: 'text/javascript'})),
+      other = new Worker(file)
+    other.onmessage = e => {
+      done(e.data)
+      other.terminate()
+      URL.revokeObjectURL(file)
+    }
+    other.onerror = no
+    other.postMessage(job)
+  }).catch(() => lookAround(job))
+}
 /** Fills a grid of small cubes with everything that stands in the room, then lets every cube near a surface look around. `box`: [x0,y0,z0,x1,y1,z1] in the world. */
-export function shadeRoom(meshes, box, step = 0.1) {
-  const n = [0, 1, 2].map(i => Math.ceil((box[i + 3] - box[i]) / step)),
-    [nx, ny, nz] = n,
-    full = new Uint8Array(nx * ny * nz),
-    a = new T.Vector3(),
-    b = new T.Vector3(),
-    c = new T.Vector3(),
+export async function shadeRoom(meshes, box, step = 0.1) {
+  const here = room,
+    [x0, y0, z0] = box,
+    size = [0, 1, 2].map(i => Math.ceil((box[i + 3] - box[i]) / step)),
+    [nx, ny, nz] = size,
+    X = nx + 2 * AIR,
+    Y = X * (ny + 2 * AIR),
+    full = new Uint8Array(Y * (nz + 2 * AIR)),
     M = new T.Matrix4()
   const mark = (x, y, z) => {
-    const i = Math.floor((x - box[0]) / step),
-      j = Math.floor((y - box[1]) / step),
-      k = Math.floor((z - box[2]) / step)
-    if (i >= 0 && j >= 0 && k >= 0 && i < nx && j < ny && k < nz) full[i + nx * (j + ny * k)] = 1
+    const i = Math.floor((x - x0) / step),
+      j = Math.floor((y - y0) / step),
+      k = Math.floor((z - z0) / step)
+    if (i >= 0 && j >= 0 && k >= 0 && i < nx && j < ny && k < nz) full[i + AIR + X * (j + AIR) + Y * (k + AIR)] = 1
   }
   for (const m of meshes) {
     const P = m.geometry.attributes.position,
+      p = P.isInterleavedBufferAttribute || P.normalized ? Float32Array.from({length: 3 * P.count}, (_, i) => P.getComponent((i / 3) | 0, i % 3)) : P.array,
       I = m.geometry.index?.array,
       count = I ? I.length : P.count
     for (let q = 0; q < (m.isInstancedMesh ? m.count : 1); q++) {
       if (m.isInstancedMesh) m.getMatrixAt(q, M), M.premultiply(m.matrixWorld)
       else M.copy(m.matrixWorld)
+      const e = M.elements
       for (let t = 0; t < count; t += 3) {
-        a.fromBufferAttribute(P, I ? I[t] : t).applyMatrix4(M)
-        b.fromBufferAttribute(P, I ? I[t + 1] : t + 1).applyMatrix4(M).sub(a)
-        c.fromBufferAttribute(P, I ? I[t + 2] : t + 2).applyMatrix4(M).sub(a)
-        const s = Math.min(400, Math.ceil(Math.max(b.length(), c.length()) / (step * 0.7)))
-        for (let u = 0; u <= s; u++)
-          for (let v = 0; v <= s - u; v++) mark(a.x + (b.x * u + c.x * v) / (s || 1), a.y + (b.y * u + c.y * v) / (s || 1), a.z + (b.z * u + c.z * v) / (s || 1))
+        const a = 3 * (I ? I[t] : t),
+          b = 3 * (I ? I[t + 1] : t + 1),
+          c = 3 * (I ? I[t + 2] : t + 2),
+          x = e[0] * p[a] + e[4] * p[a + 1] + e[8] * p[a + 2] + e[12],
+          y = e[1] * p[a] + e[5] * p[a + 1] + e[9] * p[a + 2] + e[13],
+          z = e[2] * p[a] + e[6] * p[a + 1] + e[10] * p[a + 2] + e[14],
+          bx = e[0] * p[b] + e[4] * p[b + 1] + e[8] * p[b + 2] + e[12] - x,
+          by = e[1] * p[b] + e[5] * p[b + 1] + e[9] * p[b + 2] + e[13] - y,
+          bz = e[2] * p[b] + e[6] * p[b + 1] + e[10] * p[b + 2] + e[14] - z,
+          cx = e[0] * p[c] + e[4] * p[c + 1] + e[8] * p[c + 2] + e[12] - x,
+          cy = e[1] * p[c] + e[5] * p[c + 1] + e[9] * p[c + 2] + e[13] - y,
+          cz = e[2] * p[c] + e[6] * p[c + 1] + e[10] * p[c + 2] + e[14] - z,
+          s = Math.min(400, Math.ceil(Math.sqrt(Math.max(bx * bx + by * by + bz * bz, cx * cx + cy * cy + cz * cz)) / (step * 0.7))) || 1
+        for (let u = 0; u <= s; u++) for (let v = 0; v <= s - u; v++) mark(x + (bx * u + cx * v) / s, y + (by * u + cy * v) / s, z + (bz * u + cz * v) / s)
       }
     }
   }
-  const out = new Uint8Array(nx * ny * nz * 2).fill(255),
-    solid = (x, y, z) => x >= 0 && y >= 0 && z >= 0 && x < nx && y < ny && z < nz && full[(x | 0) + nx * ((y | 0) + ny * (z | 0))],
-    dome = room.uDome.value,
-    d = [(dome.x - box[0]) / step, (dome.y - box[1]) / step, (dome.z - box[2]) / step],
-    R = dome.w / step
-  for (let k = 0; k < nz; k++)
-    for (let j = 0; j < ny; j++)
-      for (let i = 0; i < nx; i++) {
-        const at = i + nx * (j + ny * k)
-        let near = full[at]
-        for (let q = -2; q <= 2 && !near; q++) near = solid(i + q, j, k) || solid(i, j + q, k) || solid(i, j, k + q)
-        if (!near) continue
-        let hit = 0
-        for (const [x, y, z] of RAYS)
-          for (let r = 1.5; r < 8; r += 1.3)
-            if (solid(i + 0.5 + x * r, j + 0.5 + y * r, k + 0.5 + z * r)) {
-              hit += 1 - r / 8.5
-              break
-            }
-        // four spots on the dome: seen or not
-        let seen = 0
-        for (const [u, v] of [[0.5, 0.2], [-0.5, -0.2], [0.2, -0.5], [-0.2, 0.5]]) {
-          const x = d[0] + u * R - i,
-            y = d[1] - 2.5 - j,
-            z = d[2] + v * R - k,
-            l = Math.hypot(x, y, z)
-          let free = y > 0
-          for (let r = 2; r < l && free; r += 1) free = !solid(i + 0.5 + (x * r) / l, j + 0.5 + (y * r) / l, k + 0.5 + (z * r) / l)
-          if (free) seen++
-        }
-        // a flat floor or wall takes about 7.5 of the rays, and still counts as open
-        out[2 * at] = 255 * Math.min(1, Math.max(0, 1 - (hit - 7.5) / 8.5))
-        out[2 * at + 1] = (255 * seen) / 4
-      }
+  const dome = room.uDome.value,
+    R = dome.w / step,
+    reach = [1.5, 2.8, 4.1, 5.4, 6.7] // in cubes
+  const out = await lookAside({
+    full,
+    size,
+    air: AIR,
+    ways: Int32Array.from(RAYS.flatMap(([x, y, z]) => reach.map(r => Math.floor(0.5 + x * r) + X * Math.floor(0.5 + y * r) + Y * Math.floor(0.5 + z * r)))),
+    takes: reach.map(r => 1 - r / 8.5), // the nearer something stands, the more light it takes
+    spots: [[0.5, 0.2], [-0.5, -0.2], [0.2, -0.5], [-0.2, 0.5]].map(([u, v]) => [(dome.x - x0) / step + u * R, (dome.y - y0) / step - 2.5, (dome.z - z0) / step + v * R]),
+  })
   const t = new T.Data3DTexture(out, nx, ny, nz)
   Object.assign(t, {format: T.RGFormat, minFilter: T.LinearFilter, magFilter: T.LinearFilter, unpackAlignment: 1, needsUpdate: true})
-  if (room.uShade.value !== blank) room.uShade.value.dispose()
-  room.uShade.value = t
-  room.uShadeLo.value.set(box[0], box[1], box[2])
-  room.uShadeSize.value.set(nx * step, ny * step, nz * step)
-  room.uShadeStep.value = step
+  if (here.uShade.value !== blank) here.uShade.value.dispose()
+  here.uShade.value = t
+  here.uShadeLo.value.set(x0, y0, z0)
+  here.uShadeSize.value.set(nx * step, ny * step, nz * step)
+  here.uShadeStep.value = step
 }
 
 const cube = size => new T.WebGLCubeRenderTarget(size, {type: T.HalfFloatType, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter})

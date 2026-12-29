@@ -51,7 +51,7 @@ async function open() {
     startMoves()
     const rooms = await setFinishedRooms(world, renderer)
     wireLight(world)
-    rooms.light(renderer)
+    await rooms.light(renderer)
     picture.rooms = rooms
     castSun()
     lighting.show()

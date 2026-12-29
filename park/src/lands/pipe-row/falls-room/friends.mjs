@@ -42,7 +42,7 @@ export function build() {
       let i = 0
       const color = () => tint[(i++ / 3) | 0]
       if (kind === 'eye') s.add('lamp', g, {...o, a: `#${tint[0].getHexString()}`, b: '#4a5a10', c: '#ffffd0', k: [1.2, 0, 0, 1]})
-      else s.add(LOOK[kind][0], g, {...o, ...LOOK[kind][1], tint: color})
+      else s.add(LOOK[kind][0], g, {...o, smooth: 44, ...LOOK[kind][1], tint: color})
     }
     // it is wet here: a puddle round the feet, and drops that found a shoulder
     s.add('ooze', puddle(0.19, z < -9 ? 4 : 7, 0.01), {at: [-3.16, FEET - 0.002, z + 0.03], ...GOO})

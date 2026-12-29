@@ -183,8 +183,8 @@ export function build() {
   dial(s, 0.21, [-4.02, 2.12, -5.18], [0, 0.6, 0], {name: 'tank hand', angle: 0.7, deep: 0.2})
   gold(tube(rounded([[-4.16, 1.9, -5.36], [-4.3, 2.0, -5.5], [-4.3, 1.62, -5.7]], 0.08), 0.016, {n: 7, straight: true}))
   s.add('steel', join(rivets), {...DARK_IRON, a: '#8a8078', smooth: 40})
-  // a sagging string from the rail to the ledge, and a chain with a tag
-  s.add('ooze', sagging([-3.78, 1.52, -6.62], [-3.72, 0.84, -7.02], 0.12, 0.022), GOO)
+  // a run that clings to the skin beside the hoop, and a chain with a tag
+  s.add('ooze', tube([[-3.96, 1.53, -6.6], [-3.88, 1.42, -6.6], [-3.79, 1.24, -6.61], [-3.745, 1.04, -6.6], [-3.725, 0.86, -6.61], [-3.72, 0.8, -6.61]], t => 0.036 - 0.024 * Math.sin(Math.min(1, t * 1.2) * PI * 0.8) + 0.02 * Math.exp(-(((t - 0.9) / 0.09) ** 2)), {n: 9, steps: 22}), GOO)
   dark(chain([-4.02, 1.8, -9.0], [-4.02, 1.8, -9.7], 0.12, 0.055))
   // two joints that never closed
   const clouds = [steam([-4.5, 2.62, -2.35], 1.0, 1.7, 0.55), steam([-5.1, 2.5, -2.05], 0.8, 1.3, 0.35)].map(m => s.own(m))

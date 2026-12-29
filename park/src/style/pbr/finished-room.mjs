@@ -46,14 +46,15 @@ export function finishedRoom({name, origin, shade, step, eye, pieces, light}) {
     return done.catch(() => {}).then(() => like.dispose())
   }
   /** Lamps, soft shade and reflections. `around` is everything else that stands in the room. */
-  function lit(renderer, world, group, around = []) {
+  async function lit(renderer, world, group, around = []) {
     openRoom(mine)
     lightRoom(group, light)
     if (light.dome?.sun) sun = mine.uDomeC.value.clone()
     const meshes = [...around]
     group.updateMatrixWorld(true)
     group.traverse(m => m.isMesh && !m.material.transparent && !m.userData.moving && meshes.push(m))
-    shadeRoom(meshes, shade.map((v, i) => v + origin[i % 3]), step)
+    await shadeRoom(meshes, shade.map((v, i) => v + origin[i % 3]), step)
+    openRoom(mine) // another room may have been opened meanwhile
     // only the room itself stands in its reflections, not the whole park
     const others = world.children.filter(c => c !== group && !c.isLight && c.visible && !around.some(m => m === c || m.parent === c))
     for (const c of others) c.visible = false

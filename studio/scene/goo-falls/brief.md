@@ -2,7 +2,7 @@
 
 Picture: [target.webp](target.webp). Land: `park/src/lands/pipe-row/falls-room/`. All places are `[x, y, z]` in meters in the room's own frame: x right, y up, −z ahead. The camera stands at (0, 1.6, 0) and is the park's own Sluice view, so an outline that lands on the picture is right in the park too. Pixels are those of the 1672 × 941 picture.
 
-All fifteen pieces are finished. `node studio/scene/peek.mjs goo-falls <folder> 0,.33,.36,.8 "-1.9,1.6,-2.8>-4.2,1.3,-4.9>60"` draws an enlarged part of the view, or any camera, in 20 seconds.
+All sixteen pieces are finished. `node studio/scene/peek.mjs goo-falls <folder> 0,.33,.36,.8 "-1.9,1.6,-2.8>-4.2,1.3,-4.9>60"` draws an enlarged part of the view, or any camera, in 20 seconds.
 
 ## Rules for this room
 
@@ -37,7 +37,7 @@ The recipes `ooze` and `silk` belong to this room alone (`goo` is used by other 
 
 ## Pieces
 
-Plan for the room: 260,000 triangles, 170 meshes. Meshes are within it: `joined(group, {tones: true})` puts things of one recipe into one mesh even when their colors differ, and the look stays the same. Triangles are still over, about 360,000 after [unseen.mjs](../../../park/src/style/pbr/unseen.mjs) drops faces no guest can see. Largest: tank 51,000, cabinet 45,000, stories 33,000, nightsilk, lamps, pipes and cups just under 30,000 each. If the park gets slow, thin the tank and the backs of the cups first. Give all metal and enamel `smooth: 40`, then it joins into few meshes.
+Plan for the room: 260,000 triangles, 170 meshes. Meshes are within it: `joined(group, {tones: true})` puts things of one recipe into one mesh even when their colors differ, and the look stays the same. Triangles are still over, about 363,000 after [unseen.mjs](../../../park/src/style/pbr/unseen.mjs) drops faces no guest can see. Largest: tank 51,000, cabinet 45,000, stories 33,000, nightsilk, lamps, pipes and cups just under 30,000 each. If the park gets slow, thin the tank and the backs of the cups first. Give all metal and enamel `smooth: 40`, then it joins into few meshes.
 
 **Shapes that flow or are cut:** [sculpt.mjs](../../../park/src/lands/pipe-row/falls-room/sculpt.mjs) has `board` (spots read off an enlarged cut of the picture become places on a slanted plane), `gem` (a body cut from corners, all edges planed off) and `melt` (strands of goo that flow into one skin with webs). Use `melt` for any goo larger than a hand.
 
@@ -111,7 +111,7 @@ Plan for the room: 260,000 triangles, 170 meshes. Meshes are within it: `joined(
 
 ### cabinet · done, 45,000 triangles, 22 meshes
 
-- Front at x 3.345, strips to x 3.31. The park's empty shelf run (`fit0`) stands inside the case with its edges at x 3.37, so rails, sills and hatches lie in front of them. The sign spans only the far bay (z −5.79…−4.19), so that the whole word shows in the main view and the park's round mark on the wall behind stays visible. The explorers have the park's ten characters (atlas, snorkel, head lamp, spyglass, swimming ring, pilot, headphones, glasses, hat, bundle). Lamp 14 now stands in front of the glass.
+- Front at x 3.345, strips to x 3.31. The park's empty shelf run (`fit0`) stands inside the case with its edges at x 3.37, so rails, sills and hatches lie in front of them. The sign spans only the far bay (z −5.79…−4.19), so that the whole word shows in the main view. The park's round mark on the wall behind is taken away, because the case cut it in half. The explorers have the park's ten characters (atlas, snorkel, head lamp, spyglass, swimming ring, pilot, headphones, glasses, hat, bundle). Lamp 14 now stands in front of the glass.
 
 - Front x 3.4, z −2.64…−5.77, height 3.0. In the picture: (3.4, 2.98, −4.51) top, (3.4, 2.58, −6.09) and (3.4, 0.79, −6.5) at the far edge. Sign center (3.53, 2.64, −4.83), 2.1 wide. Shelves y 0.84 and 1.49, top 2.18.
 - Parts: claret case with rounded corners and brass edge, sign board in violet with `NIGHTSILK` in thick ivory-to-teal letters that melt into drops, a glass drop below it, a chain of small amber bulbs along the crown, two bays by two rows with lit back, ten goo explorers (round bodies, feelers, big eyes, in pink, teal and amber, each with its own small thing in hand), glass, light bars under each shelf, six amber hatches below with the explorers' faces and a round lock.
@@ -147,7 +147,13 @@ Plan for the room: 260,000 triangles, 170 meshes. Meshes are within it: `joined(
 
 - Wrack (z −7.6) and Plasmo (z −11.8), read from `figures.bin.mjs`, sorted by color into tin, cloth, beads, hide and eyes. Feet at y 0.53, x −3.15, turned to the east. Goo and a puddle on each. Moves: they breathe and turn a little.
 
+### quiver · done, 5,000 triangles, 14 meshes
+
+- **Quiver Glop** plane for plane from the park's own file `jelly_gardener.glb`, in rubber, cloth, hide, wood, brass and pink jelly. Place, pose, height and name sign as in the park. The lid under him is oval (in `falls`), so that both boots stand on it. The sign's posts have copper feet.
+
 ## In the park
+
+`CLEAR` also takes away what the old pipes and the old case left hanging on the right and in the slot (collars, rings, posts, the old Nightsilk letters). After a change there, look up and to the right from the way in and from the far end. The workbench hides more than the park does, so only `shots.mjs` proves it.
 
 The room is in `ROOMS` of `assembly/finished-rooms.mjs`. `CLEAR` in `index.mjs` hides the old pictures. A figure that a cart knocks over may show its old picture while it falls. The hourly act does not move the jaw: the monster bites by himself every 40 seconds.
 

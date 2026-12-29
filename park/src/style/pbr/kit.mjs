@@ -13,48 +13,72 @@ const V = (a, b, c) => (Array.isArray(a) ? new T.Vector3(...a) : new T.Vector3(a
 export const PI = Math.PI,
   TAU = 2 * Math.PI
 
+const cutBox = (x, y, z, b) => {
+  const pts = []
+  for (const i of [-1, 1]) for (const j of [-1, 1]) for (const k of [-1, 1]) pts.push([i * x, j * (y - b), k * (z - b)], [i * (x - b), j * y, k * (z - b)], [i * (x - b), j * (y - b), k * z])
+  return pts
+}
+let boxSkin // every cut box has the same faces
 /** A box with cut edges. bevel in meters. The middle of the box is at 0. */
 export function block(w, h, d, bevel = Math.min(w, h, d) * 0.12) {
   const [x, y, z] = [w / 2, h / 2, d / 2],
     b = Math.min(bevel, x * 0.98, y * 0.98, z * 0.98),
-    pts = []
-  for (const i of [-1, 1]) for (const j of [-1, 1]) for (const k of [-1, 1]) pts.push([i * x, j * (y - b), k * (z - b)], [i * (x - b), j * y, k * (z - b)], [i * (x - b), j * (y - b), k * z])
-  return hull(pts)
+    pts = cutBox(x, y, z, b)
+  if (b < 1e-4 || Math.min(x, y, z) - b < 1e-4) return hull(pts) // some of its points fall together
+  return faceted(pts, (boxSkin ??= skin(cutBox(1, 1, 1, 0.2).map(p => V(p)))))
 }
 /** The skin around a cloud of points: gems, rocks, chunky cut shapes. Flat faces. */
 export function hull(points) {
-  const P = points.map(p => V(p)),
+  const P = points.map(p => V(p))
+  return faceted(P.map(p => p.toArray()), skin(P))
+}
+const faceted = (points, corners) => new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(corners.flatMap(i => points[i]), 3))
+/** Which points make the triangles of the skin. */
+function skin(P) {
+  const n = P.length,
+    at = new Float64Array(P.flatMap(p => [p.x, p.y, p.z])),
+    on = new Uint32Array(n),
     faces = [],
     seen = new Set()
-  const n = P.length
   for (let i = 0; i < n; i++)
-    for (let j = i + 1; j < n; j++)
+    for (let j = i + 1; j < n; j++) {
+      const [x, y, z] = [at[3 * i], at[3 * i + 1], at[3 * i + 2]],
+        [ax, ay, az] = [at[3 * j] - x, at[3 * j + 1] - y, at[3 * j + 2] - z]
       for (let k = j + 1; k < n; k++) {
-        const nrm = P[j].clone().sub(P[i]).cross(P[k].clone().sub(P[i]))
-        if (nrm.lengthSq() < 1e-14) continue
-        nrm.normalize()
-        const at = nrm.dot(P[i])
-        let up = 0,
-          down = 0
-        const on = []
+        const bx = at[3 * k] - x,
+          by = at[3 * k + 1] - y,
+          bz = at[3 * k + 2] - z
+        let nx = ay * bz - az * by,
+          ny = az * bx - ax * bz,
+          nz = ax * by - ay * bx
+        const l2 = nx * nx + ny * ny + nz * nz
+        if (l2 < 1e-14) continue
+        const l = 1 / Math.sqrt(l2)
+        ;((nx *= l), (ny *= l), (nz *= l))
+        const h = nx * x + ny * y + nz * z
+        let up = false,
+          down = false,
+          m = 0
         for (let q = 0; q < n && !(up && down); q++) {
-          const s = nrm.dot(P[q]) - at
-          if (s > 1e-5) up++
-          else if (s < -1e-5) down++
-          else on.push(q)
+          const s = nx * at[3 * q] + ny * at[3 * q + 1] + nz * at[3 * q + 2] - h
+          if (s > 1e-5) up = true
+          else if (s < -1e-5) down = true
+          else on[m++] = q
         }
         if (up && down) continue
-        if (up) nrm.negate()
-        const key = on.join()
+        const face = [...on.subarray(0, m)],
+          key = face.join()
         if (seen.has(key)) continue
         seen.add(key)
-        const mid = on.reduce((a, q) => a.add(P[q]), V(0, 0, 0)).divideScalar(on.length),
-          u = P[on[0]].clone().sub(mid).normalize(),
-          v = nrm.clone().cross(u)
-        const ring = on.map(q => [Math.atan2(P[q].clone().sub(mid).dot(v), P[q].clone().sub(mid).dot(u)), q]).sort((a, b) => a[0] - b[0])
-        for (let q = 1; q < ring.length - 1; q++) faces.push(...[ring[0][1], ring[q][1], ring[q + 1][1]].flatMap(i => P[i].toArray()))
+        const nrm = V(nx, ny, nz).multiplyScalar(up ? -1 : 1),
+          mid = face.reduce((a, q) => a.add(P[q]), V(0, 0, 0)).divideScalar(m),
+          u = P[face[0]].clone().sub(mid).normalize(),
+          v = nrm.clone().cross(u),
+          ring = face.map(q => [Math.atan2(P[q].clone().sub(mid).dot(v), P[q].clone().sub(mid).dot(u)), q]).sort((a, b) => a[0] - b[0])
+        for (let q = 1; q < m - 1; q++) faces.push(ring[0][1], ring[q][1], ring[q + 1][1])
       }
-  return new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(faces, 3))
+    }
+  return faces
 }
 /** A turned shape: [[radius, height], …] from the foot up, n sides. uv: around and up, in meters, for along: 'uv'. */
 export function turned(profile, n = 16, {arc = TAU, start = 0} = {}) {
@@ -172,82 +196,135 @@ const plain = g => {
   g.clearGroups()
   return g
 }
+/** The distances of rim3 and nook3 are kept as whole numbers, half the size: 1 stands for this many meters. materials.mjs multiplies again. */
+export const LONGEST = 32
+const small = a => new T.BufferAttribute(Uint16Array.from(a.array, v => Math.min(1, v / LONGEST) * 65535 + 0.5), 3, true)
 const FAR = 9,
   BONES = ' bones'
-/** Distance of every corner to the sharp edges of its own face: rim3 to outer edges, nook3 to inner ones. */
+/** Gives equal things one number. a, b, c: whole numbers, one of each for every thing. */
+function number(count, a, b, c) {
+  let size = 1
+  while (size < 2 * count) size *= 2
+  const table = new Int32Array(size), // the first of its kind, counted from 1
+    out = new Int32Array(count)
+  for (let i = 0; i < count; i++) {
+    let at = (Math.imul(a[i], 73856093) ^ Math.imul(b[i], 19349663) ^ Math.imul(c[i], 83492791)) & (size - 1)
+    for (;;) {
+      const q = table[at] - 1
+      if (q < 0) {
+        table[at] = i + 1
+        out[i] = i
+        break
+      }
+      if (a[q] === a[i] && b[q] === b[i] && c[q] === c[i]) {
+        out[i] = q
+        break
+      }
+      at = (at + 1) & (size - 1)
+    }
+  }
+  return out
+}
+/** Distance of every corner to the sharp edges of its own face: rim3 to outer edges, nook3 to inner ones. Side k of a triangle lies across from its corner k. */
 export function measure(g, sharp = 24) {
   const P = g.attributes.position.array,
-    n = P.length / 9,
-    id = new Map(),
-    ids = new Int32Array(3 * n),
-    N = new Float32Array(3 * n),
-    H = new Float32Array(3 * n),
-    sides = new Map(),
-    a = V(0, 0, 0),
-    b = V(0, 0, 0),
-    c = V(0, 0, 0)
-  for (let i = 0; i < 3 * n; i++) {
-    const k = `${Math.round(P[3 * i] * 5e3)},${Math.round(P[3 * i + 1] * 5e3)},${Math.round(P[3 * i + 2] * 5e3)}`
-    if (!id.has(k)) id.set(k, id.size)
-    ids[i] = id.get(k)
+    m = P.length / 3,
+    N = new Float32Array(m * 3),
+    grid = [0, 1, 2].map(k => new Int32Array(m).map((_, i) => Math.round(P[3 * i + k] * 5e3))),
+    same = number(m, ...grid),
+    [low, high] = grid
+  for (let i = 0; i < m; i++) {
+    const t = i - (i % 3),
+      a = same[t + ((i + 1) % 3)],
+      b = same[t + ((i + 2) % 3)]
+    low[i] = a < b ? a : b
+    high[i] = a < b ? b : a
   }
-  for (let t = 0; t < n; t++) {
-    a.fromArray(P, 9 * t)
-    b.fromArray(P, 9 * t + 3).sub(a)
-    c.fromArray(P, 9 * t + 6).sub(a)
-    const e = b.distanceTo(c),
-      x = b.clone().cross(c),
-      A = x.length()
-    H.set([A / (e || 1), A / (c.length() || 1), A / (b.length() || 1)], 3 * t) // height over the side across from each corner
-    x.divideScalar(A || 1).toArray(N, 3 * t)
-    for (let k = 0; k < 3; k++) {
-      const i = ids[3 * t + ((k + 1) % 3)],
-        j = ids[3 * t + ((k + 2) % 3)],
-        key = i < j ? i * 4e6 + j : j * 4e6 + i
-      if (sides.has(key)) sides.get(key).push(3 * t + k)
-      else sides.set(key, [3 * t + k])
+  const side = number(m, low, high, new Int32Array(m)),
+    last = new Int32Array(m), // of each side the last triangle that has it, and before it the one before. Counted from 1
+    before = new Int32Array(m)
+  for (let i = 0; i < m; i++) {
+    before[i] = last[side[i]]
+    last[side[i]] = i + 1
+  }
+  for (let i = 0; i < 3 * m; i += 9) {
+    const x = P[i],
+      y = P[i + 1],
+      z = P[i + 2],
+      ax = P[i + 3] - x,
+      ay = P[i + 4] - y,
+      az = P[i + 5] - z,
+      bx = P[i + 6] - x,
+      by = P[i + 7] - y,
+      bz = P[i + 8] - z,
+      nx = ay * bz - az * by,
+      ny = az * bx - ax * bz,
+      nz = ax * by - ay * bx,
+      l = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1
+    N[i / 3] = nx / l
+    N[i / 3 + 1] = ny / l
+    N[i / 3 + 2] = nz / l
+  }
+  /** long: of side k of the triangle that begins at corner t. away: how far corner q is from that side. */
+  const long = (t, k) => {
+      const i = 3 * (t + ((k + 1) % 3)),
+        j = 3 * (t + ((k + 2) % 3)),
+        x = P[j] - P[i],
+        y = P[j + 1] - P[i + 1],
+        z = P[j + 2] - P[i + 2]
+      return Math.sqrt(x * x + y * y + z * z)
+    },
+    away = (q, t, k, l) => {
+      const i = 3 * (t + ((k + 1) % 3)),
+        j = 3 * (t + ((k + 2) % 3)),
+        bx = P[j] - P[i],
+        by = P[j + 1] - P[i + 1],
+        bz = P[j + 2] - P[i + 2],
+        cx = P[3 * q] - P[i],
+        cy = P[3 * q + 1] - P[i + 1],
+        cz = P[3 * q + 2] - P[i + 2],
+        x = cy * bz - cz * by,
+        y = cz * bx - cx * bz,
+        z = cx * by - cy * bx
+      return Math.sqrt(x * x + y * y + z * z) / (l || 1)
     }
-  }
-  const rim = new Float32Array(9 * n).fill(FAR),
-    nook = new Float32Array(9 * n).fill(FAR),
+  const rim = new Float32Array(3 * m).fill(FAR),
+    nook = new Float32Array(3 * m).fill(FAR),
     limit = Math.cos((sharp * PI) / 180),
-    flat = [] // [triangle, side, neighbor]: sides where the face just goes on
-  for (const list of sides.values()) {
-    if (list.length < 2) continue
-    for (const x of list) {
-      const t = (x / 3) | 0,
-        k = x % 3
-      let y = -1
-      for (const z of list) if (z !== x) y = z
-      const u = (y / 3) | 0
-      if (N[3 * t] * N[3 * u] + N[3 * t + 1] * N[3 * u + 1] + N[3 * t + 2] * N[3 * u + 2] > limit) {
-        flat.push([t, k, u])
-        continue
-      }
-      // is the far corner of the neighbor below this face (outer edge) or above it (inner corner)?
-      const f = 3 * (3 * u + (y % 3)),
-        o = 3 * (3 * t + ((k + 1) % 3)),
-        side = (P[f] - P[o]) * N[3 * t] + (P[f + 1] - P[o + 1]) * N[3 * t + 1] + (P[f + 2] - P[o + 2]) * N[3 * t + 2],
-        to = side < 0 ? rim : nook
-      for (let q = 0; q < 3; q++) to[9 * t + 3 * q + k] = q === k ? H[3 * t + k] : 0
+    kind = new Uint8Array(m), // of each side: 1 outer edge, 2 inner corner
+    flat = new Int32Array(m) // where the face just goes on: the neighbor, counted from 1
+  for (let i = 0; i < m; i++) {
+    const y = (last[side[i]] === i + 1 ? before[i] : last[side[i]]) - 1
+    if (y < 0) continue
+    const k = i % 3,
+      t = i - k,
+      u = y - (y % 3)
+    if (N[t] * N[u] + N[t + 1] * N[u + 1] + N[t + 2] * N[u + 2] > limit) {
+      flat[i] = u + 1
+      continue
     }
+    // is the far corner of the neighbor below this face (outer edge) or above it (inner corner)?
+    const o = 3 * (t + ((k + 1) % 3)),
+      outer = (P[3 * y] - P[o]) * N[t] + (P[3 * y + 1] - P[o + 1]) * N[t + 1] + (P[3 * y + 2] - P[o + 2]) * N[t + 2] < 0,
+      to = outer ? rim : nook
+    kind[i] = outer ? 1 : 2
+    for (let q = 0; q < 3; q++) to[3 * (t + q) + k] = q === k ? away(i, t, k, long(t, k)) : 0
   }
   // A face is cut into triangles, and the wear must not show it: every triangle also learns the longest sharp edge of the one beside it.
-  for (const own of [rim, nook]) {
-    const before = own.slice()
-    for (const [t, k, u] of flat) {
-      let best = 0
-      for (let e = 0; e < 3; e++) {
-        if (before[9 * u + e] === FAR) continue
-        const i = 9 * u + 3 * ((e + 1) % 3),
-          j = 9 * u + 3 * ((e + 2) % 3)
-        a.fromArray(P, i)
-        b.fromArray(P, j).sub(a)
-        const long = b.length()
-        if (long <= best) continue
-        best = long
-        for (let q = 0; q < 3; q++) own[9 * t + 3 * q + k] = c.fromArray(P, 9 * t + 3 * q).sub(a).cross(b).length() / long
+  for (let i = 0; i < m; i++) {
+    if (!flat[i]) continue
+    const k = i % 3,
+      t = i - k,
+      u = flat[i] - 1
+    for (const [own, mine] of [[rim, 1], [nook, 2]]) {
+      let best = 0,
+        e = -1
+      for (let q = 0; q < 3; q++) {
+        if (kind[u + q] !== mine) continue
+        const l = long(u, q)
+        if (l > best) ((best = l), (e = q))
       }
+      if (e >= 0) for (let q = 0; q < 3; q++) own[3 * (t + q) + k] = away(t + q, u, e, best)
     }
   }
   g.setAttribute('rim3', new T.BufferAttribute(rim, 3))
@@ -343,6 +420,7 @@ export class Set3 {
         g.setAttribute('rim3', rim3)
         g.setAttribute('nook3', nook3)
       } else g.computeVertexNormals()
+      g.setAttribute('rim3', small(g.attributes.rim3)).setAttribute('nook3', small(g.attributes.nook3))
       const key = [into ?? '', material, JSON.stringify(look)].join('|')
       if (!done.has(key)) done.set(key, {material, look, into, list: []})
       done.get(key).list.push(g)

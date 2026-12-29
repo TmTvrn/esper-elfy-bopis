@@ -15,6 +15,7 @@
 //          wet     true for a polished floor (with coat): lamps draw tall streaks on it and the lens mirrors the room in it, as resin always does
 import * as T from 'three'
 import {RECIPES, NOISE} from './recipes.mjs'
+import {LONGEST} from './kit.mjs'
 import {LAMPS, room} from './room-light.mjs'
 
 const ALONG = {x: 0, y: 1, z: 2, uv: 3}
@@ -79,7 +80,7 @@ export function mat(name, o = {}) {
         #ifdef TONES
         vTone=tone;
         #endif
-        vRim=rim3;vNook=nook3;vUvS=uv;{vec4 q=vec4(position,1.),w=vec4(normal,0.);
+        vRim=rim3*${LONGEST}.;vNook=nook3*${LONGEST}.;vUvS=uv;{vec4 q=vec4(position,1.),w=vec4(normal,0.);
         #ifdef USE_INSTANCING
         q=instanceMatrix*q;w=instanceMatrix*w;
         #endif
