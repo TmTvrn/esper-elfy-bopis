@@ -1,0 +1,24 @@
+// Procedural PBR palette for Scene 33 — Cloud Garden Quiet Cove & Dress Runway.
+export const FLOOR_LAVENDER = {a: '#d8cfe8', b: '#8e7fa8', c: '#f6f0ff', rough: 0.34, metal: 0.04}
+export const WALL_MIST = {a: '#e2d8f0', b: '#9a8ab8', c: '#faf5ff', rough: 0.72}
+export const CLOUD_CREAM = {a: '#f8f0fa', b: '#cab8e0', c: '#ffffff', rough: 0.85}
+export const MOSS_DEEP = {a: '#1e6e62', b: '#0e3c3c', c: '#54b494', rough: 0.88}
+export const MOSS_MID = {a: '#3c9e7e', b: '#18544c', c: '#8ee0b4', rough: 0.84}
+export const MOSS_LIGHT = {a: '#7cd4a2', b: '#347864', c: '#d8f8dc', rough: 0.82}
+export const STREAM_GLASS = {a: '#6ce0ec', b: '#228ca4', c: '#e8ffff', rough: 0.08, metal: 0.12, k: [0.32, 0.06, 0, 0]}
+export const GOLD_BRASS = {a: '#ecc060', b: '#8a5e18', c: '#fff2b8', rough: 0.24, metal: 0.82}
+export const WOOD_PLUM = {a: '#4c2c6e', b: '#24123c', c: '#8660b0', rough: 0.44}
+export const VELVET_PLUM = {a: '#684498', b: '#321c54', c: '#b492e8', rough: 0.88}
+export const VELVET_ROSE = {a: '#d85890', b: '#78224c', c: '#ffa8cf', rough: 0.82}
+export const VELVET_TEAL = {a: '#449ca8', b: '#1c5460', c: '#9ae6e8', rough: 0.84}
+export const SILK_PEACH = {a: '#ffd2b2', b: '#c47c58', c: '#fff4e6', rough: 0.56}
+export const SILK_LILAC = {a: '#c6aef2', b: '#6e52a6', c: '#f4ecff', rough: 0.52}
+export const SILK_MINT = {a: '#92e4cc', b: '#3c8e7c', c: '#e8fff8', rough: 0.52}
+export const OPAL_PINK = {a: '#ffa6dc', b: '#b85094', c: '#ffe8f8', rough: 0.22, metal: 0.14}
+export const OPAL_CYAN = {a: '#96ecff', b: '#3c94b8', c: '#e8fdff', rough: 0.18, metal: 0.16}
+export const OPAL_GOLD = {a: '#ffe290', b: '#b48228', c: '#fff8d4', rough: 0.22, metal: 0.24}
+export const MIRROR_GLASS = {a: '#c8f0fc', b: '#72a8c4', c: '#ffffff', rough: 0.06, metal: 0.72}
+export const LAMP_MOON = {a: '#fff2cc', b: '#f4c878', c: '#ffffff', rough: 0.2, k: [0.95, 0.12, 0, 0]}
+export const LAMP_OPAL = {a: '#e2d4ff', b: '#9a7cf0', c: '#ffffff', rough: 0.16, k: [0.85, 0.15, 0, 0]}
+export const LAMP_PINK = {a: '#ffc4e8', b: '#d864a8', c: '#ffffff', rough: 0.2, k: [0.82, 0.1, 0, 0]}
+export const DARK_INK = {a: '#1e3040', b: '#0c1620', c: '#4c667c', rough: 0.5}

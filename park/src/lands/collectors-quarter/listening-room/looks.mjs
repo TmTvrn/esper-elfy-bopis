@@ -1,0 +1,27 @@
+// Shared PBR palette for Listening Room (Pulse Garden): indoor golden hour, honey wood, turquoise crystal, pink/orange glass beads, purple acoustic felt.
+export const BRASS = {a: '#e6a83e', b: '#5e3210', c: '#488878', rough: 0.24, wear: 0.35}
+export const BRIGHT_GOLD = {a: '#ffd262', b: '#7c4814', c: '#64a68e', k: [0, 0, 0.35, 0], rough: 0.18, wear: 0.22}
+export const BRONZE_PATINA = {a: '#b8823c', b: '#422610', c: '#3a8c84', rough: 0.34, wear: 0.55}
+export const FLOOR_OAK = {a: '#9a5832', b: '#4a2210', c: '#c8844e', k: [0.16, 0, 0, 0], rough: 0.32, wear: 0.4}
+export const INLAY_GOLD = {a: '#f0be58', b: '#8e5a1e', c: '#fff0a8', rough: 0.28, wear: 0.2}
+export const CEILING_WOOD = {a: '#b46e34', b: '#4e240e', c: '#e8a454', rough: 0.42, wear: 0.25}
+export const CRYSTAL_TEAL = {a: '#28c4c8', b: '#0a5268', c: '#b8ffff', k: [1.22, 0, 0, 0]}
+export const CRYSTAL_CORE = {a: '#ffb444', b: '#c05612', c: '#fff6c8', k: [1.8, 0, 0, 0]}
+export const BEAD_PINK = {a: '#ea3c8e', b: '#6c1042', c: '#ff9cd2', rough: 0.14, wear: 0.18}
+export const BEAD_ORANGE = {a: '#f48a28', b: '#783206', c: '#ffe088', rough: 0.14, wear: 0.18}
+export const BEAD_PEARL = {a: '#f4d4be', b: '#9a6e5c', c: '#ffffff', rough: 0.16, wear: 0.15}
+export const DROP_GLOW = {a: '#ffc462', b: '#c26c18', c: '#fff8d4', k: [1.75, 0, 0, 0]}
+export const ENAMEL_NAVY = {a: '#1e2c54', b: '#0d142c', c: '#3a5088', rough: 0.24, wear: 0.28}
+export const STONE_CREAM = {a: '#d8c8b0', b: '#7c6e5c', c: '#f6ead8', k: [0.22, 0, 0, 0], rough: 0.62, wear: 0.35}
+export const PAD_RED = {a: '#b82a34', b: '#4e0c14', c: '#e66268', rough: 0.56, wear: 0.45}
+export const FELT_PURPLE = {a: '#6e388a', b: '#2c1042', c: '#a668c8', rough: 0.86, wear: 0.2}
+export const CURTAIN_ORANGE = {a: '#c84a22', b: '#5c1808', c: '#f4884a', rough: 0.78, wear: 0.22}
+export const SHELL_PINK = {a: '#e27494', b: '#782648', c: '#ffc0d4', rough: 0.42, wear: 0.2}
+export const CABINET_CREAM = {a: '#d4c6b6', b: '#6e6054', c: '#f4ece2', rough: 0.46, wear: 0.45}
+export const SPEAKER_DARK = {a: '#22262e', b: '#0c0e14', c: '#48505e', rough: 0.68, wear: 0.3}
+export const NEON_LIME = {a: '#a8ff2e', b: '#4c9a08', c: '#ecff9c', k: [1.9, 0, 0, 0]}
+export const LAMP_WARM = {a: '#ffbe48', b: '#c26e18', c: '#fff6c8', k: [1.65, 0, 0, 0]}
+export const LAMP_HONEY = {a: '#ffd068', b: '#b86a18', c: '#fff8d6', k: [1.45, 0, 0, 0]}
+export const WOOD_SHELF = {a: '#5e3422', b: '#28140c', c: '#8c563a', k: [0.14, 0, 0, 0], rough: 0.52, wear: 0.35}
+export const EYE_DARK = {a: '#121420', b: '#06070c', c: '#ffffff', rough: 0.06}
+export const EYE_WHITE = {a: '#faf6ee', b: '#d4c8cc', c: '#ffffff', rough: 0.08}

@@ -1,0 +1,9 @@
+{
+  "title": "Sky Canteen & Melt House",
+  "view": "artBurgerCourt",
+  "module": "/src/lands/canopy-market/canteen-room/index.mjs",
+  "origin": [-18.0, 6.0, 6.0],
+  "box": [-3.5, -0.4, -6.5, 9.5, 5.5, 7.5],
+  "packs": false,
+  "camera": {"at": [6.4, 1.85, -1.6], "look": [-0.8, 1.55, 0.8], "fov": 66}
+}

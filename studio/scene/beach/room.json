@@ -1,0 +1,9 @@
+{
+  "title": "The Beach",
+  "view": "bayBeach",
+  "module": "/src/lands/tide-court/beach-room/index.mjs",
+  "origin": [39.5, 0, 24.5],
+  "box": [-10, -1, -10, 42, 20, 38],
+  "packs": false,
+  "camera": {"at": [0, 2.2, 0], "look": [12.5, 0.8, 9.5], "fov": 72}
+}

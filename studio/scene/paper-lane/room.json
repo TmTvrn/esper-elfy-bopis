@@ -1,0 +1,10 @@
+{
+  "title": "Paper Lane",
+  "view": "artPaper",
+  "module": "/src/lands/paper-lane/lane-room/index.mjs",
+  "origin": [0.77, 12.08, -6.05],
+  "box": [-4.4, -0.2, -3.4, 18.4, 6.4, 7.0],
+  "behind": "#1c1b3a",
+  "packs": false,
+  "camera": {"at": [0, 1.57, 0], "look": [4.85, 1.37, 2.85], "fov": 67}
+}

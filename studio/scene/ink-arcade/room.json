@@ -1,0 +1,10 @@
+{
+  "title": "Ink Arcade",
+  "view": "northInk",
+  "module": "/src/lands/ink-arcade/arcade-room/index.mjs",
+  "origin": [14.4, 0.08, -57.6],
+  "box": [-1.2, -0.4, -9.2, 9.4, 8.6, 2.4],
+  "behind": "#141022",
+  "packs": false,
+  "camera": {"at": [1.65, 1.72, 0.7], "look": [5.0, 2.8, -5.5], "fov": 68}
+}

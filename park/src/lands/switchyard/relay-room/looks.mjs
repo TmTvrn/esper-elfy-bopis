@@ -1,0 +1,24 @@
+// Shared PBR palette for Relay Works: dark industrial workshop, neon cyan/pink tubes, vibrant painted robot metals & warm work lamps.
+export const SLATE_DARK = {a: '#2c2c42', b: '#141422', c: '#4c4e6c', rough: 0.56, wear: 0.4}
+export const FLOOR_TILE = {a: '#4c5268', b: '#222638', c: '#747c96', k: [0.22, 0, 0, 0], rough: 0.38, wear: 0.45}
+export const STEEL_WORN = {a: '#7c8496', b: '#303644', c: '#9a7254', rough: 0.38, wear: 0.5}
+export const BRASS = {a: '#e8aa3e', b: '#5e3210', c: '#488878', rough: 0.24, wear: 0.35}
+export const BRIGHT_GOLD = {a: '#ffd258', b: '#7c4814', c: '#64a68e', k: [0, 0, 0.35, 0], rough: 0.18, wear: 0.22}
+export const ROBOT_RED = {a: '#d82848', b: '#5c0c1c', c: '#ff748c', rough: 0.26, wear: 0.38}
+export const ROBOT_BLUE = {a: '#2e68dc', b: '#102868', c: '#7cb2ff', rough: 0.26, wear: 0.35}
+export const ROBOT_PINK = {a: '#e8348e', b: '#640c3c', c: '#ff8cc8', rough: 0.24, wear: 0.32}
+export const ROBOT_YELLOW = {a: '#f0b224', b: '#784608', c: '#ffe884', rough: 0.28, wear: 0.35}
+export const ROBOT_ORANGE = {a: '#ec7222', b: '#6e2806', c: '#ffc068', rough: 0.28, wear: 0.32}
+export const ROBOT_TEAL = {a: '#22b2b8', b: '#0a4c56', c: '#84f4f0', rough: 0.24, wear: 0.28}
+export const ROBOT_PURPLE = {a: '#6e38b8', b: '#2a1058', c: '#b284f4', rough: 0.28, wear: 0.3}
+export const ROBOT_BLACK = {a: '#222432', b: '#0c0c14', c: '#4e546c', rough: 0.24, wear: 0.3}
+export const ROBOT_WHITE = {a: '#ece4d8', b: '#8e8478', c: '#ffffff', rough: 0.28, wear: 0.25}
+export const NEON_CYAN = {a: '#38f8ec', b: '#0e929c', c: '#dcffff', k: [1.9, 0, 0, 0]}
+export const NEON_PINK = {a: '#ff3ea8', b: '#940c5c', c: '#ffd0ec', k: [1.9, 0, 0, 0]}
+export const NEON_LIME = {a: '#8cff2e', b: '#3c8e08', c: '#e4ff9c', k: [1.75, 0, 0, 0]}
+export const LAMP_WARM = {a: '#ffc454', b: '#c26e18', c: '#fff8d0', k: [1.8, 0, 0, 0]}
+export const SPARK_HOT = {a: '#ffe868', b: '#ff9418', c: '#ffffff', k: [2.2, 0, 0, 0]}
+export const PAPER_SCROLL = {a: '#e8d8be', b: '#9a8262', c: '#fff8ec', rough: 0.78, wear: 0.3}
+export const MAT_GREEN = {a: '#2c7c5c', b: '#123e2e', c: '#62b894', rough: 0.68, wear: 0.4}
+export const COUNTER_WHITE = {a: '#e4dcd4', b: '#8e847e', c: '#ffffff', rough: 0.42, wear: 0.35}
+export const ENAMEL_NAVY = {a: '#1c1e34', b: '#0c0c18', c: '#363a5c', rough: 0.24, wear: 0.25}

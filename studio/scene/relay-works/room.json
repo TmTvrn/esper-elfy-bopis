@@ -1,0 +1,9 @@
+{
+  "title": "Relay Works",
+  "view": "roomKits",
+  "module": "/src/lands/switchyard/relay-room/index.mjs",
+  "origin": [-9, 0.08, -70.5],
+  "box": [-10, -0.5, -14, 6, 7, 3],
+  "packs": false,
+  "camera": {"at": [0, 1.62, 0], "look": [-3.0, 2.62, -4.8], "fov": 69}
+}
